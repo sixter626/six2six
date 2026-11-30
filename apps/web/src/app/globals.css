@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Tokens de marca SIX2SIX (ver canvas "Web pública") */
+@theme {
+  --color-tinta: #0B0B0C;
+  --color-papel: #FFFFFF;
+  --color-verde: #0F8A43;
+  --color-verde-claro: #3DDC84;
+  --color-gris: #9AA0A6;
+  --color-gris-oscuro: #5F6368;
+  --color-superficie: #161719;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Archivo", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}
