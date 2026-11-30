@@ -1,21 +1,41 @@
 @import "tailwindcss";
 
-/* Tokens de marca SIX2SIX (ver canvas "Web pública") */
+/* Sistema visual SIX2SIX (30/11/2026)
+   Colores: negro, blanco y verde. El verde solo en botones, enlaces y destacados.
+   Tipografía: Archivo (títulos extendidos al 125 %, texto a ancho normal).
+   Esquinas: tarjetas, fotos y campos rectos; botones y etiquetas en píldora. */
 @theme {
-  --color-tinta: #0B0B0C;
-  --color-papel: #FFFFFF;
-  --color-verde: #0F8A43;
-  --color-verde-claro: #3DDC84;
-  --color-gris: #9AA0A6;
-  --color-gris-oscuro: #5F6368;
-  --color-superficie: #161719;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Archivo", sans-serif;
+  --color-negro: #0B0B0C;
+  --color-blanco: #FFFFFF;
+  --color-verde: #00904F;        /* fondos de botón, etiquetas, destacados sobre negro */
+  --color-verde-texto: #008549;  /* enlaces y texto verde sobre blanco (mejor contraste) */
+  --color-gris: #9AA0A6;         /* texto secundario sobre negro */
+  --color-gris-oscuro: #5F6368;  /* texto secundario sobre blanco */
+  --color-linea: #E4E6E8;
+  --color-superficie: #F3F4F5;
+  --color-superficie-oscura: #161719;
+
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+
+  --radius-tarjeta: 0px;
+  --radius-campo: 0px;
+  --radius-boton: 9999px;
+  --radius-etiqueta: 9999px;
 }
 
 body {
   margin: 0;
-  background: var(--color-papel);
-  color: var(--color-tinta);
+  background: var(--color-blanco);
+  color: var(--color-negro);
   font-family: var(--font-sans);
+}
+
+/* Títulos: Archivo extendida, negrita, en mayúsculas */
+.titulo {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
 }
