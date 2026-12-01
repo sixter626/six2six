@@ -15,7 +15,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
   const supabase = await crearClienteServidor();
   let consulta = supabase
     .from("posts")
-    .select("id, titulo, categoria, etiquetas, publicado_en, exclusivo, ejemplo, portada_url, evento:eventos(titulo)", { count: "exact" })
+    .select("id, titulo, categoria, etiquetas, publicado_en, exclusivo, ejemplo, portada_url, evento:eventos!posts_evento_id_fkey(titulo)", { count: "exact" })
     .order("publicado_en", { ascending: false, nullsFirst: true })
     .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
   if (q) consulta = consulta.ilike("titulo", `%${q}%`);
