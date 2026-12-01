@@ -1,0 +1,232 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { guardarEvento, type EstadoFormulario } from "./acciones";
+import { SubirImagen } from "@/components/admin/subir-imagen";
+
+export type EventoFormulario = {
+  id?: string;
+  titulo?: string;
+  slug?: string;
+  serie?: string | null;
+  tipo?: string;
+  subtitulo?: string | null;
+  resumen?: string | null;
+  texto_destacado?: string | null;
+  fecha_inicio?: string;
+  fecha_fin?: string;
+  lugar_salida?: string | null;
+  distancia_km?: number | null;
+  recorrido_titulo?: string | null;
+  recorrido_texto?: string | null;
+  poster_url?: string | null;
+  hero_tipo?: string;
+  hero_url?: string | null;
+  plazas_totales?: number | null;
+  lista_espera?: boolean;
+  inscripcion_abre?: string;
+  inscripcion_cierra?: string;
+  whatsapp_grupo_url?: string | null;
+  roadbook_url?: string | null;
+  publicado?: boolean;
+  visible_en_web?: boolean;
+  estilo?: { color_fondo?: string; acento?: string };
+};
+
+const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
+const AREA = "w-full border border-linea p-4 text-base outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+
+function Bloque({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="flex flex-col gap-5 border-t border-linea pt-6">
+      <legend className="titulo pb-4 text-xl">{titulo}</legend>
+      {children}
+    </fieldset>
+  );
+}
+
+export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
+  const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarEvento, {});
+  const [tipo, setTipo] = useState(evento.tipo ?? "ruta");
+  const carpeta = `eventos/${evento.id ?? "nuevos"}`;
+
+  return (
+    <form action={accion} className="flex max-w-4xl flex-col gap-10">
+      {evento.id && <input type="hidden" name="id" value={evento.id} />}
+
+      <Bloque titulo="Lo básico">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Nombre del evento *
+            <input name="titulo" required defaultValue={evento.titulo} placeholder="Ruta Calçotada" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Tipo *
+            <select name="tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className={CAMPO}>
+              <option value="ruta">Ruta</option>
+              <option value="tour">Tour</option>
+              <option value="trackday">Trackday</option>
+              <option value="gala">Gala</option>
+              <option value="otro">Otro</option>
+            </select>
+          </label>
+          <label className={ETIQ}>
+            Subtítulo
+            <input name="subtitulo" defaultValue={evento.subtitulo ?? ""} placeholder="Del Estrecho al Alto Atlas" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Serie
+            <input name="serie" defaultValue={evento.serie ?? ""} placeholder="ruta-calcotada" className={CAMPO} />
+            <span className="font-normal text-gris-oscuro">Agrupa las ediciones de un mismo evento para “Ediciones anteriores”.</span>
+          </label>
+          <label className={ETIQ}>
+            Inicio *
+            <input name="fecha_inicio" type="datetime-local" required defaultValue={evento.fecha_inicio} className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Fin
+            <input name="fecha_fin" type="datetime-local" defaultValue={evento.fecha_fin} className={CAMPO} />
+          </label>
+          {tipo !== "tour" && (
+            <>
+              <label className={ETIQ}>
+                Lugar de salida
+                <input name="lugar_salida" defaultValue={evento.lugar_salida ?? ""} placeholder="Valls, Tarragona" className={CAMPO} />
+              </label>
+              <label className={ETIQ}>
+                Distancia (km)
+                <input name="distancia_km" type="number" min={0} defaultValue={evento.distancia_km ?? ""} className={CAMPO} />
+              </label>
+            </>
+          )}
+        </div>
+      </Bloque>
+
+      <Bloque titulo="Imágenes">
+        <div className="grid gap-8 md:grid-cols-2">
+          <SubirImagen nombre="poster_url" etiqueta="Póster 3:4 (listados y tarjetas)" valor={evento.poster_url} carpeta={carpeta} />
+          <div className="flex flex-col gap-4">
+            <label className={ETIQ}>
+              Hero de la ficha
+              <select name="hero_tipo" defaultValue={evento.hero_tipo ?? "imagen"} className={CAMPO}>
+                <option value="imagen">Foto</option>
+                <option value="video">Vídeo en bucle</option>
+              </select>
+            </label>
+            <SubirImagen
+              nombre="hero_url"
+              etiqueta="Foto o vídeo a sangre"
+              valor={evento.hero_url}
+              carpeta={carpeta}
+              proporcion="16 / 9"
+              aceptar="image/*,video/mp4,video/webm"
+            />
+          </div>
+        </div>
+      </Bloque>
+
+      <Bloque titulo="Textos de la ficha">
+        <label className={ETIQ}>
+          Texto destacado
+          <textarea name="texto_destacado" rows={4} defaultValue={evento.texto_destacado ?? ""} className={AREA} />
+        </label>
+        <label className={ETIQ}>
+          Resumen (tarjetas y buscadores)
+          <textarea name="resumen" rows={2} defaultValue={evento.resumen ?? ""} className={AREA} />
+        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Título del bloque de recorrido
+            <input name="recorrido_titulo" defaultValue={evento.recorrido_titulo ?? ""} placeholder={tipo === "tour" ? "El recorrido" : "La Ruta"} className={CAMPO} />
+          </label>
+        </div>
+        <label className={ETIQ}>
+          Texto del recorrido
+          <textarea name="recorrido_texto" rows={4} defaultValue={evento.recorrido_texto ?? ""} className={AREA} />
+        </label>
+      </Bloque>
+
+      {tipo === "tour" && (
+        <Bloque titulo="Estilo del tour">
+          <div className="flex flex-wrap gap-8">
+            <label className={ETIQ}>
+              Color de fondo
+              <input name="estilo_fondo" type="color" defaultValue={evento.estilo?.color_fondo ?? "#0B0B0C"} className="h-12 w-24 border border-linea" />
+            </label>
+            <label className={ETIQ}>
+              Color de acento
+              <input name="estilo_acento" type="color" defaultValue={evento.estilo?.acento ?? "#00904F"} className="h-12 w-24 border border-linea" />
+            </label>
+          </div>
+        </Bloque>
+      )}
+
+      <Bloque titulo="Plazas e inscripción">
+        <div className="grid gap-5 md:grid-cols-3">
+          <label className={ETIQ}>
+            Plazas (coches)
+            <input name="plazas_totales" type="number" min={0} defaultValue={evento.plazas_totales ?? ""} className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Abre la inscripción
+            <input name="inscripcion_abre" type="datetime-local" defaultValue={evento.inscripcion_abre} className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Cierra la inscripción
+            <input name="inscripcion_cierra" type="datetime-local" defaultValue={evento.inscripcion_cierra} className={CAMPO} />
+          </label>
+        </div>
+        <label className="flex items-center gap-3 font-semibold">
+          <input name="lista_espera" type="checkbox" defaultChecked={evento.lista_espera ?? true} className="h-5 w-5 accent-verde" />
+          Lista de espera cuando se llene
+        </label>
+        <p className="text-sm text-gris-oscuro">Las tarifas se añadirán en el siguiente paso del panel.</p>
+      </Bloque>
+
+      <Bloque titulo="Solo para inscritos">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Enlace al grupo de WhatsApp
+            <input name="whatsapp_grupo_url" type="url" defaultValue={evento.whatsapp_grupo_url ?? ""} placeholder="https://chat.whatsapp.com/…" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Enlace al roadbook
+            <input name="roadbook_url" type="url" defaultValue={evento.roadbook_url ?? ""} className={CAMPO} />
+          </label>
+        </div>
+      </Bloque>
+
+      <Bloque titulo="Publicación">
+        <label className="flex items-center gap-3 font-semibold">
+          <input name="publicado" type="checkbox" defaultChecked={evento.publicado ?? false} className="h-5 w-5 accent-verde" />
+          Publicado (visible para los miembros en la app)
+        </label>
+        <label className="flex items-center gap-3 font-semibold">
+          <input name="visible_en_web" type="checkbox" defaultChecked={evento.visible_en_web ?? true} className="h-5 w-5 accent-verde" />
+          Visible también en la web pública
+        </label>
+        <label className={`${ETIQ} max-w-md`}>
+          Dirección web (slug)
+          <input name="slug" defaultValue={evento.slug ?? ""} placeholder="Se genera sola a partir del nombre" className={CAMPO} />
+        </label>
+      </Bloque>
+
+      <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-linea bg-blanco py-4">
+        <button type="submit" disabled={guardando} className="h-12 rounded-full bg-verde px-8 font-bold text-blanco disabled:opacity-60">
+          {guardando ? "Guardando…" : evento.id ? "Guardar cambios" : "Crear evento"}
+        </button>
+        {estado.ok && (
+          <span role="status" className="font-semibold text-verde-texto">
+            Guardado
+          </span>
+        )}
+        {estado.error && (
+          <span role="alert" className="font-semibold text-red-700">
+            {estado.error}
+          </span>
+        )}
+      </div>
+    </form>
+  );
+}
