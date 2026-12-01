@@ -53,6 +53,12 @@ export async function guardarPost(_prev: EstadoFormulario, f: FormData): Promise
     if (error.code === "23505") return { error: "Ya existe un artículo con esa dirección web (slug). Cámbiala." };
     return { error: `No se pudo guardar: ${error.message}` };
   }
+  // Una crónica queda enlazada desde la ficha de su evento.
+  await supabase.from("eventos").update({ cronica_post_id: null }).eq("cronica_post_id", data.id);
+  if (datos.categoria === "cronicas" && datos.evento_id) {
+    await supabase.from("eventos").update({ cronica_post_id: data.id }).eq("id", datos.evento_id);
+  }
+  updateTag("eventos");
   revalidatePath("/admin/news");
   updateTag("posts");
   if (!id) redirect(`/admin/news/${data.id}?creado=1`);
