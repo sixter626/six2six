@@ -45,3 +45,29 @@ export function fechaCorta(iso: string | null | undefined): string {
     new Date(iso),
   );
 }
+
+const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("es-ES", { timeZone: ZONA, ...o });
+
+/** "30 ENE 2027" o, si dura varios días, "8–14 ABR 2027" */
+export function fechaEvento(inicio: string, fin?: string | null): string {
+  const a = new Date(inicio);
+  const limpiar = (t: string) => t.replace(".", "").toUpperCase();
+  if (!fin) return limpiar(fmt({ day: "numeric", month: "short", year: "numeric" }).format(a));
+  const b = new Date(fin);
+  const mismoDia = fmt({ dateStyle: "short" }).format(a) === fmt({ dateStyle: "short" }).format(b);
+  if (mismoDia) return limpiar(fmt({ day: "numeric", month: "short", year: "numeric" }).format(a));
+  const mismoMes = fmt({ month: "numeric", year: "numeric" }).format(a) === fmt({ month: "numeric", year: "numeric" }).format(b);
+  if (mismoMes)
+    return `${fmt({ day: "numeric" }).format(a)}–${limpiar(fmt({ day: "numeric", month: "short", year: "numeric" }).format(b))}`;
+  return `${limpiar(fmt({ day: "numeric", month: "short" }).format(a))} – ${limpiar(fmt({ day: "numeric", month: "short", year: "numeric" }).format(b))}`;
+}
+
+/** "09:00" */
+export function horaEvento(iso: string): string {
+  return fmt({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
+}
+
+/** "MARZO 2027" */
+export function mesEvento(iso: string): string {
+  return fmt({ month: "long", year: "numeric" }).format(new Date(iso)).replace(" de ", " ").toUpperCase();
+}

@@ -1,0 +1,67 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { clientePublico } from "@/lib/supabase/publico";
+
+export type Evento = {
+  id: string;
+  slug: string;
+  serie: string | null;
+  titulo: string;
+  subtitulo: string | null;
+  tipo: "ruta" | "tour" | "trackday" | "gala" | "otro";
+  texto_destacado: string | null;
+  resumen: string | null;
+  poster_url: string | null;
+  hero_tipo: "imagen" | "video";
+  hero_url: string | null;
+  fecha_inicio: string;
+  fecha_fin: string | null;
+  lugar_salida: string | null;
+  distancia_km: number | null;
+  recorrido_titulo: string | null;
+  recorrido_texto: string | null;
+  recorrido_foto_url: string | null;
+  estilo: { color_fondo?: string; acento?: string } | null;
+  plazas_totales: number | null;
+};
+
+const CAMPOS =
+  "id, slug, serie, titulo, subtitulo, tipo, texto_destacado, resumen, poster_url, hero_tipo, hero_url, fecha_inicio, fecha_fin, lugar_salida, distancia_km, recorrido_titulo, recorrido_texto, recorrido_foto_url, estilo, plazas_totales";
+
+// Eventos publicados y visibles en la web. Se refrescan al guardar en el panel (etiqueta "eventos").
+export async function eventosWeb(): Promise<{ proximos: Evento[]; pasados: Evento[] }> {
+  "use cache";
+  cacheTag("eventos");
+  cacheLife("hours");
+  const { data } = await clientePublico()
+    .from("eventos")
+    .select(CAMPOS)
+    .eq("publicado", true)
+    .eq("visible_en_web", true)
+    .order("fecha_inicio", { ascending: true });
+  const ahora = Date.now();
+  const todos = (data ?? []) as Evento[];
+  const finDe = (e: Evento) => new Date(e.fecha_fin ?? e.fecha_inicio).getTime();
+  return {
+    proximos: todos.filter((e) => finDe(e) >= ahora),
+    pasados: todos.filter((e) => finDe(e) < ahora).reverse(),
+  };
+}
+
+export async function eventoPorSlug(slug: string): Promise<Evento | null> {
+  "use cache";
+  cacheTag("eventos");
+  cacheLife("hours");
+  const { data } = await clientePublico()
+    .from("eventos")
+    .select(CAMPOS)
+    .eq("slug", slug)
+    .eq("publicado", true)
+    .eq("visible_en_web", true)
+    .maybeSingle();
+  return (data as Evento) ?? null;
+}
+
+export function etiquetaTipo(tipo: string) {
+  return ({ ruta: "Ruta", tour: "Tour", trackday: "Trackday", gala: "Gala", otro: "Evento" } as Record<string, string>)[tipo] ?? "Evento";
+}

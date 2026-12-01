@@ -1,0 +1,36 @@
+import Link from "next/link";
+import type { Evento } from "@/lib/eventos";
+import { etiquetaTipo } from "@/lib/eventos";
+import { fechaEvento } from "@/lib/fechas";
+
+export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento; pasado?: boolean; oscuro?: boolean }) {
+  return (
+    <Link href={`/eventos/${e.slug}`} className="group flex flex-col gap-3">
+      <span className={`relative block aspect-[3/4] overflow-hidden ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
+        {e.poster_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={e.poster_url}
+            alt=""
+            className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${pasado ? "grayscale-[60%]" : ""}`}
+          />
+        ) : null}
+        {pasado && (
+          <span className="absolute left-3 top-3 rounded-full bg-negro px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-blanco">
+            FINALIZADO
+          </span>
+        )}
+      </span>
+      <span className="flex items-center gap-2">
+        <span className="rounded-full bg-verde px-2.5 py-0.5 text-[10px] font-bold tracking-[0.1em] text-blanco uppercase">
+          {etiquetaTipo(e.tipo)}
+        </span>
+        <span className={`text-xs font-semibold ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>
+          {fechaEvento(e.fecha_inicio, e.fecha_fin)}
+        </span>
+      </span>
+      <span className="text-lg leading-tight font-bold">{e.titulo}</span>
+      <span className="text-sm font-bold underline-offset-4 group-hover:underline">Ver evento</span>
+    </Link>
+  );
+}

@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { exigirEquipo } from "@/lib/equipo";
 import { localAISO } from "@/lib/fechas";
@@ -76,6 +76,7 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     return { error: `No se pudo guardar: ${error.message}` };
   }
   revalidatePath("/admin/eventos");
+  updateTag("eventos");
   if (!id) redirect(`/admin/eventos/${data.id}?creado=1`);
   return { ok: true };
 }
@@ -87,5 +88,6 @@ export async function borrarEvento(f: FormData) {
   const supabase = await crearClienteServidor();
   await supabase.from("eventos").delete().eq("id", id);
   revalidatePath("/admin/eventos");
+  updateTag("eventos");
   redirect("/admin/eventos");
 }
