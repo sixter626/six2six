@@ -60,6 +60,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
           <label className={ETIQ}>
             Nombre del evento *
             <input name="titulo" required defaultValue={evento.titulo} placeholder="Ruta Calçotada" className={CAMPO} />
+            <span className="font-normal text-gris-oscuro">Sin el año: la fecha ya lo muestra y la dirección web lo añade sola.</span>
           </label>
           <label className={ETIQ}>
             Tipo *
@@ -208,7 +209,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
         </label>
         <label className={`${ETIQ} max-w-md`}>
           Dirección web (slug)
-          <input name="slug" defaultValue={evento.slug ?? ""} placeholder="Se genera sola a partir del nombre" className={CAMPO} />
+          <input name="slug" defaultValue={evento.slug ?? ""} placeholder="Se genera sola: nombre + año" className={CAMPO} />
         </label>
       </Bloque>
 
