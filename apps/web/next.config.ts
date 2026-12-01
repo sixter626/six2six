@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Fotos del almacén de Supabase: Vercel las sirve reducidas al tamaño de cada tarjeta.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "obrbrngkqotbmrwajgwv.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    formats: ["image/avif", "image/webp"],
+  },
   // Direcciones antiguas del blog de Wix → Sixter News
   async redirects() {
     return [

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/contenido";
 import { CATEGORIAS } from "@/lib/contenido";
@@ -8,8 +9,14 @@ export function TarjetaNews({ p, oscuro = false }: { p: Post; oscuro?: boolean }
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-3">
       <span className={`relative block aspect-[4/3] overflow-hidden ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
         {p.portada_url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.portada_url} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          <Image
+            src={p.portada_url}
+            alt=""
+            fill
+            unoptimized={!p.portada_url.includes(".supabase.co/")}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
         )}
         {p.exclusivo && (
           <span className="absolute left-3 top-3 rounded-full bg-negro px-3 py-1 text-[10px] font-bold tracking-[0.1em] text-blanco">MIEMBROS</span>

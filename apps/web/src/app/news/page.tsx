@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Cabecera } from "@/components/web/cabecera";
@@ -55,10 +56,9 @@ async function Listado({ searchParams }: { searchParams: Params }) {
 
       {destacado && (
         <Link href={`/news/${destacado.slug}`} className="group grid items-end gap-8 md:grid-cols-2">
-          <span className="block aspect-[4/3] overflow-hidden bg-superficie-oscura">
+          <span className="relative block aspect-[4/3] overflow-hidden bg-superficie-oscura">
             {destacado.portada_url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={destacado.portada_url} alt="" className="h-full w-full object-cover" />
+              <Image src={destacado.portada_url} alt="" fill priority unoptimized={!destacado.portada_url.includes(".supabase.co/")} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             )}
           </span>
           <span className="flex flex-col gap-4">
