@@ -16,7 +16,9 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const esTour = e.tipo === "tour";
   const fondo = esTour ? e.estilo?.color_fondo ?? "#0B0B0C" : "#FFFFFF";
   const acento = esTour ? e.estilo?.acento ?? "#00904F" : "#00904F";
-  const oscuro = esTour;
+  const hex = fondo.replace("#", "");
+  const lum = (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000;
+  const oscuro = lum < 140;
   const datos = esTour
     ? [["Fechas", fechaEvento(e.fecha_inicio, e.fecha_fin)]]
     : ([

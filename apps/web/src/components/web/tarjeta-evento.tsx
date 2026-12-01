@@ -14,9 +14,15 @@ export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento
             alt=""
             className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${pasado ? "grayscale-[60%]" : ""}`}
           />
-        ) : null}
+        ) : (
+          <span className="absolute inset-0 flex flex-col justify-between bg-negro p-5 text-blanco">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marca/six2six-monograma-blanco.svg" alt="" width={28} height={28} className="opacity-60" />
+            <span className="titulo text-2xl leading-none md:text-3xl">{e.titulo}</span>
+          </span>
+        )}
         {pasado && (
-          <span className="absolute left-3 top-3 rounded-full bg-negro px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-blanco">
+          <span className="absolute right-3 top-3 rounded-full bg-negro px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-blanco">
             FINALIZADO
           </span>
         )}

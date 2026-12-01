@@ -8,7 +8,7 @@ export default async function Eventos() {
   const supabase = await crearClienteServidor();
   const { data: eventos, error } = await supabase
     .from("eventos")
-    .select("id, titulo, tipo, fecha_inicio, publicado, plazas_totales, serie")
+    .select("id, titulo, tipo, fecha_inicio, publicado, plazas_totales, serie, ejemplo")
     .order("fecha_inicio", { ascending: false });
 
   return (
@@ -61,6 +61,9 @@ export default async function Eventos() {
                     >
                       {e.publicado ? "Publicado" : "Borrador"}
                     </span>
+                    {e.ejemplo && (
+                      <span className="ml-2 rounded-full border border-linea px-3 py-1 text-xs font-bold text-gris-oscuro">Ejemplo</span>
+                    )}
                   </td>
                 </tr>
               ))}

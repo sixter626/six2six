@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { crearClienteServidor } from "@/lib/supabase/server";
+import { cargarEjemplos, borrarEjemplos } from "./ejemplos";
 
 async function contar(tabla: string, filtro?: [string, string]) {
   const supabase = await crearClienteServidor();
@@ -10,7 +11,8 @@ async function contar(tabla: string, filtro?: [string, string]) {
 }
 
 export default async function Resumen() {
-  const [eventos, publicados, solicitudes, miembros] = await Promise.all([
+  const [ejemplos, eventos, publicados, solicitudes, miembros] = await Promise.all([
+    contar("eventos", ["ejemplo", "true"]),
     contar("eventos"),
     contar("eventos", ["publicado", "true"]),
     contar("solicitudes_admision", ["estado", "nueva"]),
@@ -38,6 +40,27 @@ export default async function Resumen() {
           </div>
         ))}
       </div>
+      <section className="flex flex-col gap-3 border border-linea bg-superficie p-6">
+        <h2 className="titulo text-xl">Contenido de ejemplo</h2>
+        <p className="max-w-2xl text-sm text-gris-oscuro">
+          Eventos, News y sponsors de muestra para ver la web llena. Van marcados como ejemplo y se borran de una vez sin tocar lo que hayáis creado vosotros.
+          {ejemplos > 0 ? ` Ahora hay ${ejemplos} eventos de ejemplo.` : ""}
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <form action={cargarEjemplos}>
+            <button type="submit" className="rounded-full bg-negro px-5 py-2.5 text-sm font-bold text-blanco">
+              Cargar ejemplos
+            </button>
+          </form>
+          {ejemplos > 0 && (
+            <form action={borrarEjemplos}>
+              <button type="submit" className="rounded-full border border-negro px-5 py-2.5 text-sm font-bold">
+                Borrar ejemplos
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
