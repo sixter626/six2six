@@ -12,6 +12,26 @@ import { fechaEvento } from "@/lib/fechas";
 function Cuerpo({ texto }: { texto: string }) {
   const bloques: ReactNode[] = texto.split(/\n{2,}/).map((b, i) => {
     const t = b.trim();
+    const img = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (img)
+      return (
+        <figure key={i} className="my-2 flex flex-col gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img[2]} alt={img[1]} className="w-full" />
+          {img[1] && <figcaption className="text-sm text-gris-oscuro">{img[1]}</figcaption>}
+        </figure>
+      );
+    if (t.startsWith("@video ")) {
+      const url = t.slice(7).trim();
+      const yt = url.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+      return yt ? (
+        <iframe key={i} className="aspect-video w-full" src={`https://www.youtube.com/embed/${yt[1]}`} title="Vídeo" allowFullScreen />
+      ) : (
+        <a key={i} href={url} className="font-bold underline">
+          Ver vídeo
+        </a>
+      );
+    }
     if (t.startsWith("## ")) return <h2 key={i} className="titulo mt-6 text-2xl md:text-3xl">{t.slice(3)}</h2>;
     if (t.startsWith("> "))
       return (
@@ -20,7 +40,7 @@ function Cuerpo({ texto }: { texto: string }) {
         </blockquote>
       );
     return (
-      <p key={i} className="text-lg leading-relaxed text-[#3A3D42]">
+      <p key={i} className="text-lg leading-relaxed whitespace-pre-line text-[#3A3D42]">
         {t}
       </p>
     );

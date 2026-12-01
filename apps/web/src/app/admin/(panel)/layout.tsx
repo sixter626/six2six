@@ -12,6 +12,7 @@ const SECCIONES = [
   { href: "#", label: "Inscripciones", lista: false },
   { href: "#", label: "News", lista: false },
   { href: "#", label: "Sponsors", lista: false },
+  { href: "/admin/importar", label: "Importar desde Wix", lista: true },
   { href: "#", label: "Ajustes", lista: false },
 ];
 
