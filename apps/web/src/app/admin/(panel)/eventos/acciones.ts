@@ -37,7 +37,9 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
   const datos = {
     titulo,
     tipo,
-    slug: texto(f, "slug") ? slugDe(texto(f, "slug")!) : slugDe(`${titulo}-${fecha_inicio.slice(0, 4)}`),
+    slug: texto(f, "slug")
+      ? slugDe(texto(f, "slug")!)
+      : slugDe(titulo.includes(fecha_inicio.slice(0, 4)) ? titulo : `${titulo}-${fecha_inicio.slice(0, 4)}`),
     serie: texto(f, "serie") ? slugDe(texto(f, "serie")!) : null,
     subtitulo: texto(f, "subtitulo"),
     resumen: texto(f, "resumen"),
