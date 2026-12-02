@@ -174,6 +174,16 @@ export function FormularioHome({
         )}
       </Bloque>
 
+      <Bloque
+        titulo="Instagram"
+        ayuda="Las 6 últimas publicaciones de @6to6motor llegan a través de Behold (gratis). Pega aquí el enlace de su feed JSON. Se actualiza solo una vez al día."
+      >
+        <label className={ETIQ}>
+          Enlace del feed de Behold
+          <input name="instagram" type="url" defaultValue={ajustes.instagram} placeholder="https://feeds.behold.so/…" className={CAMPO} />
+        </label>
+      </Bloque>
+
       <Bloque titulo="Productos destacados" ayuda="Pega hasta 4 enlaces de productos de la tienda Shopify. Foto, nombre y precio se leen solos al guardar. Si no hay ninguno, el bloque no sale.">
         <label className={ETIQ}>
           Enlace “Ir a la tienda”

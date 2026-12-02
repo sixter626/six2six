@@ -71,6 +71,10 @@ def home(html):
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #5F6368">[PRECIO] €</span>', regex=True)
     html = sub(html, "[PRECIO] €", "{{ p.precio }}")
     html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
+    # Instagram: últimas publicaciones del feed (Behold)
+    html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 0; background: #DADDE0"></div>',
+               '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 0; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)
+    html = sub(html, '<a href="#instagram" style="font-size: 14px', '<a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style="font-size: 14px')
     # 6TO6TV: miniatura y título del vídeo; el botón abre YouTube
     html = sub(html, r'(<div style="position: relative; height: 640px; background: #1F2124; display: flex; align-items: center; justify-content: center)(">)',
                r'\1; overflow: hidden\2<x-foto src="{{ tv.foto }}" degradado ampliar></x-foto>', regex=True)

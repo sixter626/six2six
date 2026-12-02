@@ -23,6 +23,7 @@ export type AjustesHome = {
   recientes: string[]; // ids de eventos: el primero es el destacado
   tv: { url?: string; titulo?: string; foto?: string | null };
   tienda?: string;
+  instagram?: string; // URL del feed JSON de Behold
   productos: { url: string; titulo?: string; precio?: string; foto?: string | null; error?: string }[];
 };
 

@@ -98,11 +98,14 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
   const productos = await Promise.all(urls.map(leerShopify));
   productos.forEach((p, i) => p.error && avisos.push(`Producto ${i + 1}: ${p.error}`));
 
-  const bloques: AjustesHome = { hero, recientes, tv, tienda: t(f, "tienda"), productos };
+  const instagram = t(f, "instagram");
+  if (instagram && !/^https:\/\/feeds\.behold\.so\//.test(instagram)) avisos.push("Instagram: el enlace debe empezar por https://feeds.behold.so/");
+  const bloques: AjustesHome = { hero, recientes, tv, tienda: t(f, "tienda"), instagram, productos };
   const supabase = await crearClienteServidor();
   const { error } = await supabase.from("paginas").upsert({ slug: "home", titulo: "Home", bloques, actualizada: new Date().toISOString() });
   if (error) return { error: `No se pudo guardar: ${error.message}` };
   updateTag("home");
+  updateTag("instagram");
   revalidatePath("/admin/home");
   return { ok: true, avisos };
 }

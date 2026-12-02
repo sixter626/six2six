@@ -5,6 +5,7 @@ import { postsWeb, sponsorsWeb, CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento, mesEvento } from "@/lib/fechas";
 import { ajustesHome, colorCapa } from "@/lib/home";
 import { VideosYouTube } from "@/components/web/videos-youtube";
+import { postsInstagram } from "@/lib/instagram";
 
 const DIA = 86400000;
 const dias = (e: Evento) =>
@@ -14,6 +15,8 @@ const imagenDe = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null) ?
 
 export default async function Home() {
   const [{ proximos, pasados }, posts, sponsors, ajustes] = await Promise.all([eventosWeb(), postsWeb(), sponsorsWeb(), ajustesHome()]);
+  const instagram = await postsInstagram(ajustes.instagram);
+  const perfilIg = "https://www.instagram.com/6to6motor/";
   const tours = proximos.filter((e) => e.tipo === "tour");
   const rutas = proximos.filter((e) => e.tipo !== "tour");
   const todos = [...proximos, ...pasados];
@@ -87,6 +90,7 @@ export default async function Home() {
       href: `/news/${p.slug}`,
       foto: p.portada_url,
     })),
+    instagram: instagram.length ? instagram : Array.from({ length: 6 }, () => ({ href: perfilIg, foto: null, alt: "@6to6motor en Instagram" })),
     hayProductos: productos.length > 0,
     tienda: o(ajustes.tienda) ?? "#",
     productos: productos.map((p) => ({ nombre: p.titulo, precio: p.precio ?? "", foto: p.foto ?? null, href: p.url, nuevo: false })),

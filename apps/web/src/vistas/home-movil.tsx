@@ -384,15 +384,16 @@ export function HomeMovil({ d }: { d: any }) {
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             @6to6motor
           </h2>
-          <a href="https://www.instagram.com/6to6motor/" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
+          <a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
             Síguenos en Instagram
           </a>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "8px" }}>
-          {(d.logos ?? []).map((i: any, $index: number) => (
+          {(d.instagram ?? []).map((i: any, $index: number) => (
             <Fragment key={$index}>
-              <div style={{ aspectRatio: "3 / 4", borderRadius: "0", background: "#DADDE0" }}>
-              </div>
+              <a href={i.href} target="_blank" rel="noopener" aria-label={i.alt} style={{ position: "relative", overflow: "hidden", display: "block", aspectRatio: "3 / 4", borderRadius: "0", background: "#DADDE0" }}>
+                {i.foto ? <><img src={i.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /></> : null}
+              </a>
             </Fragment>
           ))}
         </div>
