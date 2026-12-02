@@ -331,7 +331,7 @@ export function HomeMovil({ d }: { d: any }) {
               {(d.productos ?? []).map((p: any, $index: number) => (
                 <Fragment key={$index}>
                   <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#0B0B0C" }}>
-                    <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {p.foto ? <><img src={p.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /></> : null}
                       {(p.nuevo) ? (
                         <>

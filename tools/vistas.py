@@ -65,7 +65,7 @@ def home(html):
     html = sub(html, r'\s*<span[^>]*>Productos, precios y stock se cargan[^<]*</span>', "", regex=True)
     html = sub(html, '<a href="#shop" style="display: flex', '<a href="{{ p.href }}" target="_blank" rel="noopener" style="display: flex')
     html = sub(html, '<a href="#shop" style="font-size: 14px; font-weight: 700', '<a href="{{ tienda }}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 700')
-    html = sub(html, r'aspect-ratio: 3 / 4(; border-radius: 0; background: #F3F4F5; display: flex; align-items: center; justify-content: center">\s*<span[^>]*>\[FOTO PRODUCTO\])', r'aspect-ratio: 1 / 1; overflow: hidden\1', regex=True)
+    html = sub(html, r'aspect-ratio: 3 / 4(; border-radius: 0; background: #F3F4F5; display: flex; align-items: center; justify-content: center">\s*<span[^>]*>\[FOTO PRODUCTO\])', r'aspect-ratio: 3 / 4; overflow: hidden\1', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO PRODUCTO\]</span>', "p.foto")
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700[^"]*">\{\{ p\.nombre \}\}</span>', '<span style="font-size: 13px; font-weight: 600; line-height: 1.35">{{ p.nombre }}</span>', regex=True)
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #5F6368">[PRECIO] €</span>', regex=True)
