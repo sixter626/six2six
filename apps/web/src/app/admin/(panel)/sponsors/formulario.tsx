@@ -1,0 +1,76 @@
+"use client";
+
+import { useActionState } from "react";
+import { guardarSponsor, type EstadoFormulario } from "./acciones";
+import { SubirImagen } from "@/components/admin/subir-imagen";
+
+export type SponsorFormulario = {
+  id?: string;
+  nombre?: string;
+  nivel?: string;
+  logo_url?: string | null;
+  web_url?: string | null;
+  texto?: string | null;
+  orden?: number;
+  activo?: boolean;
+};
+
+const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+
+export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
+  const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarSponsor, {});
+  return (
+    <form action={accion} className="flex max-w-3xl flex-col gap-8">
+      {s.id && <input type="hidden" name="id" value={s.id} />}
+      <div className="grid gap-5 md:grid-cols-2">
+        <label className={ETIQ}>
+          Nombre *
+          <input name="nombre" required defaultValue={s.nombre} className={CAMPO} />
+        </label>
+        <label className={ETIQ}>
+          Nivel
+          <select name="nivel" defaultValue={s.nivel ?? "partner"} className={CAMPO}>
+            <option value="main">Main sponsor</option>
+            <option value="premium">Premium partner</option>
+            <option value="partner">Partner</option>
+            <option value="colaborador">Colaborador</option>
+          </select>
+          <span className="font-normal text-gris-oscuro">El Main sponsor sale aparte, a la izquierda, bajo el hero.</span>
+        </label>
+        <label className={ETIQ}>
+          Web
+          <input name="web_url" type="url" defaultValue={s.web_url ?? ""} placeholder="https://…" className={CAMPO} />
+        </label>
+        <label className={ETIQ}>
+          Orden
+          <input name="orden" type="number" defaultValue={s.orden ?? 0} className={CAMPO} />
+          <span className="font-normal text-gris-oscuro">Los números más bajos salen primero.</span>
+        </label>
+        <label className={`${ETIQ} md:col-span-2`}>
+          Texto (página Sponsors)
+          <textarea name="texto" rows={3} defaultValue={s.texto ?? ""} className="w-full border border-linea p-4 text-base outline-none focus:border-negro" />
+        </label>
+      </div>
+      <SubirImagen
+        nombre="logo_url"
+        etiqueta="Logo (PNG o SVG con fondo transparente, en oscuro)"
+        valor={s.logo_url}
+        carpeta="sponsors"
+        proporcion="3 / 1"
+        aceptar="image/png,image/svg+xml,image/webp,image/jpeg"
+      />
+      <label className="flex items-center gap-3 font-semibold">
+        <input type="checkbox" name="activo" defaultChecked={s.activo ?? true} className="size-5" />
+        Visible en la web
+      </label>
+      <div className="flex items-center gap-4 border-t border-linea pt-6">
+        <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
+          {guardando ? "Guardando…" : "Guardar"}
+        </button>
+        {estado.error && <p role="alert" className="font-semibold text-red-700">{estado.error}</p>}
+        {estado.ok && <p role="status" className="font-semibold text-verde-texto">Guardado.</p>}
+      </div>
+    </form>
+  );
+}

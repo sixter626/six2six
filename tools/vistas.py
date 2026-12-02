@@ -49,14 +49,32 @@ def sub(html, viejo, nuevo, regex=False, n=None):
 
 
 def home(html):
-    html = foto_en_padre(html, r'<span[^>]*>\[FOTO HERO[^<]*</span>', "hero.imagen", ' video="{{ hero.video }}" degradado')
+    html = foto_en_padre(html, r'<span[^>]*>\[FOTO HERO[^<]*</span>', "hero.imagen", ' video="{{ hero.video }}" posicion="{{ hero.posicion }}" capa="{{ hero.capa }}" degradado')
     html = sub(html, r'(<div style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 \d+px 80px)', r'\1; position: relative', regex=True)
-    html = sub(html, "COLLECTION TOUR", "{{ hero.etiqueta }}")
+    html = sub(html, r'(<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba\(255,255,255,0.8\)[^>]*>)COLLECTION TOUR</span>',
+               r'<sc-if value="{{ hero.etiqueta }}">\1{{ hero.etiqueta }}</span></sc-if>', regex=True)
     if "ABRIL 2027 · Plazas limitadas" in html:
         html = sub(html, "ABRIL 2027 · Plazas limitadas", "{{ hero.meta }}")
     html = sub(html, "TOKYO<br>DRIFT", "{{ hero.titulo }}")
     html = sub(html, "Varios días cruzando el Atlas en caravana. Hoteles, rutas y asistencia incluidos para los Sixters.", "{{ hero.texto }}")
     html = sub(html, r'href="Tour(?:Movil)?\.dc\.html"(\s+style="height: 52px)', r'href="{{ hero.href }}"\1', regex=True)
+    html = sub(html, "Ver evento</a>", "{{ hero.cta }}</a>", n=1)
+    html = sub(html, r'(<a href="\{\{ hero\.href \}\}"[\s\S]*?</a>)', r'<sc-if value="{{ hero.cta }}">\1</sc-if>', regex=True)
+    # Shop: productos leídos de Shopify, sin descuento ni nota al pie
+    html = sub(html, r'\s*<span[^>]*>Miembros: \[DESCUENTO\]% con tu código</span>', "", regex=True)
+    html = sub(html, r'\s*<span[^>]*>Productos, precios y stock se cargan[^<]*</span>', "", regex=True)
+    html = sub(html, '<a href="#shop" style="display: flex', '<a href="{{ p.href }}" target="_blank" rel="noopener" style="display: flex')
+    html = sub(html, '<a href="#shop" style="font-size: 14px; font-weight: 700', '<a href="{{ tienda }}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 700')
+    html = foto_en_padre(html, r'<span[^>]*>\[FOTO PRODUCTO\]</span>', "p.foto")
+    html = sub(html, "[PRECIO] €", "{{ p.precio }}")
+    html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
+    # 6TO6TV: miniatura y título del vídeo; el botón abre YouTube
+    html = sub(html, r'(<div style="position: relative; height: 640px; background: #1F2124; display: flex; align-items: center; justify-content: center">)',
+               r'\1<x-foto src="{{ tv.foto }}" degradado></x-foto>', regex=True)
+    html = sub(html, '<button type="button" aria-label="Reproducir vídeo" style="', '<a href="{{ tv.url }}" target="_blank" rel="noopener" aria-label="Reproducir vídeo" style="position: relative; text-decoration: none; ')
+    html = sub(html, "</button>", "</a>", n=1)
+    html = sub(html, "[VÍDEO DESTACADO DE YOUTUBE]", "{{ tv.titulo }}")
+    html = sub(html, r'(<!-- 6TO6TV -->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ tv.url }}">\2</sc-if>', regex=True)
     html = sub(html, "[LOGO MAIN SPONSOR]", '<x-logo src="{{ main.logo }}" nombre="{{ main.nombre }}"></x-logo>')
     html = sub(html, r'(as="l"[\s\S]*?)\[LOGO\]', r'\1<x-logo src="{{ l.logo }}" nombre="{{ l.nombre }}"></x-logo>', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[PÓSTER TOUR\]</span>', "t.poster")

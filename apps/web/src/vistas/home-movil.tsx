@@ -10,7 +10,7 @@ export function HomeMovil({ d }: { d: any }) {
     <div style={{ background: "#FFFFFF", color: "#0B0B0C", fontFamily: "Archivo, system-ui, sans-serif", minHeight: "100vh" }}>
       {/* HERO A SANGRE CON MENÚ ENCIMA */}
       <section style={{ position: "relative", height: "640px", background: "#1F2124", color: "#FFFFFF", display: "flex", alignItems: "flex-end" }}>
-        {d.hero.video ? <><video src={d.hero.video} autoPlay muted loop playsInline style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : d.hero.imagen ? <><img src={d.hero.imagen} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+        {d.hero.video ? <><video src={d.hero.video} autoPlay muted loop playsInline style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: d.hero.posicion || "center"}} />{d.hero.capa ? <div style={{position: "absolute", inset: 0, background: d.hero.capa}} /> : null}<div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : d.hero.imagen ? <><img src={d.hero.imagen} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: d.hero.posicion || "center"}} />{d.hero.capa ? <div style={{position: "absolute", inset: 0, background: d.hero.capa}} /> : null}<div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
         <header style={{ position: "absolute", top: "0", left: "0", right: "0" }}>
           <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "16px 20px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
             <a href="/" style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "24px", letterSpacing: "0.02em", textDecoration: "none", color: "#FFFFFF" }}>
@@ -42,9 +42,13 @@ export function HomeMovil({ d }: { d: any }) {
         <div style={{ width: "100%", maxWidth: "1360px", margin: "0 auto", padding: "0 20px 80px", position: "relative", boxSizing: "border-box" }}>
           <div style={{ maxWidth: "660px", display: "flex", flexDirection: "column", gap: "18px" }}>
             <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", padding: "5px 10px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.8)", background: "transparent", color: "#FFFFFF" }}>
-                {String(d.hero.etiqueta ?? '')}
-              </span>
+              {(d.hero.etiqueta) ? (
+                <>
+                  <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.14em", padding: "5px 10px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.8)", background: "transparent", color: "#FFFFFF" }}>
+                    {String(d.hero.etiqueta ?? '')}
+                  </span>
+                </>
+              ) : null}
             </div>
             <h1 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "46px", lineHeight: "0.9", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
               {String(d.hero.titulo ?? '')}
@@ -53,13 +57,17 @@ export function HomeMovil({ d }: { d: any }) {
               {String(d.hero.texto ?? '')}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "6px" }}>
-              <a href={d.hero.href} style={{ height: "52px", padding: "0 28px", borderRadius: "999px", background: String(d.verde ?? ''), color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", fontSize: "15px", fontWeight: "700", textDecoration: "none" }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
-                  <path d="M7 4l13 8-13 8z">
-                  </path>
-                </svg>
-                Ver evento
-              </a>
+              {(d.hero.cta) ? (
+                <>
+                  <a href={d.hero.href} style={{ height: "52px", padding: "0 28px", borderRadius: "999px", background: String(d.verde ?? ''), color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", fontSize: "15px", fontWeight: "700", textDecoration: "none" }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                      <path d="M7 4l13 8-13 8z">
+                      </path>
+                    </svg>
+                    {String(d.hero.cta ?? '')}
+                  </a>
+                </>
+              ) : null}
             </div>
           </div>
         </div>
@@ -303,72 +311,73 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* SHOP (productos destacados desde Shopify) */}
-      <section id="shop" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", flexWrap: "wrap" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: String(d.verde ?? '') }}>
-              SHOP OFICIAL
-            </span>
-            <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
-              Productos destacados
-            </h2>
-          </div>
-          <a href="#shop" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
-            Ir a la tienda
-          </a>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px 12px" }}>
-          {(d.productos ?? []).map((p: any, $index: number) => (
-            <Fragment key={$index}>
-              <a href="#shop" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#0B0B0C" }}>
-                <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
-                    [FOTO PRODUCTO]
-                  </span>
-                  {(p.nuevo) ? (
-                    <>
-                      <span style={{ position: "absolute", left: "12px", top: "12px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", padding: "5px 10px", borderRadius: "999px", background: "#0B0B0C", color: "#FFFFFF" }}>
-                        NUEVO
-                      </span>
-                    </>
-                  ) : null}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontSize: "15px", fontWeight: "700", lineHeight: "1.3" }}>
-                    {String(p.nombre ?? '')}
-                  </span>
-                  <span style={{ fontSize: "15px", fontWeight: "700", whiteSpace: "nowrap" }}>
-                    [PRECIO] €
-                  </span>
-                </div>
-                <span style={{ fontSize: "12px", fontWeight: "600", lineHeight: "1.4", color: String(d.verde ?? '') }}>
-                  Miembros: [DESCUENTO]% con tu código
+      {(d.hayProductos) ? (
+        <>
+          <section id="shop" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: String(d.verde ?? '') }}>
+                  SHOP OFICIAL
                 </span>
+                <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
+                  Productos destacados
+                </h2>
+              </div>
+              <a href={d.tienda} target="_blank" rel="noopener" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
+                Ir a la tienda
               </a>
-            </Fragment>
-          ))}
-        </div>
-        <span style={{ fontSize: "12px", color: "#5F6368" }}>
-          Productos, precios y stock se cargan automáticamente desde Shopify. La compra se completa en la tienda.
-        </span>
-      </section>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px 12px" }}>
+              {(d.productos ?? []).map((p: any, $index: number) => (
+                <Fragment key={$index}>
+                  <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#0B0B0C" }}>
+                    <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {p.foto ? <><img src={p.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /></> : null}
+                      {(p.nuevo) ? (
+                        <>
+                          <span style={{ position: "absolute", left: "12px", top: "12px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", padding: "5px 10px", borderRadius: "999px", background: "#0B0B0C", color: "#FFFFFF" }}>
+                            NUEVO
+                          </span>
+                        </>
+                      ) : null}
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "700", lineHeight: "1.3" }}>
+                        {String(p.nombre ?? '')}
+                      </span>
+                      <span style={{ fontSize: "15px", fontWeight: "700", whiteSpace: "nowrap" }}>
+                        {String(p.precio ?? '')}
+                      </span>
+                    </div>
+                  </a>
+                </Fragment>
+              ))}
+            </div>
+          </section>
+        </>
+      ) : null}
       {/* 6TO6TV */}
-      <section style={{ marginTop: "56px" }}>
-        <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ position: "absolute", left: "20px", top: "36px", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", color: "#FFFFFF" }}>
-            6TO6TV
-          </span>
-          <button type="button" aria-label="Reproducir vídeo" style={{ width: "88px", height: "88px", borderRadius: "44px", border: "0", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
-              <path d="M8 5l12 7-12 7z">
-              </path>
-            </svg>
-          </button>
-          <span style={{ position: "absolute", left: "20px", bottom: "36px", fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>
-            [VÍDEO DESTACADO DE YOUTUBE]
-          </span>
-        </div>
-      </section>
+      {(d.tv.url) ? (
+        <>
+          <section style={{ marginTop: "56px" }}>
+            <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+              <span style={{ position: "absolute", left: "20px", top: "36px", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", color: "#FFFFFF" }}>
+                6TO6TV
+              </span>
+              <a href={d.tv.url} target="_blank" rel="noopener" aria-label="Reproducir vídeo" style={{ position: "relative", textDecoration: "none", width: "88px", height: "88px", borderRadius: "44px", border: "0", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M8 5l12 7-12 7z">
+                  </path>
+                </svg>
+              </a>
+              <span style={{ position: "absolute", left: "20px", bottom: "36px", fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>
+                {String(d.tv.titulo ?? '')}
+              </span>
+            </div>
+          </section>
+        </>
+      ) : null}
       {/* INSTAGRAM */}
       <section id="instagram" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>

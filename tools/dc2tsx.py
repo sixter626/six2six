@@ -136,10 +136,15 @@ class Conv(HTMLParser):
         if tag == "x-foto":
             src = self.expr(HOLE.fullmatch(a["src"].strip()).group(1))
             vid = self.expr(HOLE.fullmatch(a["video"].strip()).group(1)) if a.get("video") else "null"
-            img = '{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}'
+            pos = self.expr(HOLE.fullmatch(a["posicion"].strip()).group(1)) if a.get("posicion") else None
+            img = '{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"' + (f', objectPosition: {pos} || "center"' if pos else "") + '}'
             deg = ""
+            if a.get("capa"):
+                capa = self.expr(HOLE.fullmatch(a["capa"].strip()).group(1))
+                deg += '{' + capa + ' ? <div style={{position: "absolute", inset: 0, background: ' + capa + '}} /> : null}'
+
             if "degradado" in a:
-                deg = '<div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} />'
+                deg += '<div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} />'
             foto = src + " ? <><img src={" + src + "} alt=\"\" style={" + img + "} />" + deg + "</> : null"
             if vid != "null":
                 foto = vid + " ? <><video src={" + vid + "} autoPlay muted loop playsInline style={" + img + "} />" + deg + "</> : " + foto

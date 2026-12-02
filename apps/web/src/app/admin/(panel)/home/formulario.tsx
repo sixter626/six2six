@@ -1,0 +1,215 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { guardarHome, type EstadoHome } from "./acciones";
+import { SubirImagen } from "@/components/admin/subir-imagen";
+import type { AjustesHome } from "@/lib/home";
+
+const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
+const AREA = "w-full border border-linea p-4 text-base outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+const AYUDA = "font-normal text-gris-oscuro";
+
+function Bloque({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="flex flex-col gap-5 border-t border-linea pt-6">
+      <legend className="titulo pb-1 text-xl">{titulo}</legend>
+      {ayuda && <p className="-mt-2 text-sm text-gris-oscuro">{ayuda}</p>}
+      {children}
+    </fieldset>
+  );
+}
+
+export function FormularioHome({
+  ajustes,
+  eventos,
+}: {
+  ajustes: AjustesHome;
+  eventos: { id: string; etiqueta: string; pasado: boolean }[];
+}) {
+  const [estado, accion, guardando] = useActionState<EstadoHome, FormData>(guardarHome, {});
+  const h = ajustes.hero;
+  const [origen, setOrigen] = useState(h.origen);
+  const [media, setMedia] = useState(h.media ?? "imagen");
+  const [opacidad, setOpacidad] = useState(Math.round((h.capa_opacidad ?? 0) * 100));
+  const [color, setColor] = useState(h.capa_color ?? "#000000");
+  const propio = origen === "propio";
+  const pasados = eventos.filter((e) => e.pasado);
+
+  return (
+    <form action={accion} className="flex max-w-4xl flex-col gap-10">
+      <Bloque
+        titulo="Hero"
+        ayuda={
+          propio
+            ? "Contenido propio: sale exactamente lo que escribas aquí."
+            : "Lo que dejes vacío se toma del evento. Rellena un campo solo si quieres cambiarlo en la Home."
+        }
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Qué sale en el hero
+            <select name="origen" value={origen} onChange={(e) => setOrigen(e.target.value as typeof origen)} className={CAMPO}>
+              <option value="auto">El próximo evento (automático)</option>
+              <option value="evento">Un evento que elijo</option>
+              <option value="propio">Contenido propio (no es un evento)</option>
+            </select>
+          </label>
+          {origen === "evento" && (
+            <label className={ETIQ}>
+              Evento
+              <select name="evento_id" defaultValue={h.evento_id ?? ""} className={CAMPO}>
+                <option value="">Elige un evento…</option>
+                {eventos.map((e) => (
+                  <option key={e.id} value={e.id}>{e.etiqueta}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className={ETIQ}>
+            Etiqueta
+            <input name="etiqueta" defaultValue={h.etiqueta} placeholder={propio ? "Ej.: 20 ANIVERSARIO (vacía = no sale)" : "Del evento"} className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Línea junto a la etiqueta
+            <input name="meta" defaultValue={h.meta} placeholder={propio ? "Ej.: Junio 2027" : "Mes · Plazas limitadas"} className={CAMPO} />
+          </label>
+          <label className={`${ETIQ} md:col-span-2`}>
+            Título{propio && " *"}
+            <input name="titulo" defaultValue={h.titulo} placeholder={propio ? "" : "Nombre del evento"} className={CAMPO} />
+          </label>
+          <label className={`${ETIQ} md:col-span-2`}>
+            Texto
+            <textarea name="texto" rows={2} defaultValue={h.texto} placeholder={propio ? "" : "Resumen del evento"} className={AREA} />
+          </label>
+          <label className={ETIQ}>
+            Texto del botón
+            <input name="cta" defaultValue={h.cta} placeholder="Ver evento" className={CAMPO} />
+            <span className={AYUDA}>Déjalo vacío para no mostrar botón.</span>
+          </label>
+          <label className={ETIQ}>
+            Enlace del botón
+            <input name="href" defaultValue={h.href} placeholder={propio ? "/membership o https://…" : "La ficha del evento"} className={CAMPO} />
+          </label>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Fondo
+            <select name="media" value={media} onChange={(e) => setMedia(e.target.value as "imagen" | "video")} className={CAMPO}>
+              <option value="imagen">Foto</option>
+              <option value="video">Vídeo en bucle</option>
+            </select>
+            {!propio && <span className={AYUDA}>Si no subes nada, se usa la foto o vídeo del evento.</span>}
+          </label>
+          <label className={ETIQ}>
+            Encuadre de la foto
+            <select name="posicion" defaultValue={h.posicion ?? "center"} className={CAMPO}>
+              <option value="top">Arriba</option>
+              <option value="center">Centrada</option>
+              <option value="bottom">Abajo</option>
+            </select>
+            <span className={AYUDA}>Qué parte de la foto se prioriza cuando no cabe entera.</span>
+          </label>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          <SubirImagen nombre="imagen" etiqueta={media === "video" ? "Foto de reserva (mientras carga el vídeo)" : "Foto"} valor={h.imagen} carpeta="home" proporcion="16 / 9" />
+          {media === "video" && (
+            <SubirImagen nombre="video" etiqueta="Vídeo (MP4, corto y ligero)" valor={h.video} carpeta="home" proporcion="16 / 9" aceptar="video/mp4,video/webm" />
+          )}
+        </div>
+        <div className="flex flex-col gap-3">
+          <span className="text-sm font-semibold">Capa de color sobre la foto</span>
+          <div className="flex flex-wrap items-center gap-5">
+            <input type="color" name="capa_color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Color de la capa" className="h-12 w-16 border border-linea" />
+            <input
+              type="range"
+              name="capa_opacidad"
+              min={0}
+              max={90}
+              step={5}
+              value={opacidad}
+              onChange={(e) => setOpacidad(Number(e.target.value))}
+              aria-label="Intensidad de la capa"
+              className="w-64 accent-[#00904F]"
+            />
+            <span className="text-sm">{opacidad === 0 ? "Sin capa" : `${opacidad} %`}</span>
+            <span className="relative block h-12 w-24 border border-linea bg-[linear-gradient(135deg,#9AA0A6,#E4E6E8)]">
+              <span className="absolute inset-0" style={{ background: color, opacity: opacidad / 100 }} />
+            </span>
+          </div>
+        </div>
+      </Bloque>
+
+      <Bloque titulo="Eventos recientes" ayuda="Elige qué eventos salen y en qué orden. El primero es el grande. Si no eliges ninguno, salen los últimos celebrados.">
+        <div className="grid gap-5 md:grid-cols-2">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <label key={i} className={ETIQ}>
+              {i === 1 ? "Destacado (grande)" : `Evento ${i}`}
+              <select name={`reciente_${i}`} defaultValue={ajustes.recientes[i - 1] ?? ""} className={CAMPO}>
+                <option value="">{i === 1 ? "Automático" : "—"}</option>
+                {pasados.map((e) => (
+                  <option key={e.id} value={e.id}>{e.etiqueta}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      </Bloque>
+
+      <Bloque titulo="6TO6TV" ayuda="Pega el enlace de un vídeo de YouTube. La foto y el título se leen solos. Si lo dejas vacío, el bloque no sale.">
+        <div className="grid gap-5 md:grid-cols-2">
+          <label className={ETIQ}>
+            Enlace de YouTube
+            <input name="tv_url" type="url" defaultValue={ajustes.tv.url} placeholder="https://www.youtube.com/watch?v=…" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Título (opcional)
+            <input name="tv_titulo" defaultValue={ajustes.tv.titulo} placeholder="El del vídeo en YouTube" className={CAMPO} />
+          </label>
+        </div>
+        {ajustes.tv.foto && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={ajustes.tv.foto} alt="" className="aspect-video w-72 object-cover" />
+        )}
+      </Bloque>
+
+      <Bloque titulo="Productos destacados" ayuda="Pega hasta 4 enlaces de productos de la tienda Shopify. Foto, nombre y precio se leen solos al guardar. Si no hay ninguno, el bloque no sale.">
+        <label className={ETIQ}>
+          Enlace “Ir a la tienda”
+          <input name="tienda" type="url" defaultValue={ajustes.tienda} placeholder="https://shop.6to6motor.com" className={CAMPO} />
+        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          {[1, 2, 3, 4].map((i) => {
+            const p = ajustes.productos[i - 1];
+            return (
+              <div key={i} className="flex gap-3">
+                <span className="block size-12 shrink-0 bg-superficie">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {p?.foto && <img src={p.foto} alt="" className="size-full object-cover" />}
+                </span>
+                <label className={`${ETIQ} flex-1`}>
+                  Producto {i}
+                  <input name={`producto_${i}`} type="url" defaultValue={p?.url} placeholder="https://…/products/…" className={CAMPO} />
+                  {p?.titulo && <span className={AYUDA}>{p.titulo} · {p.precio}</span>}
+                  {p?.error && <span className="font-normal text-red-700">{p.error}</span>}
+                </label>
+              </div>
+            );
+          })}
+        </div>
+      </Bloque>
+
+      <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-linea bg-blanco py-4">
+        <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
+          {guardando ? "Guardando…" : "Guardar"}
+        </button>
+        {estado.error && <p role="alert" className="font-semibold text-red-700">{estado.error}</p>}
+        {estado.ok && <p role="status" className="font-semibold text-verde-texto">Guardado. Ya está en la web.</p>}
+        {estado.avisos?.map((a) => (
+          <p key={a} className="w-full text-sm text-red-700">{a}</p>
+        ))}
+      </div>
+    </form>
+  );
+}

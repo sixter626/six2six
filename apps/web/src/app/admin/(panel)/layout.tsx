@@ -6,12 +6,13 @@ export const metadata = { title: "Panel · SIX2SIX" };
 
 const SECCIONES = [
   { href: "/admin", label: "Resumen", lista: true },
+  { href: "/admin/home", label: "Home", lista: true },
   { href: "/admin/eventos", label: "Eventos", lista: true },
   { href: "#", label: "Solicitudes", lista: false },
   { href: "#", label: "Miembros", lista: false },
   { href: "#", label: "Inscripciones", lista: false },
   { href: "/admin/news", label: "News", lista: true },
-  { href: "#", label: "Sponsors", lista: false },
+  { href: "/admin/sponsors", label: "Sponsors", lista: true },
   { href: "/admin/importar", label: "Importar desde Wix", lista: true },
   { href: "#", label: "Ajustes", lista: false },
 ];
