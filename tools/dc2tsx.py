@@ -137,7 +137,7 @@ class Conv(HTMLParser):
             src = self.expr(HOLE.fullmatch(a["src"].strip()).group(1))
             vid = self.expr(HOLE.fullmatch(a["video"].strip()).group(1)) if a.get("video") else "null"
             pos = self.expr(HOLE.fullmatch(a["posicion"].strip()).group(1)) if a.get("posicion") else None
-            img = '{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"' + (f', objectPosition: {pos} || "center"' if pos else "") + '}'
+            img = '{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"' + (f', objectPosition: {pos} || "center"' if pos else "") + (', transform: "scale(1.08)"' if "ampliar" in a else "") + '}'
             deg = ""
             if a.get("capa"):
                 capa = self.expr(HOLE.fullmatch(a["capa"].strip()).group(1))

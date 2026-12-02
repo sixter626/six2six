@@ -360,7 +360,7 @@ export function HomeEscritorio({ d }: { d: any }) {
               {(d.productos ?? []).map((p: any, $index: number) => (
                 <Fragment key={$index}>
                   <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#0B0B0C" }}>
-                    <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", borderRadius: "0", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {p.foto ? <><img src={p.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /></> : null}
                       {(p.nuevo) ? (
                         <>
@@ -371,10 +371,10 @@ export function HomeEscritorio({ d }: { d: any }) {
                       ) : null}
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "baseline" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>
+                      <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.35" }}>
                         {String(p.nombre ?? '')}
                       </span>
-                      <span style={{ fontSize: "16px", fontWeight: "700", whiteSpace: "nowrap" }}>
+                      <span style={{ fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", color: "#5F6368" }}>
                         {String(p.precio ?? '')}
                       </span>
                     </div>
@@ -389,12 +389,12 @@ export function HomeEscritorio({ d }: { d: any }) {
       {(d.tv.url) ? (
         <>
           <section style={{ marginTop: "72px" }}>
-            <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+            <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.08)"}} /><div style={{position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
               <span style={{ position: "absolute", left: "40px", top: "36px", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", color: "#FFFFFF" }}>
                 6TO6TV
               </span>
-              <a href={d.tv.url} target="_blank" rel="noopener" aria-label="Reproducir vídeo" style={{ position: "relative", textDecoration: "none", width: "88px", height: "88px", borderRadius: "44px", border: "0", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+              <a href={d.tv.url} data-youtube={d.tv.id} target="_blank" rel="noopener" aria-label="Reproducir vídeo" style={{ position: "relative", textDecoration: "none", width: "88px", height: "88px", borderRadius: "44px", border: "0", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
                   <path d="M8 5l12 7-12 7z">
                   </path>

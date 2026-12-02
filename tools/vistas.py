@@ -65,13 +65,16 @@ def home(html):
     html = sub(html, r'\s*<span[^>]*>Productos, precios y stock se cargan[^<]*</span>', "", regex=True)
     html = sub(html, '<a href="#shop" style="display: flex', '<a href="{{ p.href }}" target="_blank" rel="noopener" style="display: flex')
     html = sub(html, '<a href="#shop" style="font-size: 14px; font-weight: 700', '<a href="{{ tienda }}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 700')
+    html = sub(html, r'aspect-ratio: 3 / 4(; border-radius: 0; background: #F3F4F5; display: flex; align-items: center; justify-content: center">\s*<span[^>]*>\[FOTO PRODUCTO\])', r'aspect-ratio: 1 / 1; overflow: hidden\1', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO PRODUCTO\]</span>', "p.foto")
+    html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700[^"]*">\{\{ p\.nombre \}\}</span>', '<span style="font-size: 13px; font-weight: 600; line-height: 1.35">{{ p.nombre }}</span>', regex=True)
+    html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #5F6368">[PRECIO] €</span>', regex=True)
     html = sub(html, "[PRECIO] €", "{{ p.precio }}")
     html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
     # 6TO6TV: miniatura y título del vídeo; el botón abre YouTube
-    html = sub(html, r'(<div style="position: relative; height: 640px; background: #1F2124; display: flex; align-items: center; justify-content: center">)',
-               r'\1<x-foto src="{{ tv.foto }}" degradado></x-foto>', regex=True)
-    html = sub(html, '<button type="button" aria-label="Reproducir vídeo" style="', '<a href="{{ tv.url }}" target="_blank" rel="noopener" aria-label="Reproducir vídeo" style="position: relative; text-decoration: none; ')
+    html = sub(html, r'(<div style="position: relative; height: 640px; background: #1F2124; display: flex; align-items: center; justify-content: center)(">)',
+               r'\1; overflow: hidden\2<x-foto src="{{ tv.foto }}" degradado ampliar></x-foto>', regex=True)
+    html = sub(html, '<button type="button" aria-label="Reproducir vídeo" style="', '<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir vídeo" style="position: relative; text-decoration: none; ')
     html = sub(html, "</button>", "</a>", n=1)
     html = sub(html, "[VÍDEO DESTACADO DE YOUTUBE]", "{{ tv.titulo }}")
     html = sub(html, r'(<!-- 6TO6TV -->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ tv.url }}">\2</sc-if>', regex=True)

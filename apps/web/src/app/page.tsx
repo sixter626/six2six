@@ -4,6 +4,7 @@ import { eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
 import { postsWeb, sponsorsWeb, CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento, mesEvento } from "@/lib/fechas";
 import { ajustesHome, colorCapa } from "@/lib/home";
+import { VideosYouTube } from "@/components/web/videos-youtube";
 
 const DIA = 86400000;
 const dias = (e: Evento) =>
@@ -89,7 +90,12 @@ export default async function Home() {
     hayProductos: productos.length > 0,
     tienda: o(ajustes.tienda) ?? "#",
     productos: productos.map((p) => ({ nombre: p.titulo, precio: p.precio ?? "", foto: p.foto ?? null, href: p.url, nuevo: false })),
-    tv: { url: o(ajustes.tv.url), titulo: ajustes.tv.titulo ?? "", foto: ajustes.tv.foto ?? null },
+    tv: {
+      url: o(ajustes.tv.url),
+      id: ajustes.tv.url?.match(/[?&]v=([A-Za-z0-9_-]{11})/)?.[1] ?? "",
+      titulo: ajustes.tv.titulo ?? "",
+      foto: ajustes.tv.foto ?? null,
+    },
     cifras: [
       { valor: "20", label: "años desde 2006" },
       { valor: "+4.500", label: "Sixters en la comunidad" },
@@ -106,6 +112,7 @@ export default async function Home() {
       <div className="md:hidden">
         <HomeMovil d={d} />
       </div>
+      <VideosYouTube />
     </>
   );
 }
