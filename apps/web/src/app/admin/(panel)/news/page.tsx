@@ -43,7 +43,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
         </Link>
       </div>
 
-      <form className="flex flex-wrap gap-3">
+      <form className="tarjeta flex flex-wrap gap-3 !py-4">
         <input name="q" defaultValue={q} placeholder="Buscar por título" className="h-11 min-w-[240px] flex-1 border border-linea px-4" />
         <select name="categoria" defaultValue={categoria} className="h-11 border border-linea px-3">
           <option value="">Todas las categorías</option>
@@ -57,9 +57,9 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
       {error && <p role="alert">No se pudieron cargar los artículos: {error.message}</p>}
 
       {posts && posts.length > 0 && (
-        <form action={cambiarCategoria} className="flex flex-col gap-4">
+        <form action={cambiarCategoria} className="tarjeta flex flex-col !p-0 overflow-hidden">
           <input type="hidden" name="volver" value={url(pagina)} />
-          <div className="flex flex-wrap items-center gap-3 bg-superficie p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 border-b border-linea px-5 py-3 text-sm">
             <span className="font-semibold">Con los marcados:</span>
             <select name="categoria" required defaultValue="" className="h-10 border border-linea bg-blanco px-3">
               <option value="" disabled>Cambiar categoría a…</option>
@@ -72,20 +72,20 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-linea text-xs font-bold tracking-widest text-gris-oscuro uppercase">
-                  <th className="w-8 py-3 pr-2"><span className="sr-only">Marcar</span></th>
-                  <th className="py-3 pr-4">Artículo</th>
+                <tr className="border-b border-linea bg-superficie text-xs font-bold tracking-widest text-gris-oscuro uppercase">
+                  <th className="w-8 py-3 pl-5 pr-2"><span className="sr-only">Marcar</span></th>
+                  <th className="py-3 pl-5 pr-4">Artículo</th>
                   <th className="py-3 pr-4">Categoría</th>
                   <th className="py-3 pr-4">Fecha</th>
-                  <th className="py-3">Estado</th>
+                  <th className="py-3 pr-5">Estado</th>
                 </tr>
               </thead>
               <tbody>
                 {posts.map((p) => {
                   const ev = (Array.isArray(p.evento) ? p.evento[0] : p.evento) as { titulo: string } | null;
                   return (
-                    <tr key={p.id} className="border-b border-linea align-top">
-                      <td className="py-4 pr-2">
+                    <tr key={p.id} className="border-b border-linea align-top last:border-0 hover:bg-superficie/60">
+                      <td className="py-4 pl-5 pr-2">
                         <input type="checkbox" name="ids" value={p.id} aria-label={`Marcar ${p.titulo}`} className="size-4" />
                       </td>
                       <td className="py-4 pr-4">
@@ -103,7 +103,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
                       </td>
                       <td className="py-4 pr-4">{CATEGORIAS[p.categoria] ?? p.categoria}</td>
                       <td className="py-4 pr-4 whitespace-nowrap">{p.publicado_en ? fechaCorta(p.publicado_en) : "—"}</td>
-                      <td className="py-4">
+                      <td className="py-4 pr-5">
                         <span className={`rounded-full px-3 py-1 text-xs font-bold ${p.publicado_en ? "bg-verde text-blanco" : "bg-superficie text-gris-oscuro"}`}>
                           {p.publicado_en ? "Publicado" : "Borrador"}
                         </span>
@@ -118,7 +118,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
           </div>
         </form>
       )}
-      {posts && posts.length === 0 && <p className="text-gris-oscuro">No hay artículos con ese filtro.</p>}
+      {posts && posts.length === 0 && <p className="tarjeta text-gris-oscuro">No hay artículos con ese filtro.</p>}
 
       {total > 1 && (
         <nav aria-label="Páginas" className="flex items-center gap-3 text-sm font-semibold">

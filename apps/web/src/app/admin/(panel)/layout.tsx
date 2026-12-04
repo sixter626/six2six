@@ -67,7 +67,7 @@ export default function LayoutPanel({ children }: { children: React.ReactNode })
           </Suspense>
         </div>
       </aside>
-      <main className="min-w-0 flex-[999_1_560px] bg-blanco p-6 md:p-10">
+      <main className="fondo-panel min-w-0 flex-[999_1_560px] p-6 md:p-10">
         <Suspense fallback={<p className="text-gris-oscuro">Cargando…</p>}>
           <Protegido>{children}</Protegido>
         </Suspense>

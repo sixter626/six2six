@@ -29,7 +29,7 @@ export function Importador() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="tarjeta flex flex-col gap-4">
       <button
         type="button"
         onClick={empezar}

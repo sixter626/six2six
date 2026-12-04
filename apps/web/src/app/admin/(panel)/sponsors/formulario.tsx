@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { guardarSponsor, type EstadoFormulario } from "./acciones";
+import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 
 export type SponsorFormulario = {
@@ -21,8 +22,9 @@ const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
 export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
   const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarSponsor, {});
   return (
-    <form action={accion} className="flex max-w-3xl flex-col gap-8">
+    <form action={accion} className="flex max-w-3xl flex-col gap-5">
       {s.id && <input type="hidden" name="id" value={s.id} />}
+      <Tarjeta titulo="Sponsor">
       <div className="grid gap-5 md:grid-cols-2">
         <label className={ETIQ}>
           Nombre *
@@ -52,6 +54,8 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
           <textarea name="texto" rows={3} defaultValue={s.texto ?? ""} className="w-full border border-linea p-4 text-base outline-none focus:border-negro" />
         </label>
       </div>
+      </Tarjeta>
+      <Tarjeta titulo="Logo">
       <SubirImagen
         nombre="logo_url"
         etiqueta="Logo (PNG o SVG con fondo transparente, en oscuro)"
@@ -60,11 +64,14 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
         proporcion="3 / 1"
         aceptar="image/png,image/svg+xml,image/webp,image/jpeg"
       />
+      </Tarjeta>
+      <Tarjeta titulo="Visibilidad">
       <label className="flex items-center gap-3 font-semibold">
         <input type="checkbox" name="activo" defaultChecked={s.activo ?? true} className="size-5" />
         Visible en la web
       </label>
-      <div className="flex items-center gap-4 border-t border-linea pt-6">
+      </Tarjeta>
+      <div className={BARRA_GUARDAR}>
         <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>

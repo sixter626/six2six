@@ -21,7 +21,7 @@ export default async function SponsorsAdmin() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {lista.map((s) => (
           <li key={s.id}>
-            <Link href={`/admin/sponsors/${s.id}`} className="flex flex-col gap-3 border border-linea p-4 hover:border-negro">
+            <Link href={`/admin/sponsors/${s.id}`} className="tarjeta flex flex-col gap-3 !p-4 hover:border-gris">
               <span className="flex h-20 items-center justify-center bg-superficie">
                 {s.logo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element

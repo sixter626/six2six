@@ -33,14 +33,14 @@ export default async function Resumen() {
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {tarjetas.map((x) => (
-          <div key={x.t} className="flex flex-col gap-1 border border-linea p-6">
+          <div key={x.t} className="tarjeta flex flex-col gap-1">
             <span className="titulo text-4xl">{x.n}</span>
             <span className="font-semibold">{x.t}</span>
             <span className="text-sm text-gris-oscuro">{x.d}</span>
           </div>
         ))}
       </div>
-      <section className="flex flex-col gap-3 border border-linea bg-superficie p-6">
+      <section className="tarjeta flex flex-col gap-3">
         <h2 className="titulo text-xl">Contenido de ejemplo</h2>
         <p className="max-w-2xl text-sm text-gris-oscuro">
           Eventos, News y sponsors de muestra para ver la web llena. Van marcados como ejemplo y se borran de una vez sin tocar lo que hayáis creado vosotros.

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { guardarPost, type EstadoFormulario } from "./acciones";
+import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 
 export type PostFormulario = {
@@ -36,8 +37,9 @@ export function FormularioPost({
   const nuevo = !post.id;
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-8">
+    <form action={accion} className="flex max-w-4xl flex-col gap-5">
       {post.id && <input type="hidden" name="id" value={post.id} />}
+      <Tarjeta titulo="Artículo">
       <div className="grid gap-5 md:grid-cols-2">
         <label className={`${ETIQ} md:col-span-2`}>
           Título *
@@ -74,9 +76,13 @@ export function FormularioPost({
           <textarea name="extracto" rows={2} defaultValue={post.extracto ?? ""} className={AREA} />
         </label>
       </div>
+      </Tarjeta>
 
+      <Tarjeta titulo="Portada">
       <SubirImagen nombre="portada_url" etiqueta="Portada" valor={post.portada_url} carpeta="news" proporcion="4 / 3" />
+      </Tarjeta>
 
+      <Tarjeta titulo="Texto">
       <label className={ETIQ}>
         Texto del artículo
         <textarea name="contenido" rows={18} defaultValue={post.contenido ?? ""} className={`${AREA} font-mono text-sm`} />
@@ -89,7 +95,9 @@ export function FormularioPost({
         Vídeo (YouTube o Vimeo)
         <input name="video_url" type="url" defaultValue={post.video_url ?? ""} className={CAMPO} />
       </label>
+      </Tarjeta>
 
+      <Tarjeta titulo="Visibilidad">
       <div className="flex flex-wrap gap-8">
         <label className="flex items-center gap-3 font-semibold">
           <input type="checkbox" name="publicado" defaultChecked={nuevo ? false : !!post.publicado_en} className="size-5" />
@@ -100,8 +108,9 @@ export function FormularioPost({
           Solo para Miembros
         </label>
       </div>
+      </Tarjeta>
 
-      <div className="flex items-center gap-4 border-t border-linea pt-6">
+      <div className={BARRA_GUARDAR}>
         <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>

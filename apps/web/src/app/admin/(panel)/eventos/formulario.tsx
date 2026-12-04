@@ -1,5 +1,6 @@
 "use client";
 
+import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { useActionState, useState } from "react";
 import { guardarEvento, type EstadoFormulario } from "./acciones";
 import { SubirImagen } from "@/components/admin/subir-imagen";
@@ -38,12 +39,7 @@ const AREA = "w-full border border-linea p-4 text-base outline-none focus:border
 const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
 
 function Bloque({ titulo, children }: { titulo: string; children: React.ReactNode }) {
-  return (
-    <fieldset className="flex flex-col gap-5 border-t border-linea pt-6">
-      <legend className="titulo pb-4 text-xl">{titulo}</legend>
-      {children}
-    </fieldset>
-  );
+  return <Tarjeta titulo={titulo}>{children}</Tarjeta>;
 }
 
 export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
@@ -52,7 +48,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
   const carpeta = `eventos/${evento.id ?? "nuevos"}`;
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-10">
+    <form action={accion} className="flex max-w-4xl flex-col gap-5">
       {evento.id && <input type="hidden" name="id" value={evento.id} />}
 
       <Bloque titulo="Lo básico">
@@ -213,7 +209,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
         </label>
       </Bloque>
 
-      <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-linea bg-blanco py-4">
+      <div className={BARRA_GUARDAR}>
         <button type="submit" disabled={guardando} className="h-12 rounded-full bg-verde px-8 font-bold text-blanco disabled:opacity-60">
           {guardando ? "Guardando…" : evento.id ? "Guardar cambios" : "Crear evento"}
         </button>

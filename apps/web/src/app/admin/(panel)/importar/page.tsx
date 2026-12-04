@@ -14,7 +14,7 @@ export default function Importar() {
       {configurado ? (
         <Importador />
       ) : (
-        <p className="border border-linea bg-superficie p-4">
+        <p className="tarjeta">
           Falta configurar la conexión con Wix: añade <strong>WIX_API_KEY</strong> y <strong>WIX_SITE_ID</strong> en Vercel → Settings → Environment
           Variables y vuelve a publicar.
         </p>

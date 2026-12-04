@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { guardarHome, type EstadoHome } from "./acciones";
+import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import type { AjustesHome } from "@/lib/home";
 
@@ -12,11 +13,9 @@ const AYUDA = "font-normal text-gris-oscuro";
 
 function Bloque({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: React.ReactNode }) {
   return (
-    <fieldset className="flex flex-col gap-5 border-t border-linea pt-6">
-      <legend className="titulo pb-1 text-xl">{titulo}</legend>
-      {ayuda && <p className="-mt-2 text-sm text-gris-oscuro">{ayuda}</p>}
+    <Tarjeta titulo={titulo} ayuda={ayuda}>
       {children}
-    </fieldset>
+    </Tarjeta>
   );
 }
 
@@ -37,7 +36,7 @@ export function FormularioHome({
   const pasados = eventos.filter((e) => e.pasado);
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-10">
+    <form action={accion} className="flex max-w-4xl flex-col gap-5">
       <Bloque
         titulo="Hero"
         ayuda={
@@ -210,7 +209,7 @@ export function FormularioHome({
         </div>
       </Bloque>
 
-      <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-linea bg-blanco py-4">
+      <div className={BARRA_GUARDAR}>
         <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>
