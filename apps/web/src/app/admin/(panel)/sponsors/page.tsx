@@ -12,10 +12,10 @@ export default async function SponsorsAdmin() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="titulo text-4xl">Sponsors</h1>
+          <h1 className="titulo text-2xl">Sponsors</h1>
           <p className="text-gris-oscuro">Los logos de la Home y la página Sponsors.</p>
         </div>
-        <Link href="/admin/sponsors/nuevo" className="rounded-full bg-verde px-6 py-3 font-bold text-blanco">Nuevo sponsor</Link>
+        <Link href="/admin/sponsors/nuevo" className="rounded-full bg-verde px-5 py-2 font-bold text-blanco">Nuevo sponsor</Link>
       </div>
       {error && <p role="alert">No se pudieron cargar: {error.message}</p>}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -27,12 +27,12 @@ export default async function SponsorsAdmin() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={s.logo_url} alt={s.nombre} className="max-h-[70%] max-w-[80%] object-contain" />
                 ) : (
-                  <span className="text-sm font-bold text-gris-oscuro">Sin logo</span>
+                  <span className="text-[13px] font-bold text-gris-oscuro">Sin logo</span>
                 )}
               </span>
               <span className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold">{s.nombre}</span>
-                <span className="text-sm text-gris-oscuro">{NIVELES[s.nivel] ?? s.nivel}</span>
+                <span className="text-[13px] text-gris-oscuro">{NIVELES[s.nivel] ?? s.nivel}</span>
               </span>
               <span className="flex gap-2">
                 {!s.activo && <span className="rounded-full bg-superficie px-3 py-1 text-xs font-bold text-gris-oscuro">Oculto</span>}

@@ -6,7 +6,7 @@ import { fechaEvento } from "@/lib/fechas";
 export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento; pasado?: boolean; oscuro?: boolean }) {
   return (
     <Link href={`/eventos/${e.slug}`} className="group flex flex-col gap-3">
-      <span className={`relative block aspect-[3/4] overflow-hidden ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
+      <span className={`relative block aspect-[3/4] overflow-hidden rounded-[5px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
         {e.poster_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

@@ -21,14 +21,14 @@ export default async function EditarEvento({
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <Link href="/admin/eventos" className="text-sm font-semibold text-gris-oscuro hover:underline">
+          <Link href="/admin/eventos" className="text-[13px] font-semibold text-gris-oscuro hover:underline">
             ← Eventos
           </Link>
-          <h1 className="titulo text-4xl">{e.titulo}</h1>
+          <h1 className="titulo text-2xl">{e.titulo}</h1>
         </div>
         <form action={borrarEvento}>
           <input type="hidden" name="id" value={e.id} />
-          <button type="submit" className="rounded-full border border-linea px-5 py-2 text-sm font-semibold text-gris-oscuro hover:border-red-700 hover:text-red-700">
+          <button type="submit" className="rounded-full border border-linea px-5 py-2 text-[13px] font-semibold text-gris-oscuro hover:border-red-700 hover:text-red-700">
             Borrar evento
           </button>
         </form>

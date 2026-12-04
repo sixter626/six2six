@@ -26,35 +26,35 @@ export default async function Resumen() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="titulo text-4xl">Resumen</h1>
-        <Link href="/admin/eventos/nuevo" className="rounded-full bg-verde px-6 py-3 font-bold text-blanco">
+        <h1 className="titulo text-2xl">Resumen</h1>
+        <Link href="/admin/eventos/nuevo" className="rounded-full bg-verde px-5 py-2 font-bold text-blanco">
           Nuevo evento
         </Link>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {tarjetas.map((x) => (
           <div key={x.t} className="tarjeta flex flex-col gap-1">
-            <span className="titulo text-4xl">{x.n}</span>
+            <span className="titulo text-2xl">{x.n}</span>
             <span className="font-semibold">{x.t}</span>
-            <span className="text-sm text-gris-oscuro">{x.d}</span>
+            <span className="text-[13px] text-gris-oscuro">{x.d}</span>
           </div>
         ))}
       </div>
       <section className="tarjeta flex flex-col gap-3">
         <h2 className="titulo text-xl">Contenido de ejemplo</h2>
-        <p className="max-w-2xl text-sm text-gris-oscuro">
+        <p className="max-w-2xl text-[13px] text-gris-oscuro">
           Eventos, News y sponsors de muestra para ver la web llena. Van marcados como ejemplo y se borran de una vez sin tocar lo que hayáis creado vosotros.
           {ejemplos > 0 ? ` Ahora hay ${ejemplos} eventos de ejemplo.` : ""}
         </p>
         <div className="flex flex-wrap gap-3">
           <form action={cargarEjemplos}>
-            <button type="submit" className="rounded-full bg-negro px-5 py-2.5 text-sm font-bold text-blanco">
+            <button type="submit" className="rounded-full bg-negro px-5 py-2.5 text-[13px] font-bold text-blanco">
               Cargar ejemplos
             </button>
           </form>
           {ejemplos > 0 && (
             <form action={borrarEjemplos}>
-              <button type="submit" className="rounded-full border border-negro px-5 py-2.5 text-sm font-bold">
+              <button type="submit" className="rounded-full border border-negro px-5 py-2.5 text-[13px] font-bold">
                 Borrar ejemplos
               </button>
             </form>

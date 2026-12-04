@@ -7,7 +7,7 @@ import { fechaEvento } from "@/lib/fechas";
 export function TarjetaNews({ p, oscuro = false }: { p: Post; oscuro?: boolean }) {
   return (
     <Link href={`/news/${p.slug}`} className="group flex flex-col gap-3">
-      <span className={`relative block aspect-[4/3] overflow-hidden ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
+      <span className={`relative block aspect-[4/3] overflow-hidden rounded-[5px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
         {p.portada_url && (
           <Image
             src={p.portada_url}

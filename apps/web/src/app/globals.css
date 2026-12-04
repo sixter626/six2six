@@ -43,6 +43,7 @@ body {
 /* Panel de administración: cada bloque en su tarjeta, al estilo Shopify */
 .fondo-panel {
   background: #f1f2f4;
+  font-size: 13px;
 }
 .tarjeta {
   background: #ffffff;
@@ -57,7 +58,7 @@ body {
   }
 }
 .tarjeta-titulo {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.01em;
 }

@@ -16,8 +16,8 @@ export type SponsorFormulario = {
   activo?: boolean;
 };
 
-const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
-const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 
 export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
   const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarSponsor, {});
@@ -25,7 +25,7 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
     <form action={accion} className="flex max-w-3xl flex-col gap-5">
       {s.id && <input type="hidden" name="id" value={s.id} />}
       <Tarjeta titulo="Sponsor">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <label className={ETIQ}>
           Nombre *
           <input name="nombre" required defaultValue={s.nombre} className={CAMPO} />
@@ -51,7 +51,7 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
         </label>
         <label className={`${ETIQ} md:col-span-2`}>
           Texto (página Sponsors)
-          <textarea name="texto" rows={3} defaultValue={s.texto ?? ""} className="w-full border border-linea p-4 text-base outline-none focus:border-negro" />
+          <textarea name="texto" rows={3} defaultValue={s.texto ?? ""} className="w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro" />
         </label>
       </div>
       </Tarjeta>
@@ -67,12 +67,12 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
       </Tarjeta>
       <Tarjeta titulo="Visibilidad">
       <label className="flex items-center gap-3 font-semibold">
-        <input type="checkbox" name="activo" defaultChecked={s.activo ?? true} className="size-5" />
+        <input type="checkbox" name="activo" defaultChecked={s.activo ?? true} className="size-4" />
         Visible en la web
       </label>
       </Tarjeta>
       <div className={BARRA_GUARDAR}>
-        <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
+        <button disabled={guardando} className="rounded-full bg-verde px-5 py-2 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>
         {estado.error && <p role="alert" className="font-semibold text-red-700">{estado.error}</p>}

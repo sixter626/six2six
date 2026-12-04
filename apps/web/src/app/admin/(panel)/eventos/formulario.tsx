@@ -34,9 +34,9 @@ export type EventoFormulario = {
   estilo?: { color_fondo?: string; acento?: string };
 };
 
-const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
-const AREA = "w-full border border-linea p-4 text-base outline-none focus:border-negro";
-const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
+const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 
 function Bloque({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return <Tarjeta titulo={titulo}>{children}</Tarjeta>;
@@ -52,7 +52,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
       {evento.id && <input type="hidden" name="id" value={evento.id} />}
 
       <Bloque titulo="Lo básico">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Nombre del evento *
             <input name="titulo" required defaultValue={evento.titulo} placeholder="Ruta Calçotada" className={CAMPO} />
@@ -101,7 +101,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
       </Bloque>
 
       <Bloque titulo="Imágenes">
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <SubirImagen nombre="poster_url" etiqueta="Póster 3:4 (listados y tarjetas)" valor={evento.poster_url} carpeta={carpeta} />
           <div className="flex flex-col gap-4">
             <label className={ETIQ}>
@@ -132,7 +132,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
           Resumen (tarjetas y buscadores)
           <textarea name="resumen" rows={2} defaultValue={evento.resumen ?? ""} className={AREA} />
         </label>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Título del bloque de recorrido
             <input name="recorrido_titulo" defaultValue={evento.recorrido_titulo ?? ""} placeholder={tipo === "tour" ? "El recorrido" : "La Ruta"} className={CAMPO} />
@@ -149,11 +149,11 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
           <div className="flex flex-wrap gap-8">
             <label className={ETIQ}>
               Color de fondo
-              <input name="estilo_fondo" type="color" defaultValue={evento.estilo?.color_fondo ?? "#0B0B0C"} className="h-12 w-24 border border-linea" />
+              <input name="estilo_fondo" type="color" defaultValue={evento.estilo?.color_fondo ?? "#0B0B0C"} className="h-9 w-24 border border-linea" />
             </label>
             <label className={ETIQ}>
               Color de acento
-              <input name="estilo_acento" type="color" defaultValue={evento.estilo?.acento ?? "#00904F"} className="h-12 w-24 border border-linea" />
+              <input name="estilo_acento" type="color" defaultValue={evento.estilo?.acento ?? "#00904F"} className="h-9 w-24 border border-linea" />
             </label>
           </div>
         </Bloque>
@@ -178,11 +178,11 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
           <input name="lista_espera" type="checkbox" defaultChecked={evento.lista_espera ?? true} className="h-5 w-5 accent-verde" />
           Lista de espera cuando se llene
         </label>
-        <p className="text-sm text-gris-oscuro">Las tarifas se añadirán en el siguiente paso del panel.</p>
+        <p className="text-[13px] text-gris-oscuro">Las tarifas se añadirán en el siguiente paso del panel.</p>
       </Bloque>
 
       <Bloque titulo="Solo para inscritos">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Enlace al grupo de WhatsApp
             <input name="whatsapp_grupo_url" type="url" defaultValue={evento.whatsapp_grupo_url ?? ""} placeholder="https://chat.whatsapp.com/…" className={CAMPO} />
@@ -210,7 +210,7 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
       </Bloque>
 
       <div className={BARRA_GUARDAR}>
-        <button type="submit" disabled={guardando} className="h-12 rounded-full bg-verde px-8 font-bold text-blanco disabled:opacity-60">
+        <button type="submit" disabled={guardando} className="h-9 rounded-full bg-verde px-5 font-bold text-blanco disabled:opacity-60">
           {guardando ? "Guardando…" : evento.id ? "Guardar cambios" : "Crear evento"}
         </button>
         {estado.ok && (

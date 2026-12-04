@@ -21,7 +21,7 @@ export default async function HomeAdmin() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-1">
-        <h1 className="titulo text-4xl">Home</h1>
+        <h1 className="titulo text-2xl">Home</h1>
         <p className="text-gris-oscuro">
           El contenido de la portada de la web. Los cambios se ven en cuanto guardas.{" "}
           <a href="/" target="_blank" className="font-semibold text-verde-texto underline">Ver la Home</a>

@@ -15,10 +15,10 @@ export default async function Eventos() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="titulo text-4xl">Eventos</h1>
+          <h1 className="titulo text-2xl">Eventos</h1>
           <p className="text-gris-oscuro">Lo que guardes aquí sale en la web y en la app.</p>
         </div>
-        <Link href="/admin/eventos/nuevo" className="rounded-full bg-verde px-6 py-3 font-bold text-blanco">
+        <Link href="/admin/eventos/nuevo" className="rounded-full bg-verde px-5 py-2 font-bold text-blanco">
           Nuevo evento
         </Link>
       </div>
@@ -50,7 +50,7 @@ export default async function Eventos() {
                     <Link href={`/admin/eventos/${e.id}`} className="font-semibold hover:underline">
                       {e.titulo}
                     </Link>
-                    {e.serie && <span className="block text-sm text-gris-oscuro">Serie: {e.serie}</span>}
+                    {e.serie && <span className="block text-[13px] text-gris-oscuro">Serie: {e.serie}</span>}
                   </td>
                   <td className="py-4 pr-4">{TIPOS[e.tipo] ?? e.tipo}</td>
                   <td className="py-4 pr-4">{fechaCorta(e.fecha_inicio)}</td>

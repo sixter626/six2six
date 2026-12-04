@@ -8,8 +8,8 @@ export default async function NuevoPost() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <Link href="/admin/news" className="text-sm font-semibold text-gris-oscuro hover:underline">← News</Link>
-        <h1 className="titulo text-4xl">Nuevo artículo</h1>
+        <Link href="/admin/news" className="text-[13px] font-semibold text-gris-oscuro hover:underline">← News</Link>
+        <h1 className="titulo text-2xl">Nuevo artículo</h1>
       </div>
       <FormularioPost post={{}} categorias={Object.entries(CATEGORIAS)} eventos={eventos} />
     </div>

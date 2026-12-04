@@ -34,7 +34,7 @@ export function Importador() {
         type="button"
         onClick={empezar}
         disabled={estado === "importando"}
-        className="self-start rounded-full bg-negro px-6 py-3 font-bold text-blanco disabled:opacity-60"
+        className="self-start rounded-full bg-negro px-5 py-2 font-bold text-blanco disabled:opacity-60"
       >
         {estado === "importando" ? "Importando…" : estado === "hecho" ? "Volver a importar" : "Importar artículos de Wix"}
       </button>
@@ -45,7 +45,7 @@ export function Importador() {
         </p>
       )}
       {errores.length > 0 && (
-        <ul className="flex max-h-60 flex-col gap-1 overflow-auto border border-linea p-4 text-sm text-red-700">
+        <ul className="flex max-h-60 flex-col gap-1 overflow-auto border border-linea p-4 text-[13px] text-red-700">
           {errores.map((e, i) => (
             <li key={i}>{e}</li>
           ))}

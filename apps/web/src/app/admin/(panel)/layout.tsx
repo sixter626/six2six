@@ -20,7 +20,7 @@ const SECCIONES = [
 async function Usuario() {
   const yo = await exigirEquipo();
   return (
-    <div className="flex flex-col gap-3 border-t border-white/10 pt-4 text-sm">
+    <div className="flex flex-col gap-3 border-t border-white/10 pt-4 text-[13px]">
       <span className="flex flex-col">
         <span className="font-semibold">{yo.nombre || yo.email}</span>
         <span className="text-gris">{yo.rol === "admin" ? "Administrador" : "Editor"}</span>
@@ -51,11 +51,11 @@ export default function LayoutPanel({ children }: { children: React.ReactNode })
         <nav aria-label="Panel" className="flex flex-row flex-wrap gap-1 md:flex-col">
           {SECCIONES.map((s) =>
             s.lista ? (
-              <Link key={s.label} href={s.href} className="rounded-full px-3 py-2 text-sm font-semibold hover:bg-superficie-oscura">
+              <Link key={s.label} href={s.href} className="rounded-full px-3 py-2 text-[13px] font-semibold hover:bg-superficie-oscura">
                 {s.label}
               </Link>
             ) : (
-              <span key={s.label} className="px-3 py-2 text-sm text-gris" title="Próximamente">
+              <span key={s.label} className="px-3 py-2 text-[13px] text-gris" title="Próximamente">
                 {s.label}
               </span>
             ),

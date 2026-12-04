@@ -43,7 +43,7 @@ export function SubirImagen({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-semibold">{etiqueta}</span>
+      <span className="text-[13px] font-semibold">{etiqueta}</span>
       <input type="hidden" name={nombre} value={url} />
       <div className="relative w-full max-w-60 overflow-hidden bg-superficie" style={{ aspectRatio: proporcion }}>
         {url && !esVideo && (
@@ -51,21 +51,21 @@ export function SubirImagen({
           <img src={url} alt="" className="h-full w-full object-cover" />
         )}
         {url && esVideo && <video src={url} muted loop autoPlay playsInline className="h-full w-full object-cover" />}
-        {!url && <span className="absolute inset-0 flex items-center justify-center text-sm text-gris-oscuro">Sin archivo</span>}
+        {!url && <span className="absolute inset-0 flex items-center justify-center text-[13px] text-gris-oscuro">Sin archivo</span>}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <label className="cursor-pointer rounded-full border border-negro px-4 py-2 text-sm font-bold">
+        <label className="cursor-pointer rounded-full border border-negro px-3 py-1.5 text-[13px] font-bold">
           {subiendo ? "Subiendo…" : url ? "Cambiar" : "Subir"}
           <input type="file" accept={aceptar} onChange={elegir} disabled={subiendo} className="sr-only" />
         </label>
         {url && (
-          <button type="button" onClick={() => setUrl("")} className="text-sm text-gris-oscuro underline">
+          <button type="button" onClick={() => setUrl("")} className="text-[13px] text-gris-oscuro underline">
             Quitar
           </button>
         )}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-[13px] text-red-700">
           No se pudo subir: {error}
         </p>
       )}

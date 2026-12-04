@@ -6,9 +6,9 @@ import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import type { AjustesHome } from "@/lib/home";
 
-const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
-const AREA = "w-full border border-linea p-4 text-base outline-none focus:border-negro";
-const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
+const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 const AYUDA = "font-normal text-gris-oscuro";
 
 function Bloque({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: React.ReactNode }) {
@@ -45,7 +45,7 @@ export function FormularioHome({
             : "Lo que dejes vacío se toma del evento. Rellena un campo solo si quieres cambiarlo en la Home."
         }
       >
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Qué sale en el hero
             <select name="origen" value={origen} onChange={(e) => setOrigen(e.target.value as typeof origen)} className={CAMPO}>
@@ -92,7 +92,7 @@ export function FormularioHome({
           </label>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Fondo
             <select name="media" value={media} onChange={(e) => setMedia(e.target.value as "imagen" | "video")} className={CAMPO}>
@@ -111,16 +111,16 @@ export function FormularioHome({
             <span className={AYUDA}>Qué parte de la foto se prioriza cuando no cabe entera.</span>
           </label>
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <SubirImagen nombre="imagen" etiqueta={media === "video" ? "Foto de reserva (mientras carga el vídeo)" : "Foto"} valor={h.imagen} carpeta="home" proporcion="16 / 9" />
           {media === "video" && (
             <SubirImagen nombre="video" etiqueta="Vídeo (MP4, corto y ligero)" valor={h.video} carpeta="home" proporcion="16 / 9" aceptar="video/mp4,video/webm" />
           )}
         </div>
         <div className="flex flex-col gap-3">
-          <span className="text-sm font-semibold">Capa de color sobre la foto</span>
+          <span className="text-[13px] font-semibold">Capa de color sobre la foto</span>
           <div className="flex flex-wrap items-center gap-5">
-            <input type="color" name="capa_color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Color de la capa" className="h-12 w-16 border border-linea" />
+            <input type="color" name="capa_color" value={color} onChange={(e) => setColor(e.target.value)} aria-label="Color de la capa" className="h-9 w-12 border border-linea" />
             <input
               type="range"
               name="capa_opacidad"
@@ -132,8 +132,8 @@ export function FormularioHome({
               aria-label="Intensidad de la capa"
               className="w-64 accent-[#00904F]"
             />
-            <span className="text-sm">{opacidad === 0 ? "Sin capa" : `${opacidad} %`}</span>
-            <span className="relative block h-12 w-24 border border-linea bg-[linear-gradient(135deg,#9AA0A6,#E4E6E8)]">
+            <span className="text-[13px]">{opacidad === 0 ? "Sin capa" : `${opacidad} %`}</span>
+            <span className="relative block h-9 w-20 border border-linea bg-[linear-gradient(135deg,#9AA0A6,#E4E6E8)]">
               <span className="absolute inset-0" style={{ background: color, opacity: opacidad / 100 }} />
             </span>
           </div>
@@ -141,7 +141,7 @@ export function FormularioHome({
       </Bloque>
 
       <Bloque titulo="Eventos recientes" ayuda="Elige qué eventos salen y en qué orden. El primero es el grande. Si no eliges ninguno, salen los últimos celebrados.">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4, 5].map((i) => (
             <label key={i} className={ETIQ}>
               {i === 1 ? "Destacado (grande)" : `Evento ${i}`}
@@ -157,7 +157,7 @@ export function FormularioHome({
       </Bloque>
 
       <Bloque titulo="6TO6TV" ayuda="Pega el enlace de un vídeo de YouTube. La foto y el título se leen solos. Si lo dejas vacío, el bloque no sale.">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Enlace de YouTube
             <input name="tv_url" type="url" defaultValue={ajustes.tv.url} placeholder="https://www.youtube.com/watch?v=…" className={CAMPO} />
@@ -188,7 +188,7 @@ export function FormularioHome({
           Enlace “Ir a la tienda”
           <input name="tienda" type="url" defaultValue={ajustes.tienda} placeholder="https://shop.6to6motor.com" className={CAMPO} />
         </label>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {[1, 2, 3, 4].map((i) => {
             const p = ajustes.productos[i - 1];
             return (
@@ -210,13 +210,13 @@ export function FormularioHome({
       </Bloque>
 
       <div className={BARRA_GUARDAR}>
-        <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
+        <button disabled={guardando} className="rounded-full bg-verde px-5 py-2 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>
         {estado.error && <p role="alert" className="font-semibold text-red-700">{estado.error}</p>}
         {estado.ok && <p role="status" className="font-semibold text-verde-texto">Guardado. Ya está en la web.</p>}
         {estado.avisos?.map((a) => (
-          <p key={a} className="w-full text-sm text-red-700">{a}</p>
+          <p key={a} className="w-full text-[13px] text-red-700">{a}</p>
         ))}
       </div>
     </form>

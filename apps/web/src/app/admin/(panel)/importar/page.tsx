@@ -5,7 +5,7 @@ export default function Importar() {
   return (
     <div className="flex max-w-3xl flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h1 className="titulo text-4xl">Importar desde Wix</h1>
+        <h1 className="titulo text-2xl">Importar desde Wix</h1>
         <p className="text-gris-oscuro">
           Copia los artículos del blog de Wix a Sixter News, con su fecha, categoría, portada, texto e imágenes. Las imágenes se guardan en nuestro
           almacén. Se puede repetir: los artículos ya importados se actualizan, no se duplican.

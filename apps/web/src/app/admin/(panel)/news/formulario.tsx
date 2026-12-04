@@ -20,9 +20,9 @@ export type PostFormulario = {
   publicado_en?: string;
 };
 
-const CAMPO = "h-12 w-full border border-linea px-4 text-base outline-none focus:border-negro";
-const AREA = "w-full border border-linea p-4 text-base outline-none focus:border-negro";
-const ETIQ = "flex flex-col gap-2 text-sm font-semibold";
+const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
+const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
+const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 
 export function FormularioPost({
   post,
@@ -40,7 +40,7 @@ export function FormularioPost({
     <form action={accion} className="flex max-w-4xl flex-col gap-5">
       {post.id && <input type="hidden" name="id" value={post.id} />}
       <Tarjeta titulo="Artículo">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <label className={`${ETIQ} md:col-span-2`}>
           Título *
           <input name="titulo" required defaultValue={post.titulo} className={CAMPO} />
@@ -85,7 +85,7 @@ export function FormularioPost({
       <Tarjeta titulo="Texto">
       <label className={ETIQ}>
         Texto del artículo
-        <textarea name="contenido" rows={18} defaultValue={post.contenido ?? ""} className={`${AREA} font-mono text-sm`} />
+        <textarea name="contenido" rows={18} defaultValue={post.contenido ?? ""} className={`${AREA} font-mono text-[13px]`} />
         <span className="font-normal text-gris-oscuro">
           Párrafos separados por una línea en blanco. “## ” para un subtítulo, “&gt; ” para una cita, “• ” para una lista, ![](dirección) para una foto y @video dirección para un vídeo.
         </span>
@@ -100,18 +100,18 @@ export function FormularioPost({
       <Tarjeta titulo="Visibilidad">
       <div className="flex flex-wrap gap-8">
         <label className="flex items-center gap-3 font-semibold">
-          <input type="checkbox" name="publicado" defaultChecked={nuevo ? false : !!post.publicado_en} className="size-5" />
+          <input type="checkbox" name="publicado" defaultChecked={nuevo ? false : !!post.publicado_en} className="size-4" />
           Publicado
         </label>
         <label className="flex items-center gap-3 font-semibold">
-          <input type="checkbox" name="exclusivo" defaultChecked={post.exclusivo} className="size-5" />
+          <input type="checkbox" name="exclusivo" defaultChecked={post.exclusivo} className="size-4" />
           Solo para Miembros
         </label>
       </div>
       </Tarjeta>
 
       <div className={BARRA_GUARDAR}>
-        <button disabled={guardando} className="rounded-full bg-verde px-8 py-3 font-bold text-blanco disabled:opacity-50">
+        <button disabled={guardando} className="rounded-full bg-verde px-5 py-2 font-bold text-blanco disabled:opacity-50">
           {guardando ? "Guardando…" : "Guardar"}
         </button>
         {estado.error && <p role="alert" className="font-semibold text-red-700">{estado.error}</p>}

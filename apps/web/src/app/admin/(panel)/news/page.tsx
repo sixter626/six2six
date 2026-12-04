@@ -35,23 +35,23 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="titulo text-4xl">News</h1>
+          <h1 className="titulo text-2xl">News</h1>
           <p className="text-gris-oscuro">{count ?? 0} artículos. Lo que guardes aquí sale en la web y en la app.</p>
         </div>
-        <Link href="/admin/news/nuevo" className="rounded-full bg-verde px-6 py-3 font-bold text-blanco">
+        <Link href="/admin/news/nuevo" className="rounded-full bg-verde px-5 py-2 font-bold text-blanco">
           Nuevo artículo
         </Link>
       </div>
 
       <form className="tarjeta flex flex-wrap gap-3 !py-4">
-        <input name="q" defaultValue={q} placeholder="Buscar por título" className="h-11 min-w-[240px] flex-1 border border-linea px-4" />
-        <select name="categoria" defaultValue={categoria} className="h-11 border border-linea px-3">
+        <input name="q" defaultValue={q} placeholder="Buscar por título" className="h-9 min-w-[240px] flex-1 border border-linea px-3" />
+        <select name="categoria" defaultValue={categoria} className="h-9 border border-linea px-3">
           <option value="">Todas las categorías</option>
           {Object.entries(CATEGORIAS).map(([id, l]) => (
             <option key={id} value={id}>{l}</option>
           ))}
         </select>
-        <button className="h-11 rounded-full border border-negro px-5 font-semibold">Filtrar</button>
+        <button className="h-9 rounded-full border border-negro px-4 font-semibold">Filtrar</button>
       </form>
 
       {error && <p role="alert">No se pudieron cargar los artículos: {error.message}</p>}
@@ -59,15 +59,15 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
       {posts && posts.length > 0 && (
         <form action={cambiarCategoria} className="tarjeta flex flex-col !p-0 overflow-hidden">
           <input type="hidden" name="volver" value={url(pagina)} />
-          <div className="flex flex-wrap items-center gap-3 border-b border-linea px-5 py-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 border-b border-linea px-5 py-3 text-[13px]">
             <span className="font-semibold">Con los marcados:</span>
-            <select name="categoria" required defaultValue="" className="h-10 border border-linea bg-blanco px-3">
+            <select name="categoria" required defaultValue="" className="h-9 border border-linea bg-blanco px-3">
               <option value="" disabled>Cambiar categoría a…</option>
               {Object.entries(CATEGORIAS).map(([id, l]) => (
                 <option key={id} value={id}>{l}</option>
               ))}
             </select>
-            <button className="h-10 rounded-full bg-negro px-5 font-semibold text-blanco">Aplicar</button>
+            <button className="h-9 rounded-full bg-negro px-4 font-semibold text-blanco">Aplicar</button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left">
@@ -96,7 +96,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
                           </span>
                           <span className="flex flex-col">
                             <Link href={`/admin/news/${p.id}`} className="font-semibold hover:underline">{p.titulo}</Link>
-                            {ev && <span className="text-sm text-verde-texto">Crónica de: {ev.titulo}</span>}
+                            {ev && <span className="text-[13px] text-verde-texto">Crónica de: {ev.titulo}</span>}
                             {p.etiquetas?.length > 0 && <span className="text-xs text-gris-oscuro">Wix: {p.etiquetas.join(", ")}</span>}
                           </span>
                         </span>
@@ -121,7 +121,7 @@ export default async function NewsAdmin({ searchParams }: { searchParams: Promis
       {posts && posts.length === 0 && <p className="tarjeta text-gris-oscuro">No hay artículos con ese filtro.</p>}
 
       {total > 1 && (
-        <nav aria-label="Páginas" className="flex items-center gap-3 text-sm font-semibold">
+        <nav aria-label="Páginas" className="flex items-center gap-3 text-[13px] font-semibold">
           {pagina > 1 && <Link href={url(pagina - 1)} className="rounded-full border border-linea px-4 py-2">Anterior</Link>}
           <span className="text-gris-oscuro">Página {pagina} de {total}</span>
           {pagina < total && <Link href={url(pagina + 1)} className="rounded-full border border-linea px-4 py-2">Siguiente</Link>}

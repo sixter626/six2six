@@ -15,12 +15,12 @@ export function Tarjeta({
   children: React.ReactNode;
 }) {
   return (
-    <section className={`tarjeta flex flex-col gap-5 ${sinRelleno ? "!p-0 overflow-hidden" : ""} ${className}`}>
+    <section className={`tarjeta flex flex-col gap-4 ${sinRelleno ? "!p-0 overflow-hidden" : ""} ${className}`}>
       {(titulo || accion) && (
         <div className={`flex flex-wrap items-start justify-between gap-3 ${sinRelleno ? "px-5 pt-5 md:px-6 md:pt-6" : ""}`}>
           <div className="flex flex-col gap-1">
             {titulo && <h2 className="tarjeta-titulo">{titulo}</h2>}
-            {ayuda && <p className="text-sm text-gris-oscuro">{ayuda}</p>}
+            {ayuda && <p className="text-[13px] text-gris-oscuro">{ayuda}</p>}
           </div>
           {accion}
         </div>
