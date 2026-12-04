@@ -75,18 +75,18 @@ export function HomeMovil({ d }: { d: any }) {
       {/* SPONSORS · MAIN FIJO + MARQUESINA */}
       <section aria-label="Sponsors" style={{ padding: "28px 0 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+          <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
+            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+          </div>
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#5F6368" }}>
             MAIN SPONSOR
           </span>
-          <div style={{ width: "220px", height: "64px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
-            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
-          </div>
         </div>
         <div style={{ width: "100%", overflow: "hidden" }}>
           <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
             {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
               <Fragment key={$index}>
-                <div style={{ flex: "0 0 130px", height: "56px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
+                <div style={{ flex: "0 0 160px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
                   {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
                 </div>
               </Fragment>
@@ -418,18 +418,18 @@ export function HomeMovil({ d }: { d: any }) {
       {/* SPONSORS · MAIN FIJO + MARQUESINA */}
       <section aria-label="Sponsors" style={{ padding: "8px 0 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+          <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
+            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+          </div>
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#5F6368" }}>
             MAIN SPONSOR
           </span>
-          <div style={{ width: "220px", height: "64px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
-            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
-          </div>
         </div>
         <div style={{ width: "100%", overflow: "hidden" }}>
           <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
             {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
               <Fragment key={$index}>
-                <div style={{ flex: "0 0 130px", height: "56px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
+                <div style={{ flex: "0 0 160px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
                   {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
                 </div>
               </Fragment>
