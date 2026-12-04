@@ -78,16 +78,16 @@ export function HomeMovil({ d }: { d: any }) {
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#5F6368" }}>
             MAIN SPONSOR
           </span>
-          <div style={{ width: "200px", height: "56px", borderRadius: "999px", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
-            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "70%", maxWidth: "80%", objectFit: "contain"}} /> : d.main.nombre}
+          <div style={{ width: "220px", height: "64px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
+            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
           </div>
         </div>
         <div style={{ width: "100%", overflow: "hidden" }}>
           <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
             {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
               <Fragment key={$index}>
-                <div style={{ flex: "0 0 120px", height: "44px", borderRadius: "999px", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
-                  {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "70%", maxWidth: "80%", objectFit: "contain"}} /> : l.nombre}
+                <div style={{ flex: "0 0 130px", height: "56px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
+                  {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
                 </div>
               </Fragment>
             ))}
@@ -421,16 +421,16 @@ export function HomeMovil({ d }: { d: any }) {
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#5F6368" }}>
             MAIN SPONSOR
           </span>
-          <div style={{ width: "200px", height: "56px", borderRadius: "999px", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
-            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "70%", maxWidth: "80%", objectFit: "contain"}} /> : d.main.nombre}
+          <div style={{ width: "220px", height: "64px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#5F6368" }}>
+            {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
           </div>
         </div>
         <div style={{ width: "100%", overflow: "hidden" }}>
           <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
             {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
               <Fragment key={$index}>
-                <div style={{ flex: "0 0 120px", height: "44px", borderRadius: "999px", background: "#F3F4F5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
-                  {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "70%", maxWidth: "80%", objectFit: "contain"}} /> : l.nombre}
+                <div style={{ flex: "0 0 130px", height: "56px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#5F6368" }}>
+                  {l.logo ? <img src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
                 </div>
               </Fragment>
             ))}
