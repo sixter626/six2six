@@ -97,17 +97,17 @@ export function HomeEscritorio({ d }: { d: any }) {
       {/* SPONSORS (bajo el hero) */}
       <section style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 40px 0" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 0" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "0 0 auto" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px", flex: "0 0 auto" }}>
             <div style={{ width: "260px", height: "100px", borderRadius: "5px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#5F6368" }}>
               {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
             </div>
-            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#5F6368" }}>
+            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#9AA0A6" }}>
               MAIN SPONSOR
             </span>
           </div>
           <span style={{ width: "1px", height: "100px", background: "#ECEDEE" }}>
           </span>
-          <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
+          <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", gap: "16px", minWidth: "0" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "12px" }}>
               {(d.logos ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
@@ -117,7 +117,7 @@ export function HomeEscritorio({ d }: { d: any }) {
                 </Fragment>
               ))}
             </div>
-            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#5F6368" }}>
+            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#9AA0A6" }}>
               PREMIUM PARTNERS Y PARTNERS
             </span>
           </div>
@@ -447,17 +447,17 @@ export function HomeEscritorio({ d }: { d: any }) {
       {/* SPONSORS (repetidos antes del pie) */}
       <section style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 40px 64px" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 0" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", flex: "0 0 auto" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px", flex: "0 0 auto" }}>
             <div style={{ width: "260px", height: "100px", borderRadius: "5px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#5F6368" }}>
               {d.main.logo ? <img src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
             </div>
-            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#5F6368" }}>
+            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#9AA0A6" }}>
               MAIN SPONSOR
             </span>
           </div>
           <span style={{ width: "1px", height: "100px", background: "#ECEDEE" }}>
           </span>
-          <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
+          <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", gap: "16px", minWidth: "0" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "12px" }}>
               {(d.logos ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
@@ -467,7 +467,7 @@ export function HomeEscritorio({ d }: { d: any }) {
                 </Fragment>
               ))}
             </div>
-            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#5F6368" }}>
+            <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.14em", color: "#9AA0A6" }}>
               PREMIUM PARTNERS Y PARTNERS
             </span>
           </div>
