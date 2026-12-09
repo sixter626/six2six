@@ -71,6 +71,8 @@ def home(html):
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #5F6368">[PRECIO] €</span>', regex=True)
     html = sub(html, "[PRECIO] €", "{{ p.precio }}")
     html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
+    # Hazte Sixter: foto de fondo subida desde el panel
+    html = foto_en_padre(html, r'<span[^>]*>\[FOTO DE FONDO · SIXTERS EN GRUPO\]</span>', "sixter.foto", ' posicion="{{ sixter.posicion }}"')
     # Instagram: últimas publicaciones del feed (Behold)
     html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"></div>',
                '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)

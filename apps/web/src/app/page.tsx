@@ -36,7 +36,11 @@ export default async function Home() {
 
   const d = {
     verde: "#00904F",
-    overlay: 0.6,
+    overlay: (ajustes.sixter?.oscurecer ?? 60) / 100,
+    sixter: {
+      foto: o(ajustes.sixter?.foto),
+      posicion: ajustes.sixter?.posicion === "top" ? "center top" : ajustes.sixter?.posicion === "bottom" ? "center bottom" : "center",
+    },
     hrefEuropeTour: europeTour ? `/eventos/${europeTour.slug}` : "/eventos?tipo=tour",
     hero: {
       ...(h

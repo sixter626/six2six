@@ -158,9 +158,7 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* HAZTE SIXTER: foto de fondo completa + overlay negro */}
       <section id="miembro" style={{ marginTop: "56px", position: "relative", minHeight: "640px", background: "#2A2C2F", color: "#FFFFFF", display: "flex", alignItems: "center", overflow: "hidden" }}>
-        <span style={{ position: "absolute", right: "20px", bottom: "32px", fontSize: "12px", fontWeight: "600", letterSpacing: "0.12em", color: "#9AA0A6" }}>
-          [FOTO DE FONDO · SIXTERS EN GRUPO]
-        </span>
+        {d.sixter.foto ? <><img src={d.sixter.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.sixter.posicion || "center"}} /></> : null}
         <div style={{ position: "absolute", top: "0", right: "0", bottom: "0", left: "0", background: "rgba(0, 0, 0, " + String(d.overlay ?? '') + ")" }}>
         </div>
         <div style={{ position: "relative", width: "100%", maxWidth: "1360px", margin: "0 auto", padding: "56px 20px", boxSizing: "border-box" }}>

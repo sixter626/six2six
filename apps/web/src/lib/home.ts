@@ -24,6 +24,7 @@ export type AjustesHome = {
   tv: { url?: string; titulo?: string; foto?: string | null };
   tienda?: string;
   instagram?: string; // URL del feed JSON de Behold
+  sixter?: { foto?: string | null; posicion?: "top" | "center" | "bottom"; oscurecer?: number }; // bloque "Hazte Sixter"
   productos: { url: string; titulo?: string; precio?: string; foto?: string | null; error?: string }[];
 };
 
