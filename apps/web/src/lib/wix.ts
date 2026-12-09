@@ -3,7 +3,7 @@ import "server-only";
 // Lectura del blog de Wix con la clave de API (variables WIX_API_KEY y WIX_SITE_ID en Vercel).
 const API = "https://www.wixapis.com/blog/v3";
 
-function cabeceras() {
+export function cabeceras() {
   const clave = process.env.WIX_API_KEY;
   const sitio = process.env.WIX_SITE_ID;
   if (!clave || !sitio) throw new Error("Faltan WIX_API_KEY o WIX_SITE_ID en las variables de entorno de Vercel.");
