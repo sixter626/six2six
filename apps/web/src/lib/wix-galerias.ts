@@ -15,7 +15,8 @@ export type GaleriaWix = {
 };
 
 type ItemWix = {
-  _id: string;
+  id?: string;
+  _id?: string;
   data: Record<string, unknown> & {
     titulo?: string;
     title?: string;
@@ -49,10 +50,10 @@ export async function galeriasWix(): Promise<GaleriaWix[]> {
     todas.push(...lote);
     if (lote.length < 100) break;
   }
-  return todas.map(({ _id, data: d }) => {
+  return todas.map(({ id, _id, data: d }) => {
     const fechaWix = typeof d.date === "string" ? d.date.slice(0, 10) : "";
     return {
-      wix_id: _id,
+      wix_id: String(d._id ?? _id ?? id ?? ""),
       titulo: (d.titulo ?? d.title ?? "").trim(),
       anio: (d.ao ?? "").toString().trim(),
       fecha: fechaWix || fechaCreacion(d._createdDate),
@@ -105,23 +106,24 @@ export function emparejarCronica(g: GaleriaWix, posts: PostBreve[]): { post: Pos
   let mejor: PostBreve | null = null;
   let puntos = 0;
   for (const p of posts) {
-    const pt = palabras(`${p.titulo} ${p.extracto ?? ""}`);
-    const comunes = [...pg].filter((w) => pt.has(w)).length;
-    let s = comunes / pg.size; // qué parte del nombre del evento aparece en el artículo
-    if (s === 0) continue;
-    if (g.anio && `${p.titulo} ${p.extracto ?? ""}`.includes(g.anio)) s += 0.15;
+    const texto = `${p.titulo} ${p.extracto ?? ""}`;
+    const pt = palabras(texto);
+    const cobertura = [...pg].filter((w) => pt.has(w)).length / pg.size; // parte del nombre del evento que aparece
+    if (cobertura < 0.6) continue;
+    let s = cobertura;
     if (!Number.isNaN(fechaEv) && p.publicado_en) {
       const dias = (new Date(p.publicado_en).getTime() - fechaEv) / 86_400_000;
-      if (dias >= -5 && dias <= 45) s += 0.35; // la crónica sale poco después
-      else if (Math.abs(dias) > 200) s -= 0.4;
-    }
+      if (dias < -10 || dias > 120) continue; // la crónica se publica poco después del evento
+      s += dias <= 45 ? 0.4 : 0.15;
+    } else continue;
+    if (g.anio && texto.includes(g.anio)) s += 0.1;
     if (s > puntos) {
       puntos = s;
       mejor = p;
     }
   }
-  const confianza = Math.round(Math.min(1, puntos / 1.3) * 100);
-  return confianza >= 45 ? { post: mejor, confianza, motivo: "Parecido de título y fecha" } : { post: null, confianza, motivo: "" };
+  const confianza = Math.round(Math.min(1, puntos / 1.4) * 100);
+  return mejor ? { post: mejor, confianza, motivo: "Parecido de título y fecha" } : { post: null, confianza: 0, motivo: "" };
 }
 
 export function tipoProbable(titulo: string): "ruta" | "trackday" | "tour" | "gala" | "otro" {
