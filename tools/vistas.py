@@ -74,7 +74,7 @@ def home(html):
     # Hazte Sixter: foto de fondo subida desde el panel
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO DE FONDO · SIXTERS EN GRUPO\]</span>', "sixter.foto", ' posicion="{{ sixter.posicion }}"')
     # Historia (20 años recorriendo Europa): foto subida desde el panel
-    html = sub(html, r'(<div style=")([^"]*>\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
+    html = sub(html, r'(<div style=")([^"]*">\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>', "historia.foto", ' posicion="{{ historia.posicion }}"')
     # Instagram: últimas publicaciones del feed (Behold)
     html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"></div>',

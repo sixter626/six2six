@@ -285,10 +285,8 @@ export function HomeMovil({ d }: { d: any }) {
       {/* HISTORIA */}
       <section id="historia" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}>
-          <div style={{ flex: "1 1 520px", height: "440px", borderRadius: "5px", background: "#DADDE0", display: "flex", alignItems: "flex-end", padding: "22px" }}>
-            <span style={{ fontSize: "12px", fontWeight: "600", color: "#4A4F54" }}>
-              [FOTO HISTÓRICA · PRIMER EVENTO 2006]
-            </span>
+          <div style={{ position: "relative", overflow: "hidden", flex: "1 1 520px", height: "440px", borderRadius: "5px", background: "#DADDE0", display: "flex", alignItems: "flex-end", padding: "22px" }}>
+            {d.historia.foto ? <><img src={d.historia.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.historia.posicion || "center"}} /></> : null}
           </div>
           <div style={{ flex: "1 1 420px", display: "flex", flexDirection: "column", gap: "18px" }}>
             <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: String(d.verde ?? '') }}>
