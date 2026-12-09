@@ -1,18 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Evento } from "@/lib/eventos";
 import { etiquetaTipo } from "@/lib/eventos";
 import { fechaEvento } from "@/lib/fechas";
 
 export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento; pasado?: boolean; oscuro?: boolean }) {
+  // Póster vertical; si no hay, la foto destacada (los eventos pasados importados solo tienen esta)
+  const foto = e.poster_url ?? (e.hero_tipo === "imagen" ? e.hero_url : null);
   return (
     <Link href={`/eventos/${e.slug}`} className="group flex flex-col gap-3">
       <span className={`relative block aspect-[3/4] overflow-hidden rounded-[5px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
-        {e.poster_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={e.poster_url}
+        {foto ? (
+          <Image
+            src={foto}
             alt=""
-            className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${pasado ? "grayscale-[60%]" : ""}`}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            unoptimized={!foto.includes(".supabase.co/")}
+            className={`object-cover transition duration-500 group-hover:scale-[1.03] ${pasado ? "grayscale-[60%]" : ""}`}
           />
         ) : (
           <span className="absolute inset-0 flex flex-col justify-between bg-negro p-5 text-blanco">
