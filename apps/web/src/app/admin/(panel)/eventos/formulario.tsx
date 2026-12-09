@@ -32,6 +32,13 @@ export type EventoFormulario = {
   publicado?: boolean;
   visible_en_web?: boolean;
   estilo?: { color_fondo?: string; acento?: string };
+  video_url?: string | null;
+  cronica_post_id?: string | null;
+};
+
+export type ExtrasEvento = {
+  cronicas: { id: string; titulo: string; fecha: string }[];
+  galeria?: { fotos: number; enWix: number } | null;
 };
 
 const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
@@ -42,7 +49,7 @@ function Bloque({ titulo, children }: { titulo: string; children: React.ReactNod
   return <Tarjeta titulo={titulo}>{children}</Tarjeta>;
 }
 
-export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
+export function FormularioEvento({ evento, extras }: { evento: EventoFormulario; extras?: ExtrasEvento }) {
   const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarEvento, {});
   const [tipo, setTipo] = useState(evento.tipo ?? "ruta");
   const carpeta = `eventos/${evento.id ?? "nuevos"}`;
@@ -158,6 +165,29 @@ export function FormularioEvento({ evento }: { evento: EventoFormulario }) {
           </div>
         </Bloque>
       )}
+
+      <Tarjeta titulo="Evento pasado" ayuda="Lo que se muestra en la ficha cuando el evento ya se ha celebrado. La foto destacada es la imagen principal (bloque Imágenes).">
+        <div className="grid gap-4 md:grid-cols-2">
+          <label className={ETIQ}>
+            Crónica (artículo de News)
+            <select name="cronica_post_id" defaultValue={evento.cronica_post_id ?? ""} className={CAMPO}>
+              <option value="">Sin crónica</option>
+              {extras?.cronicas.map((c) => (
+                <option key={c.id} value={c.id}>{c.titulo} · {c.fecha}</option>
+              ))}
+            </select>
+          </label>
+          <label className={ETIQ}>
+            Vídeo (YouTube, opcional)
+            <input name="video_url" type="url" defaultValue={evento.video_url ?? ""} placeholder="https://www.youtube.com/watch?v=…" className={CAMPO} />
+          </label>
+        </div>
+        <p className="text-gris-oscuro">
+          {extras?.galeria
+            ? `Galería: ${extras.galeria.fotos} fotos${extras.galeria.enWix ? ` (${extras.galeria.enWix} aún se sirven desde Wix)` : ""}.`
+            : "Sin galería. Las galerías se cargan desde Importar → Eventos pasados."}
+        </p>
+      </Tarjeta>
 
       <Bloque titulo="Plazas e inscripción">
         <div className="grid gap-5 md:grid-cols-3">

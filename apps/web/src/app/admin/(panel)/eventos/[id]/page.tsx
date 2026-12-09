@@ -16,6 +16,19 @@ export default async function EditarEvento({
   const supabase = await crearClienteServidor();
   const { data: e } = await supabase.from("eventos").select("*").eq("id", id).maybeSingle();
   if (!e) notFound();
+  const [{ data: posts }, galeria] = await Promise.all([
+    supabase.from("posts").select("id, titulo, publicado_en").not("publicado_en", "is", null).order("publicado_en", { ascending: false }),
+    e.galeria_id
+      ? Promise.all([
+          supabase.from("fotos").select("id", { count: "exact", head: true }).eq("galeria_id", e.galeria_id),
+          supabase.from("fotos").select("id", { count: "exact", head: true }).eq("galeria_id", e.galeria_id).like("storage_path", "http%"),
+        ]).then(([a, b]) => ({ fotos: a.count ?? 0, enWix: b.count ?? 0 }))
+      : Promise.resolve(null),
+  ]);
+  const extras = {
+    cronicas: (posts ?? []).map((p) => ({ id: p.id, titulo: p.titulo, fecha: (p.publicado_en ?? "").slice(0, 10) })),
+    galeria,
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -38,7 +51,7 @@ export default async function EditarEvento({
           Evento creado. Sigue completándolo y guarda cuando quieras.
         </p>
       )}
-      <FormularioEvento
+      <FormularioEvento extras={extras}
         evento={{
           ...e,
           fecha_inicio: isoALocal(e.fecha_inicio),

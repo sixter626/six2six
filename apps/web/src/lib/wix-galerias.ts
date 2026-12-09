@@ -50,7 +50,10 @@ export async function galeriasWix(): Promise<GaleriaWix[]> {
     todas.push(...lote);
     if (lote.length < 100) break;
   }
-  return todas.map(({ id, _id, data: d }) => {
+  return todas.map(convertir);
+}
+
+function convertir({ id, _id, data: d }: ItemWix): GaleriaWix {
     const fechaWix = typeof d.date === "string" ? d.date.slice(0, 10) : "";
     return {
       wix_id: String(d._id ?? _id ?? id ?? ""),
@@ -73,7 +76,17 @@ export async function galeriasWix(): Promise<GaleriaWix[]> {
       cronica_url: typeof d.crnica === "string" && d.crnica.trim() ? d.crnica.trim() : null,
       enlace_wix: d["link-galerias-2-title"] ? `https://www.6to6motor.com${d["link-galerias-2-title"]}` : null,
     };
+}
+
+/** Una sola galería por su id de Wix (para importar fila a fila). */
+export async function galeriaWix(id: string): Promise<GaleriaWix | null> {
+  const r = await fetch(`https://www.wixapis.com/wix-data/v2/items/${encodeURIComponent(id)}?dataCollectionId=Galerias`, {
+    headers: cabeceras(),
+    cache: "no-store",
   });
+  if (!r.ok) return null;
+  const j = (await r.json()) as { dataItem?: ItemWix };
+  return j.dataItem ? convertir(j.dataItem) : null;
 }
 
 // ---- Emparejar cada galería con su crónica de News ----

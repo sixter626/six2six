@@ -59,6 +59,8 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     inscripcion_cierra: localAISO(f.get("inscripcion_cierra")),
     whatsapp_grupo_url: texto(f, "whatsapp_grupo_url"),
     roadbook_url: texto(f, "roadbook_url"),
+    video_url: texto(f, "video_url"),
+    cronica_post_id: texto(f, "cronica_post_id"),
     publicado: f.get("publicado") === "on",
     visible_en_web: f.get("visible_en_web") === "on",
     estilo:
