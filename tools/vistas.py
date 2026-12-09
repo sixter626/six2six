@@ -73,6 +73,9 @@ def home(html):
     html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
     # Hazte Sixter: foto de fondo subida desde el panel
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO DE FONDO · SIXTERS EN GRUPO\]</span>', "sixter.foto", ' posicion="{{ sixter.posicion }}"')
+    # Historia (20 años recorriendo Europa): foto subida desde el panel
+    html = sub(html, r'(<div style=")([^"]*>\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
+    html = foto_en_padre(html, r'<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>', "historia.foto", ' posicion="{{ historia.posicion }}"')
     # Instagram: últimas publicaciones del feed (Behold)
     html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"></div>',
                '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)

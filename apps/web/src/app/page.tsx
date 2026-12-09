@@ -37,6 +37,10 @@ export default async function Home() {
   const d = {
     verde: "#00904F",
     overlay: (ajustes.sixter?.oscurecer ?? 60) / 100,
+    historia: {
+      foto: o(ajustes.historia?.foto),
+      posicion: ajustes.historia?.posicion === "top" ? "center top" : ajustes.historia?.posicion === "bottom" ? "center bottom" : "center",
+    },
     sixter: {
       foto: o(ajustes.sixter?.foto),
       posicion: ajustes.sixter?.posicion === "top" ? "center top" : ajustes.sixter?.posicion === "bottom" ? "center bottom" : "center",

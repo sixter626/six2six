@@ -157,6 +157,20 @@ export function FormularioHome({
         </div>
       </Bloque>
 
+      <Bloque titulo="20 años recorriendo Europa" ayuda="La foto del bloque de Historia, junto al texto.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <SubirImagen nombre="historia_foto" etiqueta="Foto" valor={ajustes.historia?.foto} carpeta="home" proporcion="6 / 5" />
+          <label className={ETIQ}>
+            Encuadre de la foto
+            <select name="historia_posicion" defaultValue={ajustes.historia?.posicion ?? "center"} className={CAMPO}>
+              <option value="top">Arriba</option>
+              <option value="center">Centrada</option>
+              <option value="bottom">Abajo</option>
+            </select>
+          </label>
+        </div>
+      </Bloque>
+
       <Bloque titulo="Hazte Sixter" ayuda="La foto de fondo del bloque que invita a hacerse miembro. Va oscurecida para que el texto blanco se lea bien.">
         <div className="grid gap-4 md:grid-cols-2">
           <SubirImagen nombre="sixter_foto" etiqueta="Foto de fondo (horizontal, grande)" valor={ajustes.sixter?.foto} carpeta="home" proporcion="16 / 9" />
