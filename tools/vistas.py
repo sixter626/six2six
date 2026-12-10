@@ -65,7 +65,7 @@ def home(html):
     html = sub(html, r'\s*<span[^>]*>Productos, precios y stock se cargan[^<]*</span>', "", regex=True)
     html = sub(html, '<a href="#shop" style="display: flex', '<a href="{{ p.href }}" target="_blank" rel="noopener" style="display: flex')
     html = sub(html, '<a href="#shop" style="font-size: 14px; font-weight: 700', '<a href="{{ tienda }}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 700')
-    html = sub(html, r'aspect-ratio: 3 / 4(; border-radius: 5px; background: #(?:F3F4F5|1A1B1D); display: flex; align-items: center; justify-content: center">\s*<span[^>]*>\[FOTO PRODUCTO\])', r'aspect-ratio: 3 / 4; overflow: hidden\1', regex=True)
+    html = sub(html, r'aspect-ratio: 3 / 4(; border-radius: 10px; background: #(?:F3F4F5|1A1B1D); display: flex; align-items: center; justify-content: center">\s*<span[^>]*>\[FOTO PRODUCTO\])', r'aspect-ratio: 3 / 4; overflow: hidden\1', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO PRODUCTO\]</span>', "p.foto")
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700[^"]*">\{\{ p\.nombre \}\}</span>', '<span style="font-size: 13px; font-weight: 600; line-height: 1.35">{{ p.nombre }}</span>', regex=True)
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #9AA0A6">[PRECIO] €</span>', regex=True)
@@ -77,11 +77,11 @@ def home(html):
     html = sub(html, r'(<div style=")([^"]*">\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>', "historia.foto", ' posicion="{{ historia.posicion }}"')
     # Instagram: últimas publicaciones del feed (Behold)
-    html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 5px; background: #(?:DADDE0|1A1B1D)"></div>',
-               '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 5px; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)
+    html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 10px; background: #(?:DADDE0|1A1B1D)"></div>',
+               '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 10px; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)
     html = sub(html, '<a href="#instagram" style="font-size: 14px', '<a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style="font-size: 14px')
     # 6TO6TV: miniatura y título del vídeo; el botón abre YouTube
-    html = sub(html, r'(<div style="position: relative; height: 640px; background: #1F2124; display: flex; align-items: center; justify-content: center)(">)',
+    html = sub(html, r'(<div style="position: relative; height: \d+px; background: #1F2124; display: flex; align-items: center; justify-content: center)(">)',
                r'\1; overflow: hidden\2<x-foto src="{{ tv.foto }}" degradado ampliar></x-foto>', regex=True)
     html = sub(html, '<button type="button" aria-label="Reproducir vídeo" style="', '<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir vídeo" style="position: relative; text-decoration: none; ')
     html = sub(html, "</button>", "</a>", n=1)
@@ -94,9 +94,10 @@ def home(html):
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO DESTACADA\]</span>', "destacado.foto")
     html = sub(html, "Gala 20 aniversario", "{{ destacado.titulo }}")
     html = sub(html, "[FECHA] · [N] fotos", "{{ destacado.meta }}")
-    html = sub(html, r'(<div style="grid-column: span 2; grid-row: span 2; border-radius: 5px; background: #(?:DADDE0|1A1B1D); display: flex)', r'\1; position: relative; overflow: hidden', regex=True)
-    html = sub(html, r'(<span style="font-size: 20px; font-weight: 800)', r'\1; position: relative', regex=True)
-    html = sub(html, r'<a href="#media" style="border-radius: 5px; background: (#E6E8EA|#1A1B1D)', r'<a href="{{ g.href }}" style="border-radius: 5px; background: \1', regex=True)
+    html = sub(html, r'(<div style="grid-column: span 2; grid-row: span 2; border-radius: 10px; background: #(?:DADDE0|1A1B1D); display: flex)', r'\1; position: relative; overflow: hidden', regex=True)
+    html = sub(html, r'(<span style="font-size: 24px; font-weight: 800)', r'\1; position: relative', regex=True)
+    html = sub(html, '<span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{ destacado.meta }}', '<span style="font-size: 15px; font-weight: 600; color: #FFFFFF; position: relative">{{ destacado.meta }}')
+    html = sub(html, r'<a href="#media" style="border-radius: 10px; background: (#E6E8EA|#1A1B1D)', r'<a href="{{ g.href }}" style="border-radius: 10px; background: \1', regex=True)
     html = sub(html, r'(as="n"[\s\S]*?<a href=")[^"]*(")', r'\1{{ n.href }}\2', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO NOTICIA\]</span>', "n.foto")
     html = sub(html, r'(\{\{ n\.cat \}\}</span>\s*<span[^>]*>)\[FECHA\]', r'\1{{ n.fecha }}', regex=True)

@@ -10,7 +10,7 @@ export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento
   const foto = pasado ? (destacada ?? e.poster_url) : (e.poster_url ?? destacada);
   return (
     <Link href={`/eventos/${e.slug}`} className="group flex flex-col gap-3">
-      <span className={`relative block aspect-[3/4] overflow-hidden rounded-[5px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
+      <span className={`relative block aspect-[3/4] overflow-hidden rounded-[10px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
         {foto ? (
           <Image
             src={foto}

@@ -54,7 +54,7 @@ export default function Esencia() {
         </section>
         <section className="grid gap-px bg-negro md:grid-cols-3">
           {PILARES.map((p) => (
-            <div key={p.titulo} className="flex min-h-[320px] flex-col justify-end gap-3 rounded-[5px] bg-superficie-oscura p-8 text-blanco">
+            <div key={p.titulo} className="flex min-h-[320px] flex-col justify-end gap-3 rounded-[10px] bg-superficie-oscura p-8 text-blanco">
               <span className="titulo text-3xl">{p.titulo}</span>
               <span className="text-gris">{p.texto}</span>
             </div>

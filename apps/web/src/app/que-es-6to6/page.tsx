@@ -69,7 +69,7 @@ export default function QueEs() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TIPOS.map((t) => (
-              <div key={t.titulo} className="flex aspect-[3/4] flex-col justify-end gap-2 rounded-[5px] bg-negro p-6 text-blanco">
+              <div key={t.titulo} className="flex aspect-[3/4] flex-col justify-end gap-2 rounded-[10px] bg-negro p-6 text-blanco">
                 <span className="titulo text-3xl">{t.titulo}</span>
                 <span className="text-gris">{t.texto}</span>
               </div>

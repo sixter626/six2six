@@ -87,7 +87,7 @@ export function Cifras({ cifras, oscuro = false }: { cifras: { valor: string; la
 
 export function Foto({ etiqueta, className = "" }: { etiqueta: string; className?: string }) {
   return (
-    <div className={`flex items-end rounded-[5px] bg-superficie-oscura p-4 text-[11px] font-semibold tracking-[0.1em] text-gris ${className}`}>
+    <div className={`flex items-end rounded-[10px] bg-superficie-oscura p-4 text-[11px] font-semibold tracking-[0.1em] text-gris ${className}`}>
       [{etiqueta}]
     </div>
   );

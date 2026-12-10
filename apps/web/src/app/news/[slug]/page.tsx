@@ -70,7 +70,7 @@ async function Articulo({ params }: { params: Promise<{ slug: string }> }) {
           {p.autor_nombre ?? "SIX2SIX"} · {fechaEvento(p.publicado_en)}
           {p.lectura_min ? ` · ${p.lectura_min} min de lectura` : ""}
         </p>
-        <div className="aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-superficie md:aspect-[4/3]">
+        <div className="aspect-[3/4] w-full overflow-hidden rounded-[10px] bg-superficie md:aspect-[4/3]">
           {p.portada_url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.portada_url} alt="" className="h-full w-full object-cover" />

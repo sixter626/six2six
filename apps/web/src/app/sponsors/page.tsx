@@ -15,7 +15,7 @@ function Logo({ s, grande = false }: { s: Sponsor; grande?: boolean }) {
 
 function Tarjeta({ s }: { s: Sponsor }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[5px] border border-linea p-8">
+    <div className="flex flex-col gap-4 rounded-[10px] border border-linea p-8">
       <div className="flex h-20 items-center">
         <Logo s={s} />
       </div>

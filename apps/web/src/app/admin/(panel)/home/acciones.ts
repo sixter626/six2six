@@ -3,7 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { exigirEquipo } from "@/lib/equipo";
-import type { AjustesHome } from "@/lib/home";
+import { urlFuente, type AjustesHome } from "@/lib/home";
 
 export type EstadoHome = { error?: string; ok?: boolean; avisos?: string[] };
 
@@ -81,6 +81,13 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
     cta: t(f, "cta"),
     href: t(f, "href"),
   };
+  const familia = t(f, "fuente_familia");
+  if (familia) {
+    const fuente = { familia, variante: t(f, "fuente_variante") || "700", mayusculas: f.get("fuente_mayusculas") === "on" };
+    const r = await fetch(urlFuente(fuente), { cache: "no-store" }).catch(() => null);
+    if (r?.ok) hero.fuente = fuente;
+    else avisos.push(`Fuente: “${familia}” no existe en Google Fonts o no tiene esa variante. Se mantiene Archivo.`);
+  }
   if (hero.origen === "evento" && !hero.evento_id) return { error: "Elige qué evento sale en el hero." };
   if (hero.origen === "propio" && !hero.titulo) return { error: "Con contenido propio, el hero necesita al menos un título." };
 

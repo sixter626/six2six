@@ -5,6 +5,7 @@ import { guardarHome, type EstadoHome } from "./acciones";
 import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import type { AjustesHome } from "@/lib/home";
+import { cssFuente, urlFuente, type FuenteTitulo } from "@/lib/fuente-titulo";
 
 const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
 const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
@@ -78,6 +79,7 @@ export function FormularioHome({
             Título{propio && " *"}
             <input name="titulo" defaultValue={h.titulo} placeholder={propio ? "" : "Nombre del evento"} className={CAMPO} />
           </label>
+          <SelectorFuente inicial={h.fuente} titulo={h.titulo || "Collection Tour"} />
           <label className={`${ETIQ} md:col-span-2`}>
             Texto
             <textarea name="texto" rows={2} defaultValue={h.texto} placeholder={propio ? "" : "Resumen del evento"} className={AREA} />
@@ -267,5 +269,67 @@ export function FormularioHome({
         ))}
       </div>
     </form>
+  );
+}
+
+const FUENTES = [
+  "Archivo", "Anton", "Bebas Neue", "Oswald", "Barlow Condensed", "Big Shoulders Display", "Saira Condensed", "Teko",
+  "Montserrat", "Inter", "Space Grotesk", "Syne", "Unbounded", "Archivo Black", "Archivo Narrow", "Michroma", "Orbitron",
+  "Exo 2", "Rajdhani", "Russo One", "Chakra Petch", "Playfair Display", "Bodoni Moda", "DM Serif Display", "Cormorant Garamond",
+  "Fraunces", "Libre Caslon Display", "Instrument Serif", "Abril Fatface", "Italiana", "Cinzel", "Poppins", "Manrope",
+];
+const VARIANTES = [
+  ["100", "Thin"], ["200", "ExtraLight"], ["300", "Light"], ["400", "Regular"], ["500", "Medium"],
+  ["600", "SemiBold"], ["700", "Bold"], ["800", "ExtraBold"], ["900", "Black"],
+];
+
+/** Elige una fuente de Google Fonts y su variante para el título del hero, con vista previa. */
+function SelectorFuente({ inicial, titulo }: { inicial?: FuenteTitulo; titulo: string }) {
+  const [familia, setFamilia] = useState(inicial?.familia ?? "");
+  const [variante, setVariante] = useState(inicial?.variante ?? "700");
+  const [mayusculas, setMayusculas] = useState(inicial?.mayusculas !== false);
+  const f: FuenteTitulo = { familia: familia.trim(), variante, mayusculas };
+  return (
+    <div className="flex flex-col gap-3 md:col-span-2">
+      <div className="grid gap-4 md:grid-cols-[2fr_1fr_auto] md:items-end">
+        <label className={ETIQ}>
+          Fuente del título (Google Fonts)
+          <input
+            name="fuente_familia"
+            list="fuentes-google"
+            value={familia}
+            onChange={(e) => setFamilia(e.target.value)}
+            placeholder="Archivo (la de la marca). Escribe cualquier fuente de Google Fonts"
+            className={CAMPO}
+          />
+          <datalist id="fuentes-google">
+            {FUENTES.map((x) => (
+              <option key={x} value={x} />
+            ))}
+          </datalist>
+        </label>
+        <label className={ETIQ}>
+          Variante
+          <select name="fuente_variante" value={variante} onChange={(e) => setVariante(e.target.value)} className={CAMPO}>
+            {VARIANTES.flatMap(([peso, nombre]) => [
+              <option key={peso} value={peso}>{nombre}</option>,
+              <option key={`${peso}i`} value={`${peso}i`}>{nombre} Italic</option>,
+            ])}
+          </select>
+        </label>
+        <label className="flex h-9 items-center gap-2 font-semibold">
+          <input type="checkbox" name="fuente_mayusculas" checked={mayusculas} onChange={(e) => setMayusculas(e.target.checked)} className="size-4" />
+          Mayúsculas
+        </label>
+      </div>
+      {f.familia && (
+        <div className="overflow-hidden rounded-[10px] bg-negro px-6 py-5 text-blanco">
+          <link rel="stylesheet" href={urlFuente(f)} />
+          <style>{cssFuente(f)}</style>
+          <p className="hero-titulo m-0 text-[44px] leading-[0.95]">{titulo}</p>
+        </div>
+      )}
+      <span className={AYUDA}>Déjala vacía para usar Archivo, la tipografía de la marca. No todas las fuentes tienen todas las variantes: si eliges una que no existe, al guardar te avisa.</span>
+    </div>
   );
 }

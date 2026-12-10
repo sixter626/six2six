@@ -19,6 +19,7 @@ export type AjustesHome = {
     capa_opacidad?: number; // 0 = sin capa
     cta?: string;
     href?: string;
+    fuente?: FuenteTitulo; // tipografía del título (Google Fonts)
   };
   recientes: string[]; // ids de eventos: el primero es el destacado
   tv: { url?: string; titulo?: string; foto?: string | null };
@@ -28,6 +29,9 @@ export type AjustesHome = {
   sixter?: { foto?: string | null; posicion?: "top" | "center" | "bottom"; oscurecer?: number }; // bloque "Hazte Sixter"
   productos: { url: string; titulo?: string; precio?: string; foto?: string | null; error?: string }[];
 };
+
+import type { FuenteTitulo } from "@/lib/fuente-titulo";
+export { cssFuente, urlFuente, type FuenteTitulo } from "@/lib/fuente-titulo";
 
 export const HOME_VACIA: AjustesHome = {
   hero: { origen: "auto", posicion: "center", capa_color: "#000000", capa_opacidad: 0, cta: "Ver evento" },

@@ -3,7 +3,7 @@ import { HomeMovil } from "@/vistas/home-movil";
 import { eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
 import { postsWeb, sponsorsWeb, CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento, mesEvento } from "@/lib/fechas";
-import { ajustesHome, colorCapa } from "@/lib/home";
+import { ajustesHome, colorCapa, cssFuente, urlFuente } from "@/lib/home";
 import { VideosYouTube } from "@/components/web/videos-youtube";
 import { postsInstagram } from "@/lib/instagram";
 
@@ -11,6 +11,11 @@ const DIA = 86400000;
 const dias = (e: Evento) =>
   e.fecha_fin ? Math.max(1, Math.round((new Date(e.fecha_fin).getTime() - new Date(e.fecha_inicio).getTime()) / DIA) + 1) : 1;
 const anio = (iso: string) => new Date(iso).getFullYear();
+// "noviembre 2026" → "Noviembre 2026"
+const mesAnio = (iso: string) => {
+  const t = mesEvento(iso).toLowerCase();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 const imagenDe = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null) ?? e.poster_url;
 
 export default async function Home() {
@@ -88,9 +93,9 @@ export default async function Home() {
       poster: e.poster_url,
     })),
     destacado: reciente
-      ? { titulo: reciente.titulo, meta: `${anio(reciente.fecha_inicio)} · Ver evento`, foto: imagenDe(reciente), href: `/eventos/${reciente.slug}` }
+      ? { titulo: reciente.titulo, meta: mesAnio(reciente.fecha_inicio), foto: imagenDe(reciente), href: `/eventos/${reciente.slug}` }
       : { titulo: "", meta: "", foto: null },
-    galerias: masRecientes.slice(0, 12).map((e) => ({ titulo: e.titulo, meta: `${anio(e.fecha_inicio)}`, href: `/eventos/${e.slug}` })),
+    galerias: masRecientes.slice(0, 12).map((e) => ({ titulo: e.titulo, meta: mesAnio(e.fecha_inicio), href: `/eventos/${e.slug}` })),
     news: posts.slice(0, 12).map((p) => ({
       cat: (CATEGORIAS[p.categoria] ?? "").toUpperCase(),
       titulo: p.titulo,
@@ -116,8 +121,15 @@ export default async function Home() {
     ],
   };
 
+  const fuente = ajustes.hero.fuente;
   return (
     <div className="home-oscura bg-negro">
+      {fuente?.familia && (
+        <>
+          <link rel="stylesheet" href={urlFuente(fuente)} />
+          <style>{cssFuente(fuente)}</style>
+        </>
+      )}
       <div className="hidden md:block">
         <HomeEscritorio d={d} />
       </div>

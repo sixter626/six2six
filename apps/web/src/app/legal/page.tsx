@@ -28,7 +28,7 @@ async function Documento({ searchParams }: { searchParams: Promise<{ doc?: strin
           {actual.actualizado && <p className="text-sm text-gris-oscuro">{actual.actualizado}</p>}
         </div>
         {actual.pendiente && (
-          <p className="rounded-[5px] border border-linea bg-superficie p-4 text-sm">Documento pendiente de redactar o validar por el asesor legal.</p>
+          <p className="rounded-[10px] border border-linea bg-superficie p-4 text-sm">Documento pendiente de redactar o validar por el asesor legal.</p>
         )}
         {actual.secciones.map((s) => (
           <section key={s.h} className="flex flex-col gap-3">

@@ -50,7 +50,7 @@ export function HomeMovil({ d }: { d: any }) {
                 </>
               ) : null}
             </div>
-            <h1 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "46px", lineHeight: "0.9", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
+            <h1 className="hero-titulo" style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "46px", lineHeight: "0.9", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
               {String(d.hero.titulo ?? '')}
             </h1>
             <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.5", color: "#E4E6E8" }}>
@@ -108,11 +108,8 @@ export function HomeMovil({ d }: { d: any }) {
           {(d.tours ?? []).map((t: any, $index: number) => (
             <Fragment key={$index}>
               <a href={t.href} style={{ flex: "0 0 260px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "#FFFFFF" }}>
-                <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "5px", background: "#1F2124", overflow: "hidden" }}>
+                <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#1F2124", overflow: "hidden" }}>
                   {t.poster ? <><img src={t.poster} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
-                  <span style={{ position: "absolute", left: "18px", top: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.1em", padding: "5px 10px", borderRadius: "999px", background: String(d.verde ?? ''), color: "#FFFFFF" }}>
-                    {String(t.dias ?? '')}
-                  </span>
                 </div>
                 <span style={{ fontSize: "16px", fontWeight: "700" }}>
                   {String(t.titulo ?? '')}
@@ -139,17 +136,14 @@ export function HomeMovil({ d }: { d: any }) {
           {(d.rutas ?? []).map((r: any, $index: number) => (
             <Fragment key={$index}>
               <a href={r.href} style={{ flex: "0 0 236px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "#FFFFFF" }}>
-                <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "5px", background: "#1A1B1D", overflow: "hidden" }}>
+                <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#1A1B1D", overflow: "hidden" }}>
                   {r.poster ? <><img src={r.poster} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
-                  <span style={{ position: "absolute", left: "14px", top: "14px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.1em", padding: "5px 10px", borderRadius: "999px", background: "#FFFFFF" }}>
-                    {String(r.fecha ?? '')}
-                  </span>
                 </div>
                 <span style={{ fontSize: "16px", fontWeight: "700" }}>
                   {String(r.titulo ?? '')}
                 </span>
                 <span style={{ fontSize: "13px", color: "#9AA0A6" }}>
-                  {String(r.meta ?? '')}
+                  {String(r.fecha ?? '')}
                 </span>
               </a>
             </Fragment>
@@ -226,22 +220,22 @@ export function HomeMovil({ d }: { d: any }) {
           </a>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gridAutoRows: "160px", gridAutoFlow: "dense", gap: "12px", maxHeight: "676px", overflow: "hidden" }}>
-          <div style={{ gridColumn: "span 2", gridRow: "span 2", borderRadius: "5px", background: "#1A1B1D", display: "flex", position: "relative", overflow: "hidden", flexDirection: "column", justifyContent: "flex-end", padding: "20px", gap: "4px" }}>
+          <div style={{ gridColumn: "span 2", gridRow: "span 2", borderRadius: "10px", background: "#1A1B1D", display: "flex", position: "relative", overflow: "hidden", flexDirection: "column", justifyContent: "flex-end", padding: "20px", gap: "4px" }}>
             {d.destacado.foto ? <><img src={d.destacado.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
-            <span style={{ fontSize: "20px", fontWeight: "800", position: "relative" }}>
+            <span style={{ fontSize: "24px", fontWeight: "800", position: "relative" }}>
               {String(d.destacado.titulo ?? '')}
             </span>
-            <span style={{ fontSize: "13px", color: "#C4C7CA" }}>
+            <span style={{ fontSize: "15px", fontWeight: "600", color: "#FFFFFF", position: "relative" }}>
               {String(d.destacado.meta ?? '')}
             </span>
           </div>
           {(d.galerias ?? []).map((g: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={g.href} style={{ borderRadius: "5px", background: "#1A1B1D", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
-                <span style={{ fontSize: "15px", fontWeight: "700" }}>
+              <a href={g.href} style={{ borderRadius: "10px", background: "#1A1B1D", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
+                <span style={{ fontSize: "17px", fontWeight: "700" }}>
                   {String(g.titulo ?? '')}
                 </span>
-                <span style={{ fontSize: "12px", color: "#9AA0A6" }}>
+                <span style={{ fontSize: "14px", fontWeight: "600", color: "#FFFFFF" }}>
                   {String(g.meta ?? '')}
                 </span>
               </a>
@@ -262,7 +256,7 @@ export function HomeMovil({ d }: { d: any }) {
         <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollSnapType: "x mandatory", margin: "0 -20px", padding: "0 20px 8px" }}>
           {(d.news ?? []).map((n: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={n.href} style={{ flex: "0 0 260px", scrollSnapAlign: "start", position: "relative", aspectRatio: "3 / 4", borderRadius: "5px", background: "#2A2C2F", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", textDecoration: "none", color: "#FFFFFF" }}>
+              <a href={n.href} style={{ flex: "0 0 260px", scrollSnapAlign: "start", position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#2A2C2F", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", textDecoration: "none", color: "#FFFFFF" }}>
                 {n.foto ? <><img src={n.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
                 <div style={{ position: "relative", padding: "40px 20px 22px", display: "flex", flexDirection: "column", gap: "10px", background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.75) 100%)" }}>
                   <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
@@ -284,12 +278,12 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* HISTORIA */}
       <section id="historia" style={{ maxWidth: "none", padding: "40px 20px 0" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}>
-          <div style={{ position: "relative", overflow: "hidden", flex: "1 1 520px", height: "440px", borderRadius: "5px", background: "#1A1B1D", display: "flex", alignItems: "flex-end", padding: "22px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "12px" }}>
+          <div style={{ position: "relative", overflow: "hidden", aspectRatio: "1 / 1", borderRadius: "10px", background: "#1A1B1D", display: "flex", alignItems: "flex-end", padding: "22px" }}>
             {d.historia.foto ? <><img src={d.historia.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.historia.posicion || "center"}} /></> : null}
           </div>
-          <div style={{ flex: "1 1 420px", display: "flex", flexDirection: "column", gap: "18px" }}>
-            <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: String(d.verde ?? '') }}>
+          <div style={{ borderRadius: "10px", background: "#FFFFFF", color: "#0B0B0C", padding: "28px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px" }}>
+            <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#008549" }}>
               HISTORIA
             </span>
             <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "30px", lineHeight: "0.95", textTransform: "uppercase" }}>
@@ -297,10 +291,10 @@ export function HomeMovil({ d }: { d: any }) {
               <br />
               recorriendo Europa
             </h2>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#C4C7CA" }}>
+            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3C4043" }}>
               Desde 2006 los Sixters recorren carreteras de toda Europa. Más de 200 rutas, trackdays y tours, y una comunidad de más de 4.500 miembros.
             </p>
-            <a href="/historia" style={{ alignSelf: "flex-start", height: "48px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #FFFFFF", display: "flex", alignItems: "center", fontSize: "14px", fontWeight: "700", textDecoration: "none" }}>
+            <a href="/historia" style={{ alignSelf: "flex-start", height: "48px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #0B0B0C", color: "#0B0B0C", display: "flex", alignItems: "center", fontSize: "14px", fontWeight: "700", textDecoration: "none" }}>
               Nuestra historia
             </a>
           </div>
@@ -327,7 +321,7 @@ export function HomeMovil({ d }: { d: any }) {
               {(d.productos ?? []).map((p: any, $index: number) => (
                 <Fragment key={$index}>
                   <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#FFFFFF" }}>
-                    <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", borderRadius: "5px", background: "#1A1B1D", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", borderRadius: "10px", background: "#1A1B1D", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {p.foto ? <><img src={p.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
                       {(p.nuevo) ? (
                         <>
@@ -355,8 +349,8 @@ export function HomeMovil({ d }: { d: any }) {
       {/* 6TO6TV */}
       {(d.tv.url) ? (
         <>
-          <section style={{ marginTop: "56px" }}>
-            <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+          <section style={{ margin: "40px 20px 0", borderRadius: "10px", overflow: "hidden" }}>
+            <div style={{ position: "relative", height: "240px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
               {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", transform: "scale(1.08)"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
               <span style={{ position: "absolute", left: "20px", top: "36px", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", color: "#FFFFFF" }}>
                 6TO6TV
@@ -387,7 +381,7 @@ export function HomeMovil({ d }: { d: any }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "8px" }}>
           {(d.instagram ?? []).map((i: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={i.href} target="_blank" rel="noopener" aria-label={i.alt} style={{ position: "relative", overflow: "hidden", display: "block", aspectRatio: "3 / 4", borderRadius: "5px", background: "#DADDE0" }}>
+              <a href={i.href} target="_blank" rel="noopener" aria-label={i.alt} style={{ position: "relative", overflow: "hidden", display: "block", aspectRatio: "3 / 4", borderRadius: "10px", background: "#DADDE0" }}>
                 {i.foto ? <><img src={i.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
               </a>
             </Fragment>

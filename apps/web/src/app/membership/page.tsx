@@ -89,7 +89,7 @@ export default function Membership() {
           </ol>
         </section>
         <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-12">
-          <div className="flex flex-col items-start gap-4 rounded-[5px] bg-superficie p-10">
+          <div className="flex flex-col items-start gap-4 rounded-[10px] bg-superficie p-10">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">SIXTER INSIDER</span>
             <p className="max-w-2xl text-lg">Para seguir la comunidad de cerca: actualidad por email, canales de difusión y ventas privadas de la Shop.</p>
             <Link href="/contacto?asunto=insider" className="rounded-full border border-negro px-6 py-3 font-bold">
