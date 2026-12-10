@@ -14,7 +14,7 @@ export function HomeMovil({ d }: { d: any }) {
         <header style={{ position: "absolute", top: "0", left: "0", right: "0" }}>
           <div style={{ maxWidth: "none", padding: "16px 20px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
             <a href="/" style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "24px", letterSpacing: "0.02em", textDecoration: "none", color: "#FFFFFF" }}>
-              <svg role="img" aria-label="SIX2SIX" style={{ height: "19px", width: "auto", display: "block" }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.05 69.35" fill="currentColor">
+              <svg role="img" aria-label="SIX2SIX" style={{ height: "24px", width: "auto", display: "block" }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.05 69.35" fill="currentColor">
                 <path d="M36.4,69.12c1.73-1.26,3.26-3.63,4.59-7.09.13-.2,1.03-2.89,2.7-8.09,1.4-4.26,2.1-7.95,2.1-11.08s-.8-5.53-2.4-6.99l-9.19-7.96c-2.13-1.86-3.19-4.18-3.19-6.96,0-1.66.36-3.68,1.1-6.07.73-2.39,1.46-3.88,2.2-4.48.4-.33,1.33-.5,2.8-.5,1,0,1.5.66,1.5,1.96,0,.79-.15,1.8-.46,3.04l-3.41,11.17h15.56L58.24,0H25.59c-2.19,1.25-3.75,2.5-4.68,3.75-.33.53-1,1.98-2,4.35l-3.81,12.68c-.72,1.47-1.08,3.21-1.08,5.21,0,3.74,1.06,6.54,3.17,8.41l9.74,8.74c.58.47.87,1.73.87,3.78,0,3.18-.57,6.55-1.7,10.09-1.13,3.55-2.76,5.32-4.89,5.32-1.6,0-2.4-.9-2.4-2.7,0-.8.16-1.7.49-2.7l4.18-13.88h-15.47L0,69.35h35.98c.14-.08.29-.15.42-.23">
                 </path>
                 <polygon points="84.88 0 67.12 0 45.92 69.35 63.68 69.35 84.88 0">
@@ -126,7 +126,7 @@ export function HomeMovil({ d }: { d: any }) {
       <section id="calendario" style={{ maxWidth: "none", padding: "32px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
-            Próximas rutas
+            Rutas
           </h2>
           <a href="/eventos" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
             Ver calendario completo
