@@ -76,7 +76,7 @@ export function HomeMovil({ d }: { d: any }) {
       <section aria-label="Sponsors" style={{ padding: "28px 0 0", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
           <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
-            {d.main.logo ? <img data-logo="" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+            {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
           </div>
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
             MAIN SPONSOR
@@ -415,7 +415,7 @@ export function HomeMovil({ d }: { d: any }) {
       <section aria-label="Sponsors" style={{ padding: "8px 0 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
           <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
-            {d.main.logo ? <img data-logo="" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+            {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
           </div>
           <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
             MAIN SPONSOR
