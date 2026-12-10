@@ -90,8 +90,8 @@ export default async function Home() {
     destacado: reciente
       ? { titulo: reciente.titulo, meta: `${anio(reciente.fecha_inicio)} · Ver evento`, foto: imagenDe(reciente), href: `/eventos/${reciente.slug}` }
       : { titulo: "", meta: "", foto: null },
-    galerias: masRecientes.slice(0, 4).map((e) => ({ titulo: e.titulo, meta: `${anio(e.fecha_inicio)}`, href: `/eventos/${e.slug}` })),
-    news: posts.slice(0, 4).map((p) => ({
+    galerias: masRecientes.slice(0, 12).map((e) => ({ titulo: e.titulo, meta: `${anio(e.fecha_inicio)}`, href: `/eventos/${e.slug}` })),
+    news: posts.slice(0, 12).map((p) => ({
       cat: (CATEGORIAS[p.categoria] ?? "").toUpperCase(),
       titulo: p.titulo,
       fecha: fechaEvento(p.publicado_en),

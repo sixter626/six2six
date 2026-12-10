@@ -94,7 +94,7 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
     tv = { url: r.url, titulo: t(f, "tv_titulo") || r.titulo, foto: r.foto ?? null };
   }
 
-  const urls = [1, 2, 3, 4].map((i) => t(f, `producto_${i}`)).filter(Boolean);
+  const urls = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => t(f, `producto_${i}`)).filter(Boolean);
   const productos = await Promise.all(urls.map(leerShopify));
   productos.forEach((p, i) => p.error && avisos.push(`Producto ${i + 1}: ${p.error}`));
 

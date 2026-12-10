@@ -50,7 +50,7 @@ def sub(html, viejo, nuevo, regex=False, n=None):
 
 def home(html):
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO HERO[^<]*</span>', "hero.imagen", ' video="{{ hero.video }}" posicion="{{ hero.posicion }}" capa="{{ hero.capa }}" degradado')
-    html = sub(html, r'(<div style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 \d+px 80px)', r'\1; position: relative', regex=True)
+    html = sub(html, r'(<div style="width: 100%; max-width: (?:1360px; margin: 0 auto|none); padding: 0 \d+px 80px)', r'\1; position: relative', regex=True)
     html = sub(html, r'(<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba\(255,255,255,0.8\)[^>]*>)COLLECTION TOUR</span>',
                r'<sc-if value="{{ hero.etiqueta }}">\1{{ hero.etiqueta }}</span></sc-if>', regex=True)
     if "ABRIL 2027 · Plazas limitadas" in html:

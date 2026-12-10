@@ -12,7 +12,7 @@ export function HomeMovil({ d }: { d: any }) {
       <section style={{ position: "relative", height: "640px", background: "#1F2124", color: "#FFFFFF", display: "flex", alignItems: "flex-end" }}>
         {d.hero.video ? <><video src={d.hero.video} autoPlay muted loop playsInline style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.hero.posicion || "center"}} />{d.hero.capa ? <div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: d.hero.capa}} /> : null}<div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : d.hero.imagen ? <><img src={d.hero.imagen} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.hero.posicion || "center"}} />{d.hero.capa ? <div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: d.hero.capa}} /> : null}<div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
         <header style={{ position: "absolute", top: "0", left: "0", right: "0" }}>
-          <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "16px 20px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
+          <div style={{ maxWidth: "none", padding: "16px 20px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
             <a href="/" style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "24px", letterSpacing: "0.02em", textDecoration: "none", color: "#FFFFFF" }}>
               <svg role="img" aria-label="SIX2SIX" style={{ height: "19px", width: "auto", display: "block" }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.05 69.35" fill="currentColor">
                 <path d="M36.4,69.12c1.73-1.26,3.26-3.63,4.59-7.09.13-.2,1.03-2.89,2.7-8.09,1.4-4.26,2.1-7.95,2.1-11.08s-.8-5.53-2.4-6.99l-9.19-7.96c-2.13-1.86-3.19-4.18-3.19-6.96,0-1.66.36-3.68,1.1-6.07.73-2.39,1.46-3.88,2.2-4.48.4-.33,1.33-.5,2.8-.5,1,0,1.5.66,1.5,1.96,0,.79-.15,1.8-.46,3.04l-3.41,11.17h15.56L58.24,0H25.59c-2.19,1.25-3.75,2.5-4.68,3.75-.33.53-1,1.98-2,4.35l-3.81,12.68c-.72,1.47-1.08,3.21-1.08,5.21,0,3.74,1.06,6.54,3.17,8.41l9.74,8.74c.58.47.87,1.73.87,3.78,0,3.18-.57,6.55-1.7,10.09-1.13,3.55-2.76,5.32-4.89,5.32-1.6,0-2.4-.9-2.4-2.7,0-.8.16-1.7.49-2.7l4.18-13.88h-15.47L0,69.35h35.98c.14-.08.29-.15.42-.23">
@@ -39,7 +39,7 @@ export function HomeMovil({ d }: { d: any }) {
             </a>
           </div>
         </header>
-        <div style={{ width: "100%", maxWidth: "1360px", margin: "0 auto", padding: "0 20px 80px", position: "relative", boxSizing: "border-box" }}>
+        <div style={{ width: "100%", maxWidth: "none", padding: "0 20px 80px", position: "relative", boxSizing: "border-box" }}>
           <div style={{ maxWidth: "660px", display: "flex", flexDirection: "column", gap: "18px" }}>
             <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
               {(d.hero.etiqueta) ? (
@@ -95,7 +95,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* FILA: TOURS (pósters 3:4) */}
-      <section style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <section style={{ maxWidth: "none", padding: "32px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             Tours
@@ -126,7 +126,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* FILA: PRÓXIMAS RUTAS (pósters verticales) */}
-      <section id="calendario" style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <section id="calendario" style={{ maxWidth: "none", padding: "32px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             Próximas rutas
@@ -161,7 +161,7 @@ export function HomeMovil({ d }: { d: any }) {
         {d.sixter.foto ? <><img src={d.sixter.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.sixter.posicion || "center"}} /></> : null}
         <div style={{ position: "absolute", top: "0", right: "0", bottom: "0", left: "0", background: "rgba(0, 0, 0, " + String(d.overlay ?? '') + ")" }}>
         </div>
-        <div style={{ position: "relative", width: "100%", maxWidth: "1360px", margin: "0 auto", padding: "56px 20px", boxSizing: "border-box" }}>
+        <div style={{ position: "relative", width: "100%", maxWidth: "none", padding: "56px 20px", boxSizing: "border-box" }}>
           <div style={{ maxWidth: "620px", display: "flex", flexDirection: "column", gap: "20px" }}>
             <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#00904F" }}>
               COMUNIDAD SIX2SIX
@@ -216,7 +216,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* MEDIA */}
-      <section id="media" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <section id="media" style={{ maxWidth: "none", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             Eventos recientes
@@ -225,7 +225,7 @@ export function HomeMovil({ d }: { d: any }) {
             Más de 160 eventos en el archivo
           </a>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gridAutoRows: "160px", gridAutoFlow: "dense", gap: "12px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gridAutoRows: "160px", gridAutoFlow: "dense", gap: "12px", maxHeight: "676px", overflow: "hidden" }}>
           <div style={{ gridColumn: "span 2", gridRow: "span 2", borderRadius: "5px", background: "#1A1B1D", display: "flex", position: "relative", overflow: "hidden", flexDirection: "column", justifyContent: "flex-end", padding: "20px", gap: "4px" }}>
             {d.destacado.foto ? <><img src={d.destacado.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
             <span style={{ fontSize: "20px", fontWeight: "800", position: "relative" }}>
@@ -250,7 +250,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* NEWS */}
-      <section id="news" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <section id="news" style={{ maxWidth: "none", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             Sixter News
@@ -283,7 +283,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* HISTORIA */}
-      <section id="historia" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0" }}>
+      <section id="historia" style={{ maxWidth: "none", padding: "40px 20px 0" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}>
           <div style={{ position: "relative", overflow: "hidden", flex: "1 1 520px", height: "440px", borderRadius: "5px", background: "#1A1B1D", display: "flex", alignItems: "flex-end", padding: "22px" }}>
             {d.historia.foto ? <><img src={d.historia.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.historia.posicion || "center"}} /></> : null}
@@ -309,7 +309,7 @@ export function HomeMovil({ d }: { d: any }) {
       {/* SHOP (productos destacados desde Shopify) */}
       {(d.hayProductos) ? (
         <>
-          <section id="shop" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+          <section id="shop" style={{ maxWidth: "none", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", flexWrap: "wrap" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                 <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: String(d.verde ?? '') }}>
@@ -375,7 +375,7 @@ export function HomeMovil({ d }: { d: any }) {
         </>
       ) : null}
       {/* INSTAGRAM */}
-      <section id="instagram" style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+      <section id="instagram" style={{ maxWidth: "none", padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase" }}>
             @6to6motor
@@ -395,7 +395,7 @@ export function HomeMovil({ d }: { d: any }) {
         </div>
       </section>
       {/* CIFRAS (al final) */}
-      <section style={{ maxWidth: "1360px", margin: "0 auto", padding: "40px 20px 28px" }}>
+      <section style={{ maxWidth: "none", padding: "40px 20px 28px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
           {(d.cifras ?? []).map((c: any, $index: number) => (
             <Fragment key={$index}>
@@ -435,7 +435,7 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* PIE */}
       <footer style={{ background: "#0B0B0C", color: "#FFFFFF" }}>
-        <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "32px 20px", display: "flex", flexWrap: "wrap", gap: "28px", justifyContent: "space-between" }}>
+        <div style={{ maxWidth: "none", padding: "32px 20px", display: "flex", flexWrap: "wrap", gap: "28px", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "320px" }}>
             <span style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "26px" }}>
               <svg role="img" aria-label="SIX2SIX" style={{ height: "21px", width: "auto", display: "block" }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.05 69.35" fill="currentColor">

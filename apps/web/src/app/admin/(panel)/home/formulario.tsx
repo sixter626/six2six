@@ -230,13 +230,13 @@ export function FormularioHome({
         </label>
       </Bloque>
 
-      <Bloque titulo="Productos destacados" ayuda="Pega hasta 4 enlaces de productos de la tienda Shopify. Foto, nombre y precio se leen solos al guardar. Si no hay ninguno, el bloque no sale.">
+      <Bloque titulo="Productos destacados" ayuda="Pega hasta 8 enlaces de productos de la tienda Shopify, en orden de importancia. Foto, nombre y precio se leen solos al guardar. Salen en una fila: tantos como quepan en la pantalla. Si no hay ninguno, el bloque no sale.">
         <label className={ETIQ}>
           Enlace “Ir a la tienda”
           <input name="tienda" type="url" defaultValue={ajustes.tienda} placeholder="https://shop.6to6motor.com" className={CAMPO} />
         </label>
         <div className="grid gap-4 md:grid-cols-2">
-          {[1, 2, 3, 4].map((i) => {
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
             const p = ajustes.productos[i - 1];
             return (
               <div key={i} className="flex gap-3">
