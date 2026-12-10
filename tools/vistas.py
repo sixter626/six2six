@@ -106,7 +106,7 @@ def home(html):
 # ---- Variante de fondo negro (prueba): invierte solo los tonos claros ----
 FONDOS = {"#FFFFFF": "#0B0B0C", "#F3F4F5": "#1A1B1D", "#ECEDEE": "#1A1B1D", "#E6E8EA": "#1A1B1D", "#DADDE0": "#1A1B1D"}
 TEXTOS = {"#0B0B0C": "#FFFFFF", "#3C4043": "#C4C7CA", "#4A4F54": "#9AA0A6", "#5F6368": "#9AA0A6"}
-LINEAS = {"#E4E6E8": "#2A2C2F", "#ECEDEE": "#2A2C2F", "#DADDE0": "#2A2C2F"}
+LINEAS = {"#0B0B0C": "#FFFFFF", "#E4E6E8": "#2A2C2F", "#ECEDEE": "#2A2C2F", "#DADDE0": "#2A2C2F"}
 
 def oscuro(html):
     def estilo(m):
