@@ -38,19 +38,6 @@ export function FormularioHome({
 
   return (
     <form action={accion} className="flex max-w-4xl flex-col gap-5">
-      <Bloque titulo="Fondo de la Home" ayuda="Prueba de la Home en negro. Puedes volver al fondo blanco cuando quieras.">
-        <div className="flex flex-wrap gap-6">
-          <label className="flex items-center gap-2 font-semibold">
-            <input type="radio" name="tema" value="claro" defaultChecked={ajustes.tema !== "oscuro"} className="size-4 accent-[#00904F]" />
-            Blanco
-          </label>
-          <label className="flex items-center gap-2 font-semibold">
-            <input type="radio" name="tema" value="oscuro" defaultChecked={ajustes.tema === "oscuro"} className="size-4 accent-[#00904F]" />
-            Negro
-          </label>
-        </div>
-      </Bloque>
-
       <Bloque
         titulo="Hero"
         ayuda={
