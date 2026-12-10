@@ -4,6 +4,8 @@ import { eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
 import { postsWeb, sponsorsWeb, CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento, mesEvento } from "@/lib/fechas";
 import { ajustesHome, colorCapa } from "@/lib/home";
+import { HomeEscritorioOscura } from "@/vistas/home-escritorio-oscura";
+import { HomeMovilOscura } from "@/vistas/home-movil-oscura";
 import { VideosYouTube } from "@/components/web/videos-youtube";
 import { postsInstagram } from "@/lib/instagram";
 
@@ -116,15 +118,12 @@ export default async function Home() {
     ],
   };
 
+  const negro = ajustes.tema === "oscuro";
   return (
-    <>
-      <div className="hidden md:block">
-        <HomeEscritorio d={d} />
-      </div>
-      <div className="md:hidden">
-        <HomeMovil d={d} />
-      </div>
+    <div className={negro ? "home-oscura bg-negro" : undefined}>
+      <div className="hidden md:block">{negro ? <HomeEscritorioOscura d={d} /> : <HomeEscritorio d={d} />}</div>
+      <div className="md:hidden">{negro ? <HomeMovilOscura d={d} /> : <HomeMovil d={d} />}</div>
       <VideosYouTube />
-    </>
+    </div>
   );
 }

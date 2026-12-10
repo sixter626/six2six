@@ -154,7 +154,7 @@ class Conv(HTMLParser):
         if tag == "x-logo":
             src = self.expr(HOLE.fullmatch(a["src"].strip()).group(1))
             nom = self.expr(HOLE.fullmatch(a["nombre"].strip()).group(1))
-            self.w(f'{{{src} ? <img src={{{src}}} alt={{{nom}}} style={{{{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}}}} /> : {nom}}}')
+            self.w(f'{{{src} ? <img data-logo="" src={{{src}}} alt={{{nom}}} style={{{{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}}}} /> : {nom}}}')
             self.stack.append("x-void")
             return
         partes = [tag]

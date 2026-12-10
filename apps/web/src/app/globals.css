@@ -62,3 +62,8 @@ body {
   font-weight: 700;
   letter-spacing: 0.01em;
 }
+
+/* Home con fondo negro: los logos de sponsors (oscuros) pasan a blanco */
+.home-oscura img[data-logo] {
+  filter: brightness(0) invert(1);
+}

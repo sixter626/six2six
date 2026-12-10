@@ -103,10 +103,34 @@ def home(html):
     return html
 
 
+# ---- Variante de fondo negro (prueba): invierte solo los tonos claros ----
+FONDOS = {"#FFFFFF": "#0B0B0C", "#F3F4F5": "#1A1B1D", "#ECEDEE": "#1A1B1D", "#E6E8EA": "#1A1B1D", "#DADDE0": "#1A1B1D"}
+TEXTOS = {"#0B0B0C": "#FFFFFF", "#3C4043": "#C4C7CA", "#4A4F54": "#9AA0A6", "#5F6368": "#9AA0A6"}
+LINEAS = {"#E4E6E8": "#2A2C2F", "#ECEDEE": "#2A2C2F", "#DADDE0": "#2A2C2F"}
+
+def oscuro(html):
+    def estilo(m):
+        st = m.group(1)
+        if "border-radius: 999px" in st and "background: #FFFFFF" in st:
+            return m.group(0)  # botones y etiquetas blancas se quedan igual
+        def rep(mm):
+            prop, col = mm.group(1), mm.group(2).upper()
+            if prop in ("background", "background-color"):
+                return f"{prop}: {FONDOS.get(col, col)}"
+            if prop == "color":
+                return f"{prop}: {TEXTOS.get(col, col)}"
+            return f"{prop}: {mm.group(3)}{LINEAS.get(col, col)}"
+        st = re.sub(r'(background-color|background|color): (#[0-9A-Fa-f]{6})', lambda mm: rep(type("M", (), {"group": lambda self, i: [mm.group(0), mm.group(1), mm.group(2), ""][i]})()), st)
+        st = re.sub(r'(border(?:-top|-bottom|-left|-right)?): ([^;"]*?)(#[0-9A-Fa-f]{6})', lambda mm: f"{mm.group(1)}: {mm.group(2)}{LINEAS.get(mm.group(3).upper(), mm.group(3))}", st)
+        return f'style="{st}"'
+    return re.sub(r'style="([^"]*)"', estilo, html)
+
 VISTAS = [
     ("Main.dc.html", "HomeEscritorio", "home-escritorio.tsx", home),
     ("MainMovil.dc.html", "HomeMovil", "home-movil.tsx", home),
     ("MenuMovil.dc.html", "MenuMovil", "menu-movil.tsx", lambda h: h),
+    ("Main.dc.html", "HomeEscritorioOscura", "home-escritorio-oscura.tsx", lambda h: oscuro(home(h))),
+    ("MainMovil.dc.html", "HomeMovilOscura", "home-movil-oscura.tsx", lambda h: oscuro(home(h))),
 ]
 
 os.makedirs(SAL, exist_ok=True)

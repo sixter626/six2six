@@ -110,7 +110,8 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
     foto: t(f, "historia_foto") || null,
     posicion: (["top", "center", "bottom"].includes(t(f, "historia_posicion")) ? t(f, "historia_posicion") : "center") as "top" | "center" | "bottom",
   };
-  const bloques: AjustesHome = { hero, recientes, tv, tienda: t(f, "tienda"), instagram, historia, sixter, productos };
+  const tema = t(f, "tema") === "oscuro" ? "oscuro" : "claro";
+  const bloques: AjustesHome = { tema, hero, recientes, tv, tienda: t(f, "tienda"), instagram, historia, sixter, productos };
   const supabase = await crearClienteServidor();
   const { error } = await supabase.from("paginas").upsert({ slug: "home", titulo: "Home", bloques, actualizada: new Date().toISOString() });
   if (error) return { error: `No se pudo guardar: ${error.message}` };
