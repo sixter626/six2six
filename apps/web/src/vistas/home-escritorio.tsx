@@ -266,7 +266,7 @@ export function HomeEscritorio({ d }: { d: any }) {
           </div>
           {(d.galerias ?? []).map((g: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={g.href} style={{ borderRadius: "5px", background: "#1A1B1D", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
+              <a href={g.href} style={{ borderRadius: "5px", background: "#1A1B1D", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
                 <span style={{ fontSize: "15px", fontWeight: "700" }}>
                   {String(g.titulo ?? '')}
                 </span>
@@ -355,7 +355,7 @@ export function HomeEscritorio({ d }: { d: any }) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gridAutoRows: "0", gridTemplateRows: "auto", columnGap: "20px", rowGap: "0", overflow: "hidden" }}>
               {(d.productos ?? []).map((p: any, $index: number) => (
                 <Fragment key={$index}>
-                  <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#FFFFFF" }}>
+                  <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", overflow: "hidden", textDecoration: "none", color: "#FFFFFF" }}>
                     <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", borderRadius: "5px", background: "#1A1B1D", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       {p.foto ? <><img src={p.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
                       {(p.nuevo) ? (
