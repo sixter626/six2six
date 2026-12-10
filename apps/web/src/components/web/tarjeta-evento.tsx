@@ -18,7 +18,7 @@ export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             unoptimized={!foto.includes(".supabase.co/")}
-            className={`object-cover transition duration-500 group-hover:scale-[1.03] ${pasado ? "grayscale-[60%]" : ""}`}
+            className={`object-cover transition duration-500 group-hover:scale-[1.03]`}
           />
         ) : (
           <span className="absolute inset-0 flex flex-col justify-between bg-negro p-5 text-blanco">
