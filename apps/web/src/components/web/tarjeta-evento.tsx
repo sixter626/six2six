@@ -5,8 +5,9 @@ import { etiquetaTipo } from "@/lib/eventos";
 import { fechaEvento } from "@/lib/fechas";
 
 export function TarjetaEvento({ e, pasado = false, oscuro = false }: { e: Evento; pasado?: boolean; oscuro?: boolean }) {
-  // Póster vertical; si no hay, la foto destacada (los eventos pasados importados solo tienen esta)
-  const foto = e.poster_url ?? (e.hero_tipo === "imagen" ? e.hero_url : null);
+  // Eventos pasados: siempre la foto destacada. Próximos: el póster vertical (o la foto destacada si no hay).
+  const destacada = e.hero_tipo === "imagen" ? e.hero_url : null;
+  const foto = pasado ? (destacada ?? e.poster_url) : (e.poster_url ?? destacada);
   return (
     <Link href={`/eventos/${e.slug}`} className="group flex flex-col gap-3">
       <span className={`relative block aspect-[3/4] overflow-hidden rounded-[5px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
