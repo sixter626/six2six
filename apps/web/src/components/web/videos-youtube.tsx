@@ -11,7 +11,8 @@ export function VideosYouTube() {
     function alPulsar(e: MouseEvent) {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-youtube]");
       const id = a?.dataset.youtube;
-      const caja = a?.parentElement;
+      // El vídeo se reproduce dentro de su propia tarjeta
+      const caja = a;
       if (!a || !id || !caja) return;
       e.preventDefault();
       const iframe = document.createElement("iframe");
@@ -20,6 +21,7 @@ export function VideosYouTube() {
       iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       iframe.allowFullscreen = true;
       Object.assign(iframe.style, { position: "absolute", inset: "0", width: "100%", height: "100%", border: "0", zIndex: "2", background: "#000" });
+      a.removeAttribute("href");
       caja.appendChild(iframe);
     }
     document.addEventListener("click", alPulsar);

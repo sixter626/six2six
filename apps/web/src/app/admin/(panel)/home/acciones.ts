@@ -123,6 +123,7 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
   if (error) return { error: `No se pudo guardar: ${error.message}` };
   updateTag("home");
   updateTag("instagram");
+  updateTag("youtube");
   revalidatePath("/admin/home");
   return { ok: true, avisos };
 }

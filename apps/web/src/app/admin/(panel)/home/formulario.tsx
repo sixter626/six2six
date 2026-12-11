@@ -205,7 +205,7 @@ export function FormularioHome({
         </div>
       </Bloque>
 
-      <Bloque titulo="6TO6TV" ayuda="Pega el enlace de un vídeo de YouTube. La foto y el título se leen solos. Si lo dejas vacío, el bloque no sale.">
+      <Bloque titulo="6TO6TV" ayuda="Pega el enlace del vídeo destacado (el grande). La foto y el título se leen solos. Al lado salen automáticamente los últimos Shorts del canal 6to6TV, que se actualizan solos cada hora.">
         <div className="grid gap-4 md:grid-cols-2">
           <label className={ETIQ}>
             Enlace de YouTube

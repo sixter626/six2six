@@ -377,23 +377,49 @@ export function HomeEscritorio({ d }: { d: any }) {
         </>
       ) : null}
       {/* 6TO6TV */}
-      {(d.tv.url) ? (
+      {(d.tv.hay) ? (
         <>
-          <section style={{ margin: "64px 40px 0", borderRadius: "10px", overflow: "hidden" }}>
-            <div style={{ position: "relative", height: "640px", background: "#1F2124", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", transform: "scale(1.08)"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
-              <span style={{ position: "absolute", left: "40px", top: "36px", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", color: "#FFFFFF" }}>
+          <section id="tv" style={{ maxWidth: "none", padding: "64px 40px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+              <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "30px", textTransform: "uppercase" }}>
                 6TO6TV
-              </span>
-              <a href={d.tv.url} data-youtube={d.tv.id} target="_blank" rel="noopener" aria-label="Reproducir vídeo" style={{ position: "relative", textDecoration: "none", width: "88px", height: "88px", borderRadius: "44px", border: "0", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
-                  <path d="M8 5l12 7-12 7z">
-                  </path>
-                </svg>
+              </h2>
+              <a href="https://www.youtube.com/user/6to6TV" target="_blank" rel="noopener" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
+                Ver canal
               </a>
-              <span style={{ position: "absolute", left: "40px", bottom: "36px", fontSize: "16px", fontWeight: "600", color: "#FFFFFF" }}>
-                {String(d.tv.titulo ?? '')}
-              </span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 256fr) repeat(4, minmax(0, 81fr))", gap: "16px", alignItems: "start" }}>
+              <a href={d.tv.url} data-youtube={d.tv.id} target="_blank" rel="noopener" aria-label={"Reproducir " + String(d.tv.titulo ?? '')} style={{ position: "relative", display: "block", aspectRatio: "16 / 9", borderRadius: "10px", overflow: "hidden", background: "#1F2124", textDecoration: "none", color: "#FFFFFF" }}>
+                {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+                <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: "76px", height: "76px", borderRadius: "999px", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                    <path d="M8 5l12 7-12 7z">
+                    </path>
+                  </svg>
+                </span>
+                <span style={{ position: "absolute", left: "22px", right: "22px", bottom: "20px", fontSize: "16px", fontWeight: "700" }}>
+                  {String(d.tv.titulo ?? '')}
+                </span>
+              </a>
+              {(d.shorts ?? []).map((s: any, $index: number) => (
+                <Fragment key={$index}>
+                  <a href={s.url} data-youtube={s.id} target="_blank" rel="noopener" aria-label={"Reproducir " + String(s.titulo ?? '')} style={{ position: "relative", display: "block", aspectRatio: "9 / 16", borderRadius: "10px", overflow: "hidden", background: "#1F2124", textDecoration: "none", color: "#FFFFFF" }}>
+                    {s.foto ? <><img src={s.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+                    <span style={{ position: "absolute", left: "12px", top: "12px", fontSize: "10px", fontWeight: "700", letterSpacing: "0.1em", padding: "4px 8px", borderRadius: "999px", background: "rgba(255,255,255,0.14)" }}>
+                      SHORT
+                    </span>
+                    <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: "40px", height: "40px", borderRadius: "999px", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                        <path d="M8 5l12 7-12 7z">
+                        </path>
+                      </svg>
+                    </span>
+                    <span style={{ position: "absolute", left: "12px", right: "12px", bottom: "12px", fontSize: "13px", fontWeight: "700", lineHeight: "1.3" }}>
+                      {String(s.titulo ?? '')}
+                    </span>
+                  </a>
+                </Fragment>
+              ))}
             </div>
           </section>
         </>

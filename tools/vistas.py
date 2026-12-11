@@ -80,13 +80,19 @@ def home(html):
     html = sub(html, r'<sc-for list="\{\{ logos \}\}" as="i" hint-placeholder-count="6">\s*<div style="aspect-ratio: 3 / 4; border-radius: 10px; background: #(?:DADDE0|1A1B1D)"></div>',
                '<sc-for list="{{ instagram }}" as="i" hint-placeholder-count="6"><a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.alt }}" style="position: relative; overflow: hidden; display: block; aspect-ratio: 3 / 4; border-radius: 10px; background: #DADDE0"><x-foto src="{{ i.foto }}"></x-foto></a>', regex=True)
     html = sub(html, '<a href="#instagram" style="font-size: 14px', '<a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style="font-size: 14px')
-    # 6TO6TV: miniatura y título del vídeo; el botón abre YouTube
-    html = sub(html, r'(<div style="position: relative; height: \d+px; background: #1F2124; display: flex; align-items: center; justify-content: center)(">)',
-               r'\1; overflow: hidden\2<x-foto src="{{ tv.foto }}" degradado ampliar></x-foto>', regex=True)
-    html = sub(html, '<button type="button" aria-label="Reproducir vídeo" style="', '<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir vídeo" style="position: relative; text-decoration: none; ')
-    html = sub(html, "</button>", "</a>", n=1)
-    html = sub(html, "[VÍDEO DESTACADO DE YOUTUBE]", "{{ tv.titulo }}")
-    html = sub(html, r'(<!-- 6TO6TV -->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ tv.url }}">\2</sc-if>', regex=True)
+    # 6TO6TV: vídeo destacado (panel) + Shorts del canal (automáticos)
+    html = sub(html, r'<a href="#tv" style="position: relative; display: block; aspect-ratio: 16 / 9;([^"]*)">\s*<span[^>]*>\[VÍDEO DESTACADO · ENLACE DE YOUTUBE\]</span>',
+               r'<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir {{ tv.titulo }}" style="position: relative; display: block; aspect-ratio: 16 / 9;\1"><x-foto src="{{ tv.foto }}" degradado></x-foto>', regex=True)
+    html = sub(html, "Título del vídeo destacado", "{{ tv.titulo }}")
+    # los 4 Shorts de muestra pasan a ser una lista
+    m = re.search(r'(<a href="#tv" style="position: relative; display: block; (?:flex: 0 0 150px; scroll-snap-align: start; )?aspect-ratio: 9 / 16;[\s\S]*?</a>)(\s*<a href="#tv" style="position: relative; display: block; (?:flex: 0 0 150px; scroll-snap-align: start; )?aspect-ratio: 9 / 16;[\s\S]*?</a>){3}', html)
+    assert m, "shorts"
+    plantilla = m.group(1)
+    plantilla = re.sub(r'^<a href="#tv" style="', '<a href="{{ s.url }}" data-youtube="{{ s.id }}" target="_blank" rel="noopener" aria-label="Reproducir {{ s.titulo }}" style="', plantilla)
+    plantilla = plantilla.replace('<span style="position: absolute; left: 12px; top: 12px;', '<x-foto src="{{ s.foto }}" degradado></x-foto><span style="position: absolute; left: 12px; top: 12px;', 1)
+    plantilla = re.sub(r'\[SHORT 1 · ÚLTIMOS DEL CANAL\]', '{{ s.titulo }}', plantilla)
+    html = html[:m.start()] + '<sc-for list="{{ shorts }}" as="s" hint-placeholder-count="4">' + plantilla + '</sc-for>' + html[m.end():]
+    html = sub(html, r'(<!-- 6TO6TV -->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ tv.hay }}">\2</sc-if>', regex=True)
     html = sub(html, "[LOGO MAIN SPONSOR]", '<x-logo src="{{ main.logo }}" nombre="{{ main.nombre }}"></x-logo>')
     html = sub(html, r'(as="l"[\s\S]*?)\[LOGO\]', r'\1<x-logo src="{{ l.logo }}" nombre="{{ l.nombre }}"></x-logo>', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[PÓSTER TOUR\]</span>', "t.poster")

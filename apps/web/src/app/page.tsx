@@ -6,6 +6,7 @@ import { fechaEvento, mesEvento } from "@/lib/fechas";
 import { ajustesHome, colorCapa, cssFuente, urlFuente } from "@/lib/home";
 import { VideosYouTube } from "@/components/web/videos-youtube";
 import { postsInstagram } from "@/lib/instagram";
+import { shortsCanal } from "@/lib/youtube";
 
 const DIA = 86400000;
 const dias = (e: Evento) =>
@@ -23,7 +24,7 @@ const reducida = (url: string | null | undefined, ancho: 640 | 1080 | 1920) =>
 
 export default async function Home() {
   const [{ proximos, pasados }, posts, sponsors, ajustes] = await Promise.all([eventosWeb(), postsWeb(), sponsorsWeb(), ajustesHome()]);
-  const instagram = await postsInstagram(ajustes.instagram);
+  const [instagram, shorts] = await Promise.all([postsInstagram(ajustes.instagram), shortsCanal()]);
   const perfilIg = "https://www.instagram.com/6to6motor/";
   const tours = proximos.filter((e) => e.tipo === "tour");
   const rutas = proximos.filter((e) => e.tipo !== "tour");
@@ -110,7 +111,9 @@ export default async function Home() {
     hayProductos: productos.length > 0,
     tienda: o(ajustes.tienda) ?? "#",
     productos: productos.map((p) => ({ nombre: p.titulo, precio: p.precio ?? "", foto: p.foto ?? null, href: p.url, nuevo: false })),
+    shorts,
     tv: {
+      hay: !!o(ajustes.tv.url) || shorts.length > 0,
       url: o(ajustes.tv.url),
       id: ajustes.tv.url?.match(/[?&]v=([A-Za-z0-9_-]{11})/)?.[1] ?? "",
       titulo: ajustes.tv.titulo ?? "",
