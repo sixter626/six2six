@@ -339,6 +339,7 @@ export function HomeMovil({ d }: { d: any }) {
             {d.historia.foto ? <><img src={d.historia.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.historia.posicion || "center"}} /></> : null}
           </div>
           <div style={{ borderRadius: "10px", background: "#FFFFFF", color: "#0B0B0C", padding: "28px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px" }}>
+            <img src="/20-anos.svg" alt="20 años SIX2SIX" style={{ width: "64px", height: "auto", display: "block" }} />
             <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#008549" }}>
               HISTORIA
             </span>
