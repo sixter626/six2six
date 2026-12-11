@@ -399,13 +399,39 @@ export function HomeEscritorio({ d }: { d: any }) {
       ) : null}
       {/* INSTAGRAM */}
       <section id="instagram" style={{ maxWidth: "none", padding: "64px 40px 0", display: "flex", flexDirection: "column", gap: "18px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
           <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "30px", textTransform: "uppercase" }}>
             @6to6motor
           </h2>
-          <a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
-            Síguenos en Instagram
-          </a>
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            <a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style={{ fontSize: "14px", fontWeight: "700", color: String(d.verde ?? '') }}>
+              Síguenos en Instagram
+            </a>
+            <span style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+              <a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" aria-label="Instagram de 6to6" style={{ display: "flex", color: "#FFFFFF" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5">
+                  </rect>
+                  <circle cx="12" cy="12" r="4.2">
+                  </circle>
+                  <circle cx="17.4" cy="6.6" r="1" fill="#FFFFFF" stroke="none">
+                  </circle>
+                </svg>
+              </a>
+              <a href="https://www.tiktok.com/@6to6motor" target="_blank" rel="noopener" aria-label="TikTok de 6to6" style={{ display: "flex", color: "#FFFFFF" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M16.6 3c.3 2.2 1.7 3.8 4 4v3.1c-1.5.1-2.9-.4-4-1.2v6.2c0 3.4-2.6 5.9-5.8 5.9S5 18.5 5 15.3s2.6-5.8 5.9-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 0 0-.9-.1 2.6 2.6 0 1 0 2.6 2.6V3h3.1z">
+                  </path>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/user/6to6TV" target="_blank" rel="noopener" aria-label="YouTube de 6to6TV" style={{ display: "flex", color: "#FFFFFF" }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.1V8.9l5.2 3.1L10 15.1z">
+                  </path>
+                </svg>
+              </a>
+            </span>
+          </div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "8px" }}>
           {(d.instagram ?? []).map((i: any, $index: number) => (
