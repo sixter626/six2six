@@ -63,7 +63,4 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Home con fondo negro: los logos de partners (oscuros) pasan a blanco; el Main Sponsor se ve en su color */
-.home-oscura img[data-logo=""] {
-  filter: brightness(0) invert(1);
-}
+/* Sponsors en tarjeta blanca: todos los logos se ven en su color original */
