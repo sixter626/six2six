@@ -231,35 +231,11 @@ export function HomeMovil({ d }: { d: any }) {
                   Descárgala y accede con el email de tu invitación: eventos, inscripciones y tu carnet.
                 </span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                  <a href={d.app.ios} target="_blank" rel="noopener" aria-label="Descárgala en App Store" style={{ height: "48px", padding: "0 16px 0 12px", borderRadius: "10px", border: "1px solid #5F6368", background: "#000000", color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="6" y="2.5" width="12" height="19" rx="2.5">
-                      </rect>
-                      <path d="M10.5 18.5h3">
-                      </path>
-                    </svg>
-                    <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.05" }}>
-                      <span style={{ fontSize: "10px", fontWeight: "500" }}>
-                        Descárgala en
-                      </span>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>
-                        App Store
-                      </span>
-                    </span>
+                  <a href={d.app.ios} target="_blank" rel="noopener" aria-label="Descárgala en App Store" style={{ display: "block", lineHeight: "0" }}>
+                    <img src="/tiendas/app-store.png" alt="Descárgala en App Store" style={{ height: "48px", width: "auto", display: "block" }} />
                   </a>
-                  <a href={d.app.android} target="_blank" rel="noopener" aria-label="Disponible en Google Play" style={{ height: "48px", padding: "0 16px 0 12px", borderRadius: "10px", border: "1px solid #5F6368", background: "#000000", color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M5 3.5v17l15-8.5z">
-                      </path>
-                    </svg>
-                    <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.05" }}>
-                      <span style={{ fontSize: "10px", fontWeight: "500" }}>
-                        Disponible en
-                      </span>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>
-                        Google Play
-                      </span>
-                    </span>
+                  <a href={d.app.android} target="_blank" rel="noopener" aria-label="Disponible en Google Play" style={{ display: "block", lineHeight: "0" }}>
+                    <img src="/tiendas/google-play.png" alt="Disponible en Google Play" style={{ height: "48px", width: "auto", display: "block" }} />
                   </a>
                 </div>
               </div>

@@ -74,6 +74,8 @@ def home(html):
     # Hazte Sixter: enlaces de la app en cada tienda (panel)
     html = sub(html, 'href="#app-ios"', 'href="{{ app.ios }}" target="_blank" rel="noopener"')
     html = sub(html, 'href="#app-android"', 'href="{{ app.android }}" target="_blank" rel="noopener"')
+    html = sub(html, '/_blob/9ebb6f92b7b0cdb5e4a114e363214199', '/tiendas/app-store.png')
+    html = sub(html, '/_blob/6f88d9360110a1705bb31be9f5c8b5e7', '/tiendas/google-play.png')
     # Historia (20 años recorriendo Europa): foto subida desde el panel
     html = sub(html, r'(<div style=")([^"]*">\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>', "historia.foto", ' posicion="{{ historia.posicion }}"')
