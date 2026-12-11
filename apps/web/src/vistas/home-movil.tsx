@@ -77,7 +77,7 @@ export function HomeMovil({ d }: { d: any }) {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", padding: "24px 0", borderRadius: "10px", background: "#FFFFFF", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
             <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
-              {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+              {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
             </div>
             <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
               MAIN SPONSOR
@@ -88,7 +88,7 @@ export function HomeMovil({ d }: { d: any }) {
               {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
                   <div style={{ flex: "0 0 160px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
-                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
+                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
                   </div>
                 </Fragment>
               ))}
@@ -521,7 +521,7 @@ export function HomeMovil({ d }: { d: any }) {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", padding: "24px 0", borderRadius: "10px", background: "#FFFFFF", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
             <div style={{ width: "260px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
-              {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : d.main.nombre}
+              {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
             </div>
             <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
               MAIN SPONSOR
@@ -532,7 +532,7 @@ export function HomeMovil({ d }: { d: any }) {
               {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
                   <div style={{ flex: "0 0 160px", height: "100px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
-                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain"}} /> : l.nombre}
+                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
                   </div>
                 </Fragment>
               ))}
