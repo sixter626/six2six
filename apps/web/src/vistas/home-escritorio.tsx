@@ -181,7 +181,7 @@ export function HomeEscritorio({ d }: { d: any }) {
       </section>
       {/* HAZTE SIXTER: dos pasos (miembro → app) */}
       <section id="miembro" style={{ maxWidth: "none", padding: "64px 40px 0" }}>
-        <div style={{ borderRadius: "10px", background: "#1A1B1D", display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1fr)", gap: "48px", alignItems: "center", padding: "64px" }}>
+        <div style={{ border: "1px solid #FFFFFF", borderRadius: "10px", background: "#1A1B1D", display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1fr)", gap: "48px", alignItems: "center", padding: "64px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#00904F" }}>
               COMUNIDAD SIX2SIX

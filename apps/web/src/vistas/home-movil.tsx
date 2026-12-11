@@ -152,7 +152,7 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* HAZTE SIXTER: dos pasos (miembro → app) */}
       <section id="miembro" style={{ maxWidth: "none", padding: "40px 20px 0" }}>
-        <div style={{ borderRadius: "10px", background: "#1A1B1D", display: "flex", flexDirection: "column", gap: "18px", padding: "32px 22px" }}>
+        <div style={{ border: "1px solid #FFFFFF", borderRadius: "10px", background: "#1A1B1D", display: "flex", flexDirection: "column", gap: "18px", padding: "32px 22px" }}>
           <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#00904F" }}>
             COMUNIDAD SIX2SIX
           </span>
