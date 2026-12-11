@@ -157,9 +157,9 @@ export function HomeMovil({ d }: { d: any }) {
             COMUNIDAD SIX2SIX
           </span>
           <h2 style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", lineHeight: "0.92", textTransform: "uppercase", margin: "0", fontSize: "40px" }}>
-            Hazte
+            Únete a la
             <br />
-            Sixter
+            comunidad
           </h2>
           <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#E4E6E8" }}>
             Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
