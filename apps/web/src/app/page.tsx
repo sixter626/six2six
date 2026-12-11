@@ -17,6 +17,9 @@ const mesAnio = (iso: string) => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 const imagenDe = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null) ?? e.poster_url;
+// Fotos de nuestro almacén servidas reducidas por Vercel (las originales pesan mucho)
+const reducida = (url: string | null | undefined, ancho: 640 | 1080 | 1920) =>
+  url && url.includes(".supabase.co/storage/") ? `/_next/image?url=${encodeURIComponent(url)}&w=${ancho}&q=75` : (url ?? null);
 
 export default async function Home() {
   const [{ proximos, pasados }, posts, sponsors, ajustes] = await Promise.all([eventosWeb(), postsWeb(), sponsorsWeb(), ajustesHome()]);
@@ -93,15 +96,15 @@ export default async function Home() {
       poster: e.poster_url,
     })),
     destacado: reciente
-      ? { titulo: reciente.titulo, meta: mesAnio(reciente.fecha_inicio), foto: imagenDe(reciente), href: `/eventos/${reciente.slug}` }
+      ? { titulo: reciente.titulo, meta: mesAnio(reciente.fecha_inicio), foto: reducida(imagenDe(reciente), 1080), href: `/eventos/${reciente.slug}` }
       : { titulo: "", meta: "", foto: null },
-    galerias: masRecientes.slice(0, 12).map((e) => ({ titulo: e.titulo, meta: mesAnio(e.fecha_inicio), href: `/eventos/${e.slug}` })),
+    galerias: masRecientes.slice(0, 12).map((e) => ({ titulo: e.titulo, meta: mesAnio(e.fecha_inicio), foto: reducida(imagenDe(e), 640), href: `/eventos/${e.slug}` })),
     news: posts.slice(0, 12).map((p) => ({
       cat: (CATEGORIAS[p.categoria] ?? "").toUpperCase(),
       titulo: p.titulo,
       fecha: fechaEvento(p.publicado_en),
       href: `/news/${p.slug}`,
-      foto: p.portada_url,
+      foto: reducida(p.portada_url, 640),
     })),
     instagram: instagram.length ? instagram : Array.from({ length: 6 }, () => ({ href: perfilIg, foto: null, alt: "@6to6motor en Instagram" })),
     hayProductos: productos.length > 0,

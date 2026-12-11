@@ -231,11 +231,12 @@ export function HomeMovil({ d }: { d: any }) {
           </div>
           {(d.galerias ?? []).map((g: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={g.href} style={{ borderRadius: "10px", background: "#1A1B1D", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
-                <span style={{ fontSize: "17px", fontWeight: "700" }}>
+              <a href={g.href} style={{ position: "relative", borderRadius: "10px", background: "#1A1B1D", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "16px", gap: "2px", textDecoration: "none", color: "#FFFFFF" }}>
+                {g.foto ? <><img src={g.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+                <span style={{ position: "relative", fontSize: "17px", fontWeight: "700" }}>
                   {String(g.titulo ?? '')}
                 </span>
-                <span style={{ fontSize: "14px", fontWeight: "600", color: "#FFFFFF" }}>
+                <span style={{ position: "relative", fontSize: "14px", fontWeight: "600", color: "#FFFFFF" }}>
                   {String(g.meta ?? '')}
                 </span>
               </a>
