@@ -107,17 +107,12 @@ export async function guardarHome(_prev: EstadoHome, f: FormData): Promise<Estad
 
   const instagram = t(f, "instagram");
   if (instagram && !/^https:\/\/feeds\.behold\.so\//.test(instagram)) avisos.push("Instagram: el enlace debe empezar por https://feeds.behold.so/");
-  const osc = Number(t(f, "sixter_oscurecer"));
-  const sixter: AjustesHome["sixter"] = {
-    foto: t(f, "sixter_foto") || null,
-    posicion: (["top", "center", "bottom"].includes(t(f, "sixter_posicion")) ? t(f, "sixter_posicion") : "center") as "top" | "center" | "bottom",
-    oscurecer: Number.isFinite(osc) ? Math.min(90, Math.max(0, osc)) : 60,
-  };
   const historia: AjustesHome["historia"] = {
     foto: t(f, "historia_foto") || null,
     posicion: (["top", "center", "bottom"].includes(t(f, "historia_posicion")) ? t(f, "historia_posicion") : "center") as "top" | "center" | "bottom",
   };
-  const bloques: AjustesHome = { hero, recientes, tv, tienda: t(f, "tienda"), instagram, historia, sixter, productos };
+  const app = { ios: t(f, "app_ios"), android: t(f, "app_android") };
+  const bloques: AjustesHome = { hero, recientes, tv, tienda: t(f, "tienda"), instagram, historia, app, productos };
   const supabase = await crearClienteServidor();
   const { error } = await supabase.from("paginas").upsert({ slug: "home", titulo: "Home", bloques, actualizada: new Date().toISOString() });
   if (error) return { error: `No se pudo guardar: ${error.message}` };

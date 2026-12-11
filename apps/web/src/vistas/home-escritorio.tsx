@@ -179,61 +179,119 @@ export function HomeEscritorio({ d }: { d: any }) {
           ))}
         </div>
       </section>
-      {/* HAZTE SIXTER: foto de fondo completa + overlay negro */}
-      <section id="miembro" style={{ marginTop: "72px", position: "relative", minHeight: "640px", background: "#2A2C2F", color: "#FFFFFF", display: "flex", alignItems: "center", overflow: "hidden" }}>
-        {d.sixter.foto ? <><img src={d.sixter.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", objectPosition: d.sixter.posicion || "center"}} /></> : null}
-        <div style={{ position: "absolute", top: "0", right: "0", bottom: "0", left: "0", background: "rgba(0, 0, 0, " + String(d.overlay ?? '') + ")" }}>
-        </div>
-        <div style={{ position: "relative", width: "100%", maxWidth: "none", padding: "96px 40px", boxSizing: "border-box" }}>
-          <div style={{ maxWidth: "620px", display: "flex", flexDirection: "column", gap: "20px" }}>
+      {/* HAZTE SIXTER: dos pasos (miembro → app) */}
+      <section id="miembro" style={{ maxWidth: "none", padding: "64px 40px 0" }}>
+        <div style={{ borderRadius: "10px", background: "#1A1B1D", display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1fr)", gap: "48px", alignItems: "center", padding: "64px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", color: "#00904F" }}>
               COMUNIDAD SIX2SIX
             </span>
-            <h2 style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "64px", lineHeight: "0.92", textTransform: "uppercase" }}>
+            <h2 style={{ fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", lineHeight: "0.92", textTransform: "uppercase", margin: "0", fontSize: "60px" }}>
               Hazte
               <br />
               Sixter
             </h2>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.55", color: "#E4E6E8", maxWidth: "480px" }}>
+            <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.55", color: "#E4E6E8", maxWidth: "460px" }}>
               Los eventos son solo para miembros. Con la Membership Anual entras en el calendario completo, la app y todas las ventajas.
             </p>
-            <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px 24px", fontSize: "15px" }}>
-              <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12l5 5L20 7">
-                  </path>
-                </svg>
-                Rutas, tours y trackdays
-              </li>
-              <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12l5 5L20 7">
-                  </path>
-                </svg>
-                App con carnet digital
-              </li>
-              <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12l5 5L20 7">
-                  </path>
-                </svg>
-                Stock AMG para miembros
-              </li>
-              <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12l5 5L20 7">
-                  </path>
-                </svg>
-                Media privada
-              </li>
-            </ul>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "8px" }}>
-              <a href="/membership" style={{ height: "52px", padding: "0 28px", borderRadius: "999px", background: String(d.verde ?? ''), color: "#FFFFFF", display: "flex", alignItems: "center", fontSize: "15px", fontWeight: "700", textDecoration: "none" }}>
-                Quiero ser miembro
-              </a>
-              <a href="/membership" style={{ height: "52px", padding: "0 28px", borderRadius: "999px", border: "1.5px solid #FFFFFF", color: "#FFFFFF", display: "flex", alignItems: "center", fontSize: "15px", fontWeight: "700", textDecoration: "none" }}>
-                Ver ventajas
-              </a>
+          </div>
+          <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "1fr", gap: "16px", fontSize: "16px", color: "#E4E6E8" }}>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Rutas, tours y trackdays
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              App con carnet digital
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Stock AMG para miembros
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Media privada
+            </li>
+          </ul>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", gap: "16px" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <span style={{ flex: "0 0 auto", width: "32px", height: "32px", borderRadius: "999px", background: "#00904F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "800" }}>
+                  1
+                </span>
+                <span style={{ flex: "1 1 auto", width: "2px", minHeight: "24px", background: "#3C4043", marginTop: "8px" }}>
+                </span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingBottom: "24px" }}>
+                <span style={{ fontSize: "18px", fontWeight: "800" }}>
+                  Hazte miembro
+                </span>
+                <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#C4C7CA" }}>
+                  Solicita tu plaza. Cuando se apruebe, activas tu Membership Anual.
+                </span>
+                <a href="/membership" style={{ alignSelf: "flex-start", height: "48px", padding: "0 24px", borderRadius: "999px", background: "#00904F", color: "#FFFFFF", display: "flex", alignItems: "center", fontSize: "15px", fontWeight: "700", textDecoration: "none" }}>
+                  Quiero ser miembro
+                </a>
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: "16px" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <span style={{ flex: "0 0 auto", width: "32px", height: "32px", borderRadius: "999px", background: "#00904F", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "15px", fontWeight: "800" }}>
+                  2
+                </span>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingBottom: "0" }}>
+                <span style={{ fontSize: "18px", fontWeight: "800" }}>
+                  Entra en la app
+                </span>
+                <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#C4C7CA" }}>
+                  Descárgala y accede con el email de tu invitación: eventos, inscripciones y tu carnet.
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                  <a href={d.app.ios} target="_blank" rel="noopener" aria-label="Descárgala en App Store" style={{ height: "48px", padding: "0 16px 0 12px", borderRadius: "10px", border: "1px solid #5F6368", background: "#000000", color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="6" y="2.5" width="12" height="19" rx="2.5">
+                      </rect>
+                      <path d="M10.5 18.5h3">
+                      </path>
+                    </svg>
+                    <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.05" }}>
+                      <span style={{ fontSize: "10px", fontWeight: "500" }}>
+                        Descárgala en
+                      </span>
+                      <span style={{ fontSize: "16px", fontWeight: "700" }}>
+                        App Store
+                      </span>
+                    </span>
+                  </a>
+                  <a href={d.app.android} target="_blank" rel="noopener" aria-label="Disponible en Google Play" style={{ height: "48px", padding: "0 16px 0 12px", borderRadius: "10px", border: "1px solid #5F6368", background: "#000000", color: "#FFFFFF", display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M5 3.5v17l15-8.5z">
+                      </path>
+                    </svg>
+                    <span style={{ display: "flex", flexDirection: "column", lineHeight: "1.05" }}>
+                      <span style={{ fontSize: "10px", fontWeight: "500" }}>
+                        Disponible en
+                      </span>
+                      <span style={{ fontSize: "16px", fontWeight: "700" }}>
+                        Google Play
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -50,6 +50,7 @@ export default async function Home() {
       foto: o(ajustes.historia?.foto),
       posicion: ajustes.historia?.posicion === "top" ? "center top" : ajustes.historia?.posicion === "bottom" ? "center bottom" : "center",
     },
+    app: { ios: o(ajustes.app?.ios) ?? "/membership", android: o(ajustes.app?.android) ?? "/membership" },
     sixter: {
       foto: o(ajustes.sixter?.foto),
       posicion: ajustes.sixter?.posicion === "top" ? "center top" : ajustes.sixter?.posicion === "bottom" ? "center bottom" : "center",

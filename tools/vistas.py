@@ -71,8 +71,9 @@ def home(html):
     html = sub(html, r'<span style="font-size: 1[56]px; font-weight: 700; white-space: nowrap">\[PRECIO\] €</span>', '<span style="font-size: 13px; font-weight: 600; white-space: nowrap; color: #9AA0A6">[PRECIO] €</span>', regex=True)
     html = sub(html, "[PRECIO] €", "{{ p.precio }}")
     html = sub(html, r'(<!-- SHOP[^>]*-->\s*)(<section[\s\S]*?</section>)', r'\1<sc-if value="{{ hayProductos }}">\2</sc-if>', regex=True)
-    # Hazte Sixter: foto de fondo subida desde el panel
-    html = foto_en_padre(html, r'<span[^>]*>\[FOTO DE FONDO · SIXTERS EN GRUPO\]</span>', "sixter.foto", ' posicion="{{ sixter.posicion }}"')
+    # Hazte Sixter: enlaces de la app en cada tienda (panel)
+    html = sub(html, 'href="#app-ios"', 'href="{{ app.ios }}" target="_blank" rel="noopener"')
+    html = sub(html, 'href="#app-android"', 'href="{{ app.android }}" target="_blank" rel="noopener"')
     # Historia (20 años recorriendo Europa): foto subida desde el panel
     html = sub(html, r'(<div style=")([^"]*">\s*<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>)', r'\1position: relative; overflow: hidden; \2', regex=True)
     html = foto_en_padre(html, r'<span[^>]*>\[FOTO HISTÓRICA · PRIMER EVENTO 2006\]</span>', "historia.foto", ' posicion="{{ historia.posicion }}"')

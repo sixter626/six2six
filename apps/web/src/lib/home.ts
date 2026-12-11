@@ -26,6 +26,7 @@ export type AjustesHome = {
   tienda?: string;
   instagram?: string; // URL del feed JSON de Behold
   historia?: { foto?: string | null; posicion?: "top" | "center" | "bottom" }; // bloque "20 años recorriendo Europa"
+  app?: { ios?: string; android?: string }; // enlaces de la app de miembros en cada tienda
   sixter?: { foto?: string | null; posicion?: "top" | "center" | "bottom"; oscurecer?: number }; // bloque "Hazte Sixter"
   productos: { url: string; titulo?: string; precio?: string; foto?: string | null; error?: string }[];
 };

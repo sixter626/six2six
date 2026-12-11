@@ -33,7 +33,6 @@ export function FormularioHome({
   const [media, setMedia] = useState(h.media ?? "imagen");
   const [opacidad, setOpacidad] = useState(Math.round((h.capa_opacidad ?? 0) * 100));
   const [color, setColor] = useState(h.capa_color ?? "#000000");
-  const [oscurecer, setOscurecer] = useState(ajustes.sixter?.oscurecer ?? 60);
   const propio = origen === "propio";
   const pasados = eventos.filter((e) => e.pasado);
 
@@ -173,35 +172,16 @@ export function FormularioHome({
         </div>
       </Bloque>
 
-      <Bloque titulo="Hazte Sixter" ayuda="La foto de fondo del bloque que invita a hacerse miembro. Va oscurecida para que el texto blanco se lea bien.">
+      <Bloque titulo="Hazte Sixter · app de miembros" ayuda="Enlaces de la app en cada tienda (paso 2 del bloque). Mientras estén vacíos, los botones llevan a la página de Membership.">
         <div className="grid gap-4 md:grid-cols-2">
-          <SubirImagen nombre="sixter_foto" etiqueta="Foto de fondo (horizontal, grande)" valor={ajustes.sixter?.foto} carpeta="home" proporcion="16 / 9" />
-          <div className="flex flex-col gap-4">
-            <label className={ETIQ}>
-              Encuadre de la foto
-              <select name="sixter_posicion" defaultValue={ajustes.sixter?.posicion ?? "center"} className={CAMPO}>
-                <option value="top">Arriba</option>
-                <option value="center">Centrada</option>
-                <option value="bottom">Abajo</option>
-              </select>
-            </label>
-            <label className={ETIQ}>
-              Oscurecer la foto
-              <span className="flex items-center gap-4">
-                <input
-                  type="range"
-                  name="sixter_oscurecer"
-                  min={0}
-                  max={90}
-                  step={5}
-                  value={oscurecer}
-                  onChange={(e) => setOscurecer(Number(e.target.value))}
-                  className="w-56 accent-[#00904F]"
-                />
-                <span className="font-normal">{oscurecer} %</span>
-              </span>
-            </label>
-          </div>
+          <label className={ETIQ}>
+            Enlace App Store
+            <input name="app_ios" type="url" defaultValue={ajustes.app?.ios} placeholder="https://apps.apple.com/…" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Enlace Google Play
+            <input name="app_android" type="url" defaultValue={ajustes.app?.android} placeholder="https://play.google.com/store/apps/…" className={CAMPO} />
+          </label>
         </div>
       </Bloque>
 
