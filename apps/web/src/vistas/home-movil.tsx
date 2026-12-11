@@ -254,7 +254,7 @@ export function HomeMovil({ d }: { d: any }) {
             Todas las noticias
           </a>
         </div>
-        <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollSnapType: "x mandatory", margin: "0 -20px", padding: "0 20px 8px" }}>
+        <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollSnapType: "x mandatory", scrollPaddingInline: "20px", margin: "0 -20px", padding: "0 20px 8px" }}>
           {(d.news ?? []).map((n: any, $index: number) => (
             <Fragment key={$index}>
               <a href={n.href} style={{ flex: "0 0 260px", scrollSnapAlign: "start", position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#2A2C2F", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end", textDecoration: "none", color: "#FFFFFF" }}>
