@@ -360,7 +360,7 @@ export function HomeMovil({ d }: { d: any }) {
               </a>
             </div>
             <a href={d.tv.url} data-youtube={d.tv.id} target="_blank" rel="noopener" aria-label={"Reproducir " + String(d.tv.titulo ?? '')} style={{ position: "relative", display: "block", aspectRatio: "16 / 9", borderRadius: "10px", overflow: "hidden", background: "#1F2124", textDecoration: "none", color: "#FFFFFF" }}>
-              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
+              {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover", transform: "scale(1.08)"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
               <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: "56px", height: "56px", borderRadius: "999px", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
                   <path d="M8 5l12 7-12 7z">

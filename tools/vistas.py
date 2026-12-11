@@ -82,7 +82,7 @@ def home(html):
     html = sub(html, '<a href="#instagram" style="font-size: 14px', '<a href="https://www.instagram.com/6to6motor/" target="_blank" rel="noopener" style="font-size: 14px')
     # 6TO6TV: vídeo destacado (panel) + Shorts del canal (automáticos)
     html = sub(html, r'<a href="#tv" style="position: relative; display: block; aspect-ratio: 16 / 9;([^"]*)">\s*<span[^>]*>\[VÍDEO DESTACADO · ENLACE DE YOUTUBE\]</span>',
-               r'<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir {{ tv.titulo }}" style="position: relative; display: block; aspect-ratio: 16 / 9;\1"><x-foto src="{{ tv.foto }}" degradado></x-foto>', regex=True)
+               r'<a href="{{ tv.url }}" data-youtube="{{ tv.id }}" target="_blank" rel="noopener" aria-label="Reproducir {{ tv.titulo }}" style="position: relative; display: block; aspect-ratio: 16 / 9;\1"><x-foto src="{{ tv.foto }}" degradado ampliar></x-foto>', regex=True)
     html = sub(html, "Título del vídeo destacado", "{{ tv.titulo }}")
     # los 4 Shorts de muestra pasan a ser una lista
     m = re.search(r'(<a href="#tv" style="position: relative; display: block; (?:flex: 0 0 150px; scroll-snap-align: start; )?aspect-ratio: 9 / 16;[\s\S]*?</a>)(\s*<a href="#tv" style="position: relative; display: block; (?:flex: 0 0 150px; scroll-snap-align: start; )?aspect-ratio: 9 / 16;[\s\S]*?</a>){3}', html)
