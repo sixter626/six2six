@@ -162,7 +162,7 @@ export function HomeMovil({ d }: { d: any }) {
             Sixter
           </h2>
           <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#E4E6E8" }}>
-            Los eventos son solo para miembros. Con la Membership Anual entras en el calendario completo, la app y todas las ventajas.
+            Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
           </p>
           <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "1fr", gap: "12px", fontSize: "14px", color: "#E4E6E8" }}>
             <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
