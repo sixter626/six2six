@@ -388,7 +388,7 @@ export function HomeEscritorio({ d }: { d: any }) {
                 Ver canal
               </a>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 256fr) repeat(4, minmax(0, 81fr))", gap: "16px", alignItems: "start" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 256fr) repeat(4, minmax(0, 81fr))", gridTemplateRows: "auto", gridAutoRows: "0", columnGap: "16px", rowGap: "0", overflow: "hidden", alignItems: "start" }}>
               <a href={d.tv.url} data-youtube={d.tv.id} target="_blank" rel="noopener" aria-label={"Reproducir " + String(d.tv.titulo ?? '')} style={{ position: "relative", display: "block", aspectRatio: "16 / 9", borderRadius: "10px", overflow: "hidden", background: "#1F2124", textDecoration: "none", color: "#FFFFFF" }}>
                 {d.tv.foto ? <><img src={d.tv.foto} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /><div style={{position: "absolute", inset: 0, borderRadius: "inherit", background: "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.75) 100%)"}} /></> : null}
                 <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: "76px", height: "76px", borderRadius: "999px", background: String(d.verde ?? ''), display: "flex", alignItems: "center", justifyContent: "center" }}>
