@@ -201,7 +201,7 @@ export function HomeEscritorio({ d }: { d: any }) {
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
-              Rutas, tours y trackdays
+              Acceso prioritario a Rutas y Tours
             </li>
             <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -215,14 +215,35 @@ export function HomeEscritorio({ d }: { d: any }) {
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
-              Stock AMG para miembros
+              Descuento en Productos
             </li>
             <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
-              Media privada
+              Ventajas en Partners y Colaboradores
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Garage con tus coches
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Reserva rápida de eventos
+            </li>
+            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7">
+                </path>
+              </svg>
+              Ventas privadas en productos y coches
             </li>
           </ul>
           <div style={{ display: "flex", flexDirection: "column" }}>
