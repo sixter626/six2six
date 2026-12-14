@@ -63,6 +63,8 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     salida_media_url: texto(f, "salida_media_url"),
     comida_nombre: texto(f, "comida_nombre"),
     comida_media_url: texto(f, "comida_media_url"),
+    salida_texto: texto(f, "salida_texto"),
+    comida_texto: texto(f, "comida_texto"),
     video_url: texto(f, "video_url"),
     cronica_post_id: texto(f, "cronica_post_id"),
     publicado: f.get("publicado") === "on",

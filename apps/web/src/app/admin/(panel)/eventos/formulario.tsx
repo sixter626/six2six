@@ -25,6 +25,8 @@ export type EventoFormulario = {
   salida_media_url?: string | null;
   comida_nombre?: string | null;
   comida_media_url?: string | null;
+  salida_texto?: string | null;
+  comida_texto?: string | null;
   poster_url?: string | null;
   hero_tipo?: string;
   hero_url?: string | null;
@@ -187,12 +189,16 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
       </Tarjeta>
 
       {tipo !== "tour" && (
-        <Tarjeta titulo="La Salida y La Comida" ayuda="Dos tarjetas debajo de La Ruta. Pon el nombre del punto de salida y del restaurante, y una foto o un vídeo corto de fondo para cada uno. Si dejas una vacía, no sale.">
+        <Tarjeta titulo="La Salida y La Comida" ayuda="Dos tarjetas debajo de La Ruta. Pon el nombre del punto de salida y del restaurante, un texto corto que sale debajo del nombre y una foto o un vídeo corto de fondo para cada uno. Si dejas una vacía, no sale.">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-3">
               <label className={ETIQ}>
                 Punto de salida
                 <input name="salida_nombre" defaultValue={evento.salida_nombre ?? ""} placeholder="Hotel Dolce Sitges" className={CAMPO} />
+              </label>
+              <label className={ETIQ}>
+                Texto corto
+                <textarea name="salida_texto" rows={2} defaultValue={evento.salida_texto ?? ""} placeholder="Café y briefing a las 9:00 frente al mar." className={AREA} />
               </label>
               <SubirImagen nombre="salida_media_url" etiqueta="Foto o vídeo de fondo" valor={evento.salida_media_url} carpeta={carpeta} proporcion="4 / 3" aceptar="image/*,video/mp4,video/webm" />
             </div>
@@ -200,6 +206,10 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
               <label className={ETIQ}>
                 Restaurante
                 <input name="comida_nombre" defaultValue={evento.comida_nombre ?? ""} placeholder="Masia Bou, Valls" className={CAMPO} />
+              </label>
+              <label className={ETIQ}>
+                Texto corto
+                <textarea name="comida_texto" rows={2} defaultValue={evento.comida_texto ?? ""} placeholder="Calçotada tradicional en la masía, con mesa reservada para el grupo." className={AREA} />
               </label>
               <SubirImagen nombre="comida_media_url" etiqueta="Foto o vídeo de fondo" valor={evento.comida_media_url} carpeta={carpeta} proporcion="4 / 3" aceptar="image/*,video/mp4,video/webm" />
             </div>

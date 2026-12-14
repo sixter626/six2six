@@ -113,8 +113,8 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         {!esTour && (e.salida_nombre || e.comida_nombre) && (
           <section className="grid gap-4 md:grid-cols-2">
             {[
-              { eti: "LA SALIDA", nombre: e.salida_nombre, media: e.salida_media_url },
-              { eti: "LA COMIDA", nombre: e.comida_nombre, media: e.comida_media_url },
+              { eti: "LA SALIDA", nombre: e.salida_nombre, texto: e.salida_texto, media: e.salida_media_url },
+              { eti: "LA COMIDA", nombre: e.comida_nombre, texto: e.comida_texto, media: e.comida_media_url },
             ]
               .filter((c) => c.nombre)
               .map((c) => (
@@ -127,6 +127,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                   <div className="relative flex flex-col gap-2 bg-gradient-to-b from-black/0 to-black/75 px-6 pt-24 pb-7 md:px-8 md:pb-9">
                     <span className="text-xs font-bold tracking-[0.16em]">{c.eti}</span>
                     <span className="titulo text-3xl leading-none md:text-[40px]">{c.nombre}</span>
+                    {c.texto && <p className="max-w-[520px] text-[15px] leading-relaxed whitespace-pre-line text-[#E4E6E8] md:text-base">{c.texto}</p>}
                   </div>
                 </div>
               ))}

@@ -25,12 +25,14 @@ export type Evento = {
   salida_media_url: string | null;
   comida_nombre: string | null;
   comida_media_url: string | null;
+  salida_texto: string | null;
+  comida_texto: string | null;
   estilo: { color_fondo?: string; acento?: string } | null;
   plazas_totales: number | null;
 };
 
 const CAMPOS =
-  "id, slug, serie, titulo, subtitulo, tipo, texto_destacado, resumen, poster_url, hero_tipo, hero_url, fecha_inicio, fecha_fin, lugar_salida, distancia_km, recorrido_titulo, recorrido_texto, recorrido_foto_url, salida_nombre, salida_media_url, comida_nombre, comida_media_url, estilo, plazas_totales";
+  "id, slug, serie, titulo, subtitulo, tipo, texto_destacado, resumen, poster_url, hero_tipo, hero_url, fecha_inicio, fecha_fin, lugar_salida, distancia_km, recorrido_titulo, recorrido_texto, recorrido_foto_url, salida_nombre, salida_media_url, comida_nombre, comida_media_url, salida_texto, comida_texto, estilo, plazas_totales";
 
 // Eventos publicados y visibles en la web. Se refrescan al guardar en el panel (etiqueta "eventos").
 export async function eventosWeb(): Promise<{ proximos: Evento[]; pasados: Evento[] }> {
