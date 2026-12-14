@@ -10,6 +10,7 @@ import { eventoPorSlug, eventosWeb, etiquetaTipo, highlightsDe, contenidoTour, i
 import { VideosYouTube } from "@/components/web/videos-youtube";
 import { ajustesHome } from "@/lib/home";
 import { fechaEvento, horaEvento, mesEvento } from "@/lib/fechas";
+import { coloresFicha, cssFicha, urlsFuentes, type EstiloFicha } from "@/lib/estilo-ficha";
 
 async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -23,12 +24,10 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const app = { ios: ajustes.app?.ios || "/membership", android: ajustes.app?.android || "/membership" };
 
   const esTour = e.tipo === "tour";
-  const fondo = esTour ? e.estilo?.color_fondo ?? "#0B0B0C" : "#FFFFFF";
-  const acento = esTour ? e.estilo?.acento ?? "#00904F" : "#00904F";
-  const hex = fondo.replace("#", "");
-  const lum = (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000;
-  const oscuro = lum < 140;
-  const suave = oscuro ? "text-gris" : "text-gris-oscuro";
+  // Estilo editable solo en los tours (colores y tipografías); las rutas van en blanco con la marca
+  const estilo = esTour ? ((e.estilo ?? null) as EstiloFicha | null) : null;
+  const { fondo, acento, oscuro, texto } = coloresFicha(estilo, esTour ? "#0B0B0C" : "#FFFFFF");
+  const suave = "t-suave";
   const datos = esTour
     ? [["Fechas", fechaEvento(e.fecha_inicio, e.fecha_fin)]]
     : ([
@@ -44,16 +43,20 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const esPasado = pasados.some((p) => p.id === e.id);
 
   return (
-    <div style={{ background: fondo, color: oscuro ? "#FFFFFF" : "#0B0B0C" }}>
+    <div id="ficha" style={{ background: fondo, color: texto }}>
+      {urlsFuentes(estilo).map((u) => (
+        <link key={u} rel="stylesheet" href={u} />
+      ))}
+      <style>{cssFicha(estilo, "#ficha", esTour ? "#0B0B0C" : "#FFFFFF")}</style>
       <div className="relative">
         <Cabecera />
         <Hero imagen={e.hero_tipo === "imagen" ? e.hero_url ?? e.poster_url : e.poster_url} video={e.hero_tipo === "video" ? e.hero_url : null}>
-          <div className="flex max-w-4xl flex-col gap-5">
+          <div data-bloque="hero" className="flex max-w-4xl flex-col gap-5">
             <span className="self-start rounded-full border border-blanco/80 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
               {etiquetaTipo(e.tipo)} · {mesEvento(e.fecha_inicio)}
             </span>
             <h1 className="titulo text-5xl md:text-[96px]">{e.titulo}</h1>
-            {e.subtitulo && <p className="text-lg text-[#E4E6E8] md:text-xl">{e.subtitulo}</p>}
+            {e.subtitulo && <p className="t-bloque text-lg text-[#E4E6E8] md:text-xl">{e.subtitulo}</p>}
             {!esPasado && (
               <Link href="/admision" className="mt-2 self-start rounded-full px-8 py-4 font-bold text-blanco" style={{ background: acento }}>
                 Solicitar plaza
@@ -67,7 +70,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         <dl className="flex flex-wrap gap-x-14 gap-y-6 px-5 py-8 md:px-10">
           {datos.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-1">
-              <dt className={`text-xs font-bold tracking-[0.14em] uppercase ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>{k}</dt>
+              <dt className="t-suave text-xs font-bold tracking-[0.14em] uppercase">{k}</dt>
               <dd className="text-lg font-bold">{v}</dd>
             </div>
           ))}
@@ -76,26 +79,26 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
       <main className="flex flex-col gap-20 px-5 py-16 md:px-10 md:py-24">
         {e.texto_destacado && (
-          <p className="max-w-[1165px] text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
+          <p data-bloque="destacado" className="t-bloque max-w-[1165px] text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
         )}
 
         {/* TOUR · CIFRAS */}
         {tour && tour.cifras.length > 0 && (
-          <section className="grid grid-cols-2 gap-x-4 md:grid-cols-5">
+          <section data-bloque="cifras" className="grid grid-cols-2 gap-x-4 md:grid-cols-5">
             {tour.cifras.map((c) => (
-              <div key={c.id} className="flex flex-col gap-1.5 border-t-2 py-6" style={{ borderColor: oscuro ? "#FFFFFF" : "#0B0B0C" }}>
+              <div key={c.id} className="flex flex-col gap-1.5 border-t-2 py-6" style={{ borderColor: texto }}>
                 <span className="titulo text-[40px] leading-none normal-case md:text-[56px]">{c.valor}</span>
-                <span className={`text-sm ${suave}`}>{c.etiqueta}</span>
+                <span className={`t-bloque text-sm ${suave}`}>{c.etiqueta}</span>
               </div>
             ))}
           </section>
         )}
 
         {highlights.length > 0 && (
-          <section className="flex flex-col gap-[18px]">
+          <section data-bloque="highlights" className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 className="titulo text-[30px]">Highlights</h2>
-              <span className={`text-sm ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>Desliza para ver más</span>
+              <span className="t-suave text-sm">Desliza para ver más</span>
             </div>
             <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:scroll-px-10 md:px-10">
               {highlights.map((h) => (
@@ -117,7 +120,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
         {/* TOUR · EL RECORRIDO (mapa + etapas, sin cuadro de fondo) */}
         {esTour && tour && (tour.etapas.length > 0 || e.recorrido_foto_url || e.recorrido_texto) && (
-          <section className="flex flex-col gap-[18px]">
+          <section data-bloque="recorrido" className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 className="titulo text-[30px]">{e.recorrido_titulo || "El recorrido"}</h2>
               {tour.etapas.length > 0 && (
@@ -127,7 +130,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                 </span>
               )}
             </div>
-            {e.recorrido_texto && <p className={`max-w-[760px] text-lg leading-relaxed whitespace-pre-line ${suave}`}>{e.recorrido_texto}</p>}
+            {e.recorrido_texto && <p className={`t-bloque max-w-[760px] text-lg leading-relaxed whitespace-pre-line ${suave}`}>{e.recorrido_texto}</p>}
             <div className="flex flex-col gap-8">
               {e.recorrido_foto_url && (
                 <div className="relative h-[240px] overflow-hidden rounded-[10px] bg-[#DADDE0] md:h-[360px]">
@@ -141,7 +144,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                     {tour.etapas.map((x) => (
                       <li key={x.id} className="relative flex flex-col items-center gap-2.5 text-center">
                         <span className="h-[22px] w-[22px] rounded-full border-[3px]" style={{ borderColor: acento, background: fondo }} />
-                        <span className="text-[11px] font-bold tracking-[0.12em]" style={{ color: acento }}>
+                        <span className="text-[11px] font-bold tracking-[0.12em]" data-acento style={{ color: acento }}>
                           DÍA {x.dia}
                         </span>
                         <span className="text-lg font-extrabold">{x.destino}</span>
@@ -159,16 +162,16 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
         {/* TOUR · HOTELES, EN UNA CARD ANCHA */}
         {tour && tour.hoteles.length > 0 && (
-          <section className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#2A2C2F] text-blanco md:min-h-[760px]">
+          <section data-bloque="hoteles" className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#2A2C2F] text-blanco md:min-h-[760px]">
             {e.hoteles_media_url && <Media url={e.hoteles_media_url} sizes="100vw" />}
             <div className="absolute inset-0 bg-gradient-to-b from-black/35 to-black/80" />
             <div className="relative flex flex-col gap-10 px-6 pt-28 pb-8 md:px-14 md:pt-32 md:pb-14">
               <div className="flex max-w-[620px] flex-col gap-4">
-                <span className="text-xs font-bold tracking-[0.14em]" style={{ color: acento }}>
+                <span className="text-xs font-bold tracking-[0.14em]" data-acento style={{ color: acento }}>
                   HOTELES
                 </span>
                 <h2 className="titulo text-4xl leading-[0.95] md:text-6xl">{e.hoteles_titulo || "Dónde dormimos"}</h2>
-                {e.hoteles_texto && <p className="text-[17px] leading-relaxed whitespace-pre-line text-[#E4E6E8]">{e.hoteles_texto}</p>}
+                {e.hoteles_texto && <p className="t-bloque text-[17px] leading-relaxed whitespace-pre-line text-[#E4E6E8]">{e.hoteles_texto}</p>}
               </div>
               <div className="-mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:-mx-14 md:px-14">
                 {tour.hoteles.map((h) => {
@@ -196,7 +199,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
         {/* TOUR · EN VÍDEO (YouTube dentro de la página) */}
         {tour && tour.videos.some((v) => idYouTube(v.url)) && (
-          <section className="flex flex-col gap-[18px]">
+          <section data-bloque="videos" className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 className="titulo text-[30px]">En vídeo</h2>
               <span className={`text-sm ${suave}`}>Ediciones anteriores · 6TO6TV</span>
@@ -250,7 +253,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
             ) : null}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-black/15" />
             <div className="relative flex max-w-[600px] flex-col gap-5">
-              <span className="text-xs font-bold tracking-[0.16em]" style={{ color: acento }}>
+              <span className="text-xs font-bold tracking-[0.16em]" data-acento style={{ color: acento }}>
                 {esTour ? "EL RECORRIDO" : "LA RUTA"}
               </span>
               {e.recorrido_titulo && <h2 className="titulo text-4xl md:text-6xl">{e.recorrido_titulo}</h2>}
@@ -361,7 +364,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                 <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
                   {parte.pasos.map(([t, d], n) => (
                     <li key={t} className="flex flex-col gap-2.5">
-                      <span className="titulo text-[28px] leading-none" style={{ color: acento }}>
+                      <span className="titulo text-[28px] leading-none" data-acento style={{ color: acento }}>
                         {String(n + 1).padStart(2, "0")}
                       </span>
                       <span className="text-lg font-bold">{t}</span>

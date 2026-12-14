@@ -6,6 +6,8 @@ import { guardarEvento, type EstadoFormulario } from "./acciones";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import { EditorHighlights, type Highlight } from "./highlights";
 import { EditorLista } from "@/components/admin/editor-lista";
+import { EditorEstilo } from "./estilo";
+import type { EstiloFicha } from "@/lib/estilo-ficha";
 
 export type EventoFormulario = {
   id?: string;
@@ -43,7 +45,7 @@ export type EventoFormulario = {
   roadbook_url?: string | null;
   publicado?: boolean;
   visible_en_web?: boolean;
-  estilo?: { color_fondo?: string; acento?: string };
+  estilo?: EstiloFicha | null;
   video_url?: string | null;
   cronica_post_id?: string | null;
 };
@@ -312,18 +314,9 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
       )}
 
       {tipo === "tour" && (
-        <Bloque titulo="Estilo del tour">
-          <div className="flex flex-wrap gap-8">
-            <label className={ETIQ}>
-              Color de fondo
-              <input name="estilo_fondo" type="color" defaultValue={evento.estilo?.color_fondo ?? "#0B0B0C"} className="h-9 w-24 border border-linea" />
-            </label>
-            <label className={ETIQ}>
-              Color de acento
-              <input name="estilo_acento" type="color" defaultValue={evento.estilo?.acento ?? "#00904F"} className="h-9 w-24 border border-linea" />
-            </label>
-          </div>
-        </Bloque>
+        <Tarjeta titulo="Estilo de la ficha" ayuda="Colores y tipografías de la página del tour. Si cambias el fondo, ajusta aquí también los colores del texto. Cada bloque se puede personalizar por separado.">
+          <EditorEstilo inicial={evento.estilo ?? null} titulo={evento.titulo ?? ""} />
+        </Tarjeta>
       )}
 
       <Tarjeta titulo="Evento pasado" ayuda="Lo que se muestra en la ficha cuando el evento ya se ha celebrado. La foto destacada es la imagen principal (bloque Imágenes).">

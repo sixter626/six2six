@@ -73,10 +73,8 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     cronica_post_id: texto(f, "cronica_post_id"),
     publicado: f.get("publicado") === "on",
     visible_en_web: f.get("visible_en_web") === "on",
-    estilo:
-      tipo === "tour"
-        ? { color_fondo: texto(f, "estilo_fondo") ?? "#0B0B0C", acento: texto(f, "estilo_acento") ?? "#00904F" }
-        : {},
+    // Estilo de la ficha (solo tours): colores, tipografías y ajuste por bloque, tal cual llega del editor
+    estilo: tipo === "tour" ? leerEstilo(f) : {},
     updated_at: new Date().toISOString(),
   };
 
@@ -171,4 +169,34 @@ export async function borrarEvento(f: FormData) {
   revalidatePath("/admin/eventos");
   updateTag("eventos");
   redirect("/admin/eventos");
+}
+
+// Estilo de la ficha del tour enviado por el editor (JSON). Solo se aceptan colores #hex y textos cortos.
+function leerEstilo(f: FormData) {
+  let e: Record<string, unknown> = {};
+  try {
+    e = JSON.parse(String(f.get("estilo_json") ?? "{}"));
+  } catch {}
+  const color = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v) ? v : undefined);
+  const corto = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 60) : undefined);
+  const tipo = (t: unknown) => {
+    if (!t || typeof t !== "object") return undefined;
+    const x = t as Record<string, unknown>;
+    const r = { color: color(x.color), familia: corto(x.familia), variante: corto(x.variante), mayusculas: typeof x.mayusculas === "boolean" ? x.mayusculas : undefined };
+    return Object.values(r).some((v) => v !== undefined) ? r : undefined;
+  };
+  const bloques: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries((e.bloques as Record<string, unknown>) ?? {})) {
+    const t = tipo(v);
+    if (t && /^[a-z]+$/.test(k)) bloques[k] = t;
+  }
+  return {
+    color_fondo: color(e.color_fondo) ?? "#0B0B0C",
+    acento: color(e.acento) ?? "#00904F",
+    texto: color(e.texto),
+    suave: color(e.suave),
+    titulos: tipo(e.titulos),
+    cuerpo: tipo(e.cuerpo),
+    bloques,
+  };
 }
