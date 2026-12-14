@@ -29,7 +29,8 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         ["Hora", horaEvento(e.fecha_inicio)],
         e.distancia_km && ["Distancia", `${e.distancia_km} km`],
       ].filter(Boolean) as string[][]);
-  const ediciones = e.serie ? pasados.filter((p) => p.serie === e.serie && p.id !== e.id) : [];
+  // Ediciones anteriores: las 5 más recientes de la misma serie
+  const ediciones = e.serie ? pasados.filter((p) => p.serie === e.serie && p.id !== e.id).slice(0, 5) : [];
   // Más eventos: los próximos, rutas y tours juntos, por fecha
   const mas = proximos.filter((p) => p.id !== e.id).slice(0, 5);
   const esPasado = pasados.some((p) => p.id === e.id);
@@ -139,7 +140,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         {ediciones.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="titulo text-3xl">Ediciones anteriores</h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-5">
               {ediciones.map((p) => (
                 <TarjetaEvento key={p.id} e={p} pasado oscuro={oscuro} />
               ))}
