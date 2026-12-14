@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, startTransition } from "react";
 import { guardarSponsor, type EstadoFormulario } from "./acciones";
 import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
@@ -22,7 +22,15 @@ const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
   const [estado, accion, guardando] = useActionState<EstadoFormulario, FormData>(guardarSponsor, {});
   return (
-    <form action={accion} className="flex max-w-3xl flex-col gap-5">
+    <form
+      // Se envía a mano (sin action=) para que React no reinicie el formulario al guardar:
+      // ese reinicio devolvía los desplegables a su primera opción (p. ej. Tipo → Ruta).
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        const datos = new FormData(ev.currentTarget);
+        startTransition(() => accion(datos));
+      }}
+      className="flex max-w-3xl flex-col gap-5">
       {s.id && <input type="hidden" name="id" value={s.id} />}
       <Tarjeta titulo="Sponsor">
       <div className="grid gap-4 md:grid-cols-2">

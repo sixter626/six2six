@@ -1,7 +1,7 @@
 "use client";
 
 import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
-import { useActionState, useState } from "react";
+import { useActionState, useState, startTransition } from "react";
 import { guardarEvento, type EstadoFormulario } from "./acciones";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import { EditorHighlights, type Highlight } from "./highlights";
@@ -105,7 +105,15 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
   const carpeta = `eventos/${evento.id ?? "nuevos"}`;
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-5">
+    <form
+      // Se envía a mano (sin action=) para que React no reinicie el formulario al guardar:
+      // ese reinicio devolvía los desplegables a su primera opción (p. ej. Tipo → Ruta).
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        const datos = new FormData(ev.currentTarget);
+        startTransition(() => accion(datos));
+      }}
+      className="flex max-w-4xl flex-col gap-5">
       {evento.id && <input type="hidden" name="id" value={evento.id} />}
 
       <Bloque titulo="Lo básico">

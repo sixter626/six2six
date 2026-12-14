@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, startTransition } from "react";
 import { guardarPost, type EstadoFormulario } from "./acciones";
 import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
@@ -37,7 +37,15 @@ export function FormularioPost({
   const nuevo = !post.id;
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-5">
+    <form
+      // Se envía a mano (sin action=) para que React no reinicie el formulario al guardar:
+      // ese reinicio devolvía los desplegables a su primera opción (p. ej. Tipo → Ruta).
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        const datos = new FormData(ev.currentTarget);
+        startTransition(() => accion(datos));
+      }}
+      className="flex max-w-4xl flex-col gap-5">
       {post.id && <input type="hidden" name="id" value={post.id} />}
       <Tarjeta titulo="Artículo">
       <div className="grid gap-4 md:grid-cols-2">

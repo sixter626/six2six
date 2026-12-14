@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, startTransition } from "react";
 import { guardarHome, type EstadoHome } from "./acciones";
 import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { SubirImagen } from "@/components/admin/subir-imagen";
@@ -37,7 +37,15 @@ export function FormularioHome({
   const pasados = eventos.filter((e) => e.pasado);
 
   return (
-    <form action={accion} className="flex max-w-4xl flex-col gap-5">
+    <form
+      // Se envía a mano (sin action=) para que React no reinicie el formulario al guardar:
+      // ese reinicio devolvía los desplegables a su primera opción (p. ej. Tipo → Ruta).
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        const datos = new FormData(ev.currentTarget);
+        startTransition(() => accion(datos));
+      }}
+      className="flex max-w-4xl flex-col gap-5">
       <Bloque
         titulo="Hero"
         ayuda={
