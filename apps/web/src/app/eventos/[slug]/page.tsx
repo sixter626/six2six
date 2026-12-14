@@ -137,6 +137,40 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
           </section>
         )}
 
+        {/* CÓMO INSCRIBIRSE · mismo bloque en todas las rutas y tours */}
+        {!esPasado && (
+          <section className={`flex flex-col gap-8 rounded-[10px] bg-[#1A1B1D] px-6 py-10 text-blanco md:px-12 md:py-14 ${oscuro ? "border border-white/15" : ""}`}>
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-bold tracking-[0.16em] text-gris">INSCRIPCIÓN</span>
+              <h2 className="titulo text-3xl md:text-[40px]">Cómo inscribirse</h2>
+              <p className="max-w-[720px] text-base leading-relaxed text-[#C4C7CA] md:text-[17px]">
+                Los eventos son exclusivos para Miembros. Primero se solicita el alta en la comunidad y, una vez dentro, la plaza se reserva desde la app.
+              </p>
+            </div>
+            <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
+              {[
+                ["Solicita plaza", "Rellena la solicitud de admisión. El equipo la revisa y te contacta."],
+                ["Activa tu Membership Anual", "Si se aprueba, recibes la invitación a la app y activas tu Membership Anual."],
+                ["Inscríbete desde la app", "Elige tu tarifa y paga el ticket del evento. Recibirás la factura, el roadbook y el grupo del evento."],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex flex-col gap-3 border-t border-white/15 pt-5">
+                  <span className="titulo text-[32px] leading-none" style={{ color: acento }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-lg font-bold">{t}</span>
+                  <span className="text-[15px] leading-relaxed text-[#C4C7CA]">{d}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/admision" className="rounded-full px-7 py-3.5 text-[15px] font-bold text-blanco" style={{ background: acento }}>
+                Solicitar plaza
+              </Link>
+              <span className="text-sm text-gris">¿Ya eres Miembro? Inscríbete desde la app.</span>
+            </div>
+          </section>
+        )}
+
         {ediciones.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="titulo text-3xl">Ediciones anteriores</h2>
