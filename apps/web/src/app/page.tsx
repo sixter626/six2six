@@ -112,6 +112,8 @@ export default async function Home() {
     hayProductos: productos.length > 0,
     tienda: o(ajustes.tienda) ?? "#",
     productos: productos.map((p) => ({ nombre: p.titulo, precio: p.precio ?? "", foto: p.foto ?? null, href: p.url, nuevo: false })),
+    // Móvil: 2 columnas, así que como mucho 4 productos y nunca una fila con uno solo
+    productosMovil: productos.slice(0, Math.min(4, productos.length - (productos.length % 2) || productos.length)).map((p) => ({ nombre: p.titulo, precio: p.precio ?? "", foto: p.foto ?? null, href: p.url, nuevo: false })),
     shorts,
     tv: {
       hay: !!o(ajustes.tv.url) || shorts.length > 0,

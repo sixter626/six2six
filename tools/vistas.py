@@ -139,7 +139,7 @@ def oscuro(html):
 
 VISTAS = [
     ("Main.dc.html", "HomeEscritorio", "home-escritorio.tsx", home),
-    ("MainMovil.dc.html", "HomeMovil", "home-movil.tsx", home),
+    ("MainMovil.dc.html", "HomeMovil", "home-movil.tsx", lambda h: sub(home(h), 'list="{{ productos }}"', 'list="{{ productosMovil }}"')),  # en móvil, como mucho 4 productos y siempre en número par
     ("MenuMovil.dc.html", "MenuMovil", "menu-movil.tsx", lambda h: h),
 ]
 

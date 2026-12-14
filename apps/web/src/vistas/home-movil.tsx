@@ -377,7 +377,7 @@ export function HomeMovil({ d }: { d: any }) {
               </a>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "20px 12px" }}>
-              {(d.productos ?? []).map((p: any, $index: number) => (
+              {(d.productosMovil ?? []).map((p: any, $index: number) => (
                 <Fragment key={$index}>
                   <a href={p.href} target="_blank" rel="noopener" style={{ display: "flex", flexDirection: "column", gap: "12px", textDecoration: "none", color: "#FFFFFF" }}>
                     <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", borderRadius: "10px", background: "#1A1B1D", display: "flex", alignItems: "center", justifyContent: "center" }}>
