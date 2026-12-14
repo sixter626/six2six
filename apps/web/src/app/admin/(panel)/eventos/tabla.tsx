@@ -19,7 +19,7 @@ export type FilaEvento = {
 
 const TIPOS: Record<string, string> = { ruta: "Ruta", tour: "Tour", trackday: "Trackday", gala: "Gala", otro: "Otro" };
 
-type Columna = "titulo" | "tipo" | "fecha" | "plazas" | "estado";
+type Columna = "titulo" | "serie" | "tipo" | "fecha" | "plazas" | "estado";
 type Rapido = "todos" | "proximos" | "pasados" | "publicados" | "borradores";
 
 const RAPIDOS: [Rapido, string][] = [
@@ -37,6 +37,7 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
   const [orden, setOrden] = useState<{ col: Columna; asc: boolean }>({ col: "fecha", asc: false });
   const [fTitulo, setFTitulo] = useState("");
   const [fTipo, setFTipo] = useState("");
+  const [fSerie, setFSerie] = useState("");
   const [fAnio, setFAnio] = useState("");
   const [fPlazas, setFPlazas] = useState("");
   const [fEstado, setFEstado] = useState("");
@@ -51,13 +52,15 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
 
   const anios = useMemo(() => [...new Set(filas.map((f) => f.anio))].sort((a, b) => b.localeCompare(a)), [filas]);
   const tipos = useMemo(() => [...new Set(filas.map((f) => f.tipo))], [filas]);
+  const series = useMemo(() => [...new Set(filas.map((f) => f.serie).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, "es")), [filas]);
 
   const visibles = useMemo(() => {
     const q = fTitulo.trim().toLowerCase();
     const lista = filas.filter(
       (f) =>
         pasaRapido(f, rapido) &&
-        (!q || f.titulo.toLowerCase().includes(q) || (f.serie ?? "").toLowerCase().includes(q)) &&
+        (!q || f.titulo.toLowerCase().includes(q)) &&
+        (!fSerie || (fSerie === "-" ? !f.serie : f.serie === fSerie)) &&
         (!fTipo || f.tipo === fTipo) &&
         (!fAnio || f.anio === fAnio) &&
         (!fPlazas || (fPlazas === "con" ? f.plazas != null : f.plazas == null)) &&
@@ -67,6 +70,8 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
       switch (orden.col) {
         case "titulo":
           return f.titulo.toLowerCase();
+        case "serie":
+          return f.serie ?? "\uffff";
         case "tipo":
           return TIPOS[f.tipo] ?? f.tipo;
         case "fecha":
@@ -83,11 +88,12 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
       return orden.asc ? r : -r;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filas, rapido, orden, fTitulo, fTipo, fAnio, fPlazas, fEstado]);
+  }, [filas, rapido, orden, fTitulo, fSerie, fTipo, fAnio, fPlazas, fEstado]);
 
-  const hayFiltros = fTitulo || fTipo || fAnio || fPlazas || fEstado;
+  const hayFiltros = fTitulo || fSerie || fTipo || fAnio || fPlazas || fEstado;
   const limpiar = () => {
     setFTitulo("");
+    setFSerie("");
     setFTipo("");
     setFAnio("");
     setFPlazas("");
@@ -134,10 +140,11 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
+        <table className="w-full min-w-[880px] border-collapse text-left text-[13px]">
           <thead>
             <tr className="border-b border-linea bg-superficie text-xs font-bold tracking-widest text-gris-oscuro">
               <Cabecera col="titulo" className="pl-5">Evento</Cabecera>
+              <Cabecera col="serie">Serie</Cabecera>
               <Cabecera col="tipo">Tipo</Cabecera>
               <Cabecera col="fecha">Fecha</Cabecera>
               <Cabecera col="plazas">Plazas</Cabecera>
@@ -146,7 +153,18 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
             {/* Filtro por columna */}
             <tr className="border-b border-linea">
               <th className="py-2 pl-5 pr-4">
-                <input value={fTitulo} onChange={(e) => setFTitulo(e.target.value)} placeholder="Buscar evento o serie" aria-label="Filtrar por evento" className={CAMPO} />
+                <input value={fTitulo} onChange={(e) => setFTitulo(e.target.value)} placeholder="Buscar evento" aria-label="Filtrar por evento" className={CAMPO} />
+              </th>
+              <th className="py-2 pr-4">
+                <select value={fSerie} onChange={(e) => setFSerie(e.target.value)} aria-label="Filtrar por serie" className={CAMPO}>
+                  <option value="">Todas</option>
+                  <option value="-">Sin serie</option>
+                  {series.map((x) => (
+                    <option key={x} value={x}>
+                      {x}
+                    </option>
+                  ))}
+                </select>
               </th>
               <th className="py-2 pr-4">
                 <select value={fTipo} onChange={(e) => setFTipo(e.target.value)} aria-label="Filtrar por tipo" className={CAMPO}>
@@ -191,8 +209,8 @@ export function TablaEventos({ filas, ahora }: { filas: FilaEvento[]; ahora: num
                   <Link href={`/admin/eventos/${e.id}`} className="font-semibold hover:underline">
                     {e.titulo}
                   </Link>
-                  {e.serie && <span className="block text-gris-oscuro">Serie: {e.serie}</span>}
                 </td>
+                <td className="py-3 pr-4 text-gris-oscuro">{e.serie ?? "—"}</td>
                 <td className="py-3 pr-4">{TIPOS[e.tipo] ?? e.tipo}</td>
                 <td className="py-3 pr-4 whitespace-nowrap">{e.fecha}</td>
                 <td className="py-3 pr-4">{e.plazas ?? "—"}</td>
