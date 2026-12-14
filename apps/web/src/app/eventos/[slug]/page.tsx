@@ -67,7 +67,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
       <main className="flex flex-col gap-20 px-5 py-16 md:px-10 md:py-24">
         {e.texto_destacado && (
-          <p className="max-w-4xl text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
+          <p className="max-w-[1165px] text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
         )}
 
         {highlights.length > 0 && (
