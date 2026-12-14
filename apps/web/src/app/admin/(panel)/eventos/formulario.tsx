@@ -193,7 +193,7 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
         </label>
         <SubirImagen
           nombre="recorrido_foto_url"
-          etiqueta={tipo === "tour" ? "Foto o vídeo de fondo del recorrido" : "Foto o vídeo de fondo de La Ruta"}
+          etiqueta={tipo === "tour" ? "Mapa del recorrido (imagen; se ve entera, sin recortar)" : "Foto o vídeo de fondo de La Ruta"}
           valor={evento.recorrido_foto_url}
           carpeta={carpeta}
           proporcion="16 / 9"
@@ -252,7 +252,7 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
 
       {tipo === "tour" && (
         <>
-          <Tarjeta titulo="El recorrido · etapas" ayuda="Las paradas del tour, día a día. Salen en una línea bajo el mapa (la foto de fondo del recorrido, en Textos de la ficha).">
+          <Tarjeta titulo="El recorrido · etapas" ayuda="Las paradas del tour, día a día. Salen en una línea bajo el mapa del recorrido (se sube en Textos de la ficha). Los km de cada etapa se suman solos.">
             <EditorLista
               nombre="etapas"
               campos={[
