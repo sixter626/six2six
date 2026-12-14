@@ -50,6 +50,7 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     distancia_km: entero(f, "distancia_km"),
     recorrido_titulo: texto(f, "recorrido_titulo"),
     recorrido_texto: texto(f, "recorrido_texto"),
+    recorrido_foto_url: texto(f, "recorrido_foto_url"),
     poster_url: texto(f, "poster_url"),
     hero_tipo: texto(f, "hero_tipo") ?? "imagen",
     hero_url: texto(f, "hero_url"),

@@ -21,6 +21,7 @@ export type EventoFormulario = {
   distancia_km?: number | null;
   recorrido_titulo?: string | null;
   recorrido_texto?: string | null;
+  recorrido_foto_url?: string | null;
   salida_nombre?: string | null;
   salida_media_url?: string | null;
   comida_nombre?: string | null;
@@ -182,6 +183,14 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
           Texto del recorrido
           <textarea name="recorrido_texto" rows={4} defaultValue={evento.recorrido_texto ?? ""} className={AREA} />
         </label>
+        <SubirImagen
+          nombre="recorrido_foto_url"
+          etiqueta={tipo === "tour" ? "Foto o vídeo de fondo del recorrido" : "Foto o vídeo de fondo de La Ruta"}
+          valor={evento.recorrido_foto_url}
+          carpeta={carpeta}
+          proporcion="16 / 9"
+          aceptar="image/*,video/mp4,video/webm"
+        />
       </Bloque>
 
       <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Arrastra cada tarjeta para cambiar el orden (o usa las flechas).">

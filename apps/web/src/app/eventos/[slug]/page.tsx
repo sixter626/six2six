@@ -95,12 +95,14 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         )}
 
         {(e.recorrido_titulo || e.recorrido_texto) && (
-          <section className="relative -mx-5 overflow-hidden bg-negro px-5 py-20 text-blanco md:-mx-10 md:px-10 md:py-28">
-            {e.recorrido_foto_url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={e.recorrido_foto_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-            )}
-            <div className="relative flex max-w-3xl flex-col gap-5">
+          <section className="relative flex min-h-[560px] items-end overflow-hidden rounded-[10px] bg-[#2A2C2F] px-6 py-10 text-blanco md:min-h-[760px] md:items-center md:px-14 md:py-24">
+            {e.recorrido_foto_url && /\.(mp4|webm|mov)$/i.test(e.recorrido_foto_url) ? (
+              <video src={e.recorrido_foto_url} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+            ) : e.recorrido_foto_url ? (
+              <Image src={e.recorrido_foto_url} alt="" fill sizes="100vw" unoptimized={!e.recorrido_foto_url.includes(".supabase.co/")} className="object-cover" />
+            ) : null}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 md:bg-gradient-to-r md:from-black/75 md:via-black/45 md:to-black/15" />
+            <div className="relative flex max-w-[600px] flex-col gap-5">
               <span className="text-xs font-bold tracking-[0.16em]" style={{ color: acento }}>
                 {esTour ? "EL RECORRIDO" : "LA RUTA"}
               </span>
