@@ -89,7 +89,7 @@ async function Articulo({ params }: { params: Promise<{ slug: string }> }) {
         )}
       </article>
       {mas.length > 0 && (
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-6 border-t border-linea px-5 py-16 md:px-12">
+        <section className="mx-auto flex flex-col gap-6 border-t border-linea px-5 py-16 md:px-10">
           <div className="flex items-baseline justify-between">
             <h2 className="titulo text-3xl">Más Sixter News</h2>
             <Link href="/news" className="font-bold text-verde-texto">

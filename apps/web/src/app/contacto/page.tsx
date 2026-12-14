@@ -16,7 +16,7 @@ export default function Contacto({ searchParams }: { searchParams: Promise<{ asu
   return (
     <Pagina>
       <CabeceraPagina antetitulo="CONTACTO" titulo="Hablemos" entradilla="Información general, colaboraciones o prensa. Te respondemos lo antes posible." />
-      <main className="mx-auto grid max-w-[1440px] gap-14 px-5 py-14 md:px-12 md:py-20 lg:grid-cols-[1fr_2fr]">
+      <main className="mx-auto grid gap-14 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[1fr_2fr]">
         <dl className="flex flex-col gap-6">
           {[
             ["EMAIL", "[EMAIL]@6to6motor.com"],

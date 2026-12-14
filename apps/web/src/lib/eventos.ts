@@ -65,3 +65,18 @@ export async function eventoPorSlug(slug: string): Promise<Evento | null> {
 export function etiquetaTipo(tipo: string) {
   return ({ ruta: "Ruta", tour: "Tour", trackday: "Trackday", gala: "Gala", otro: "Evento" } as Record<string, string>)[tipo] ?? "Evento";
 }
+
+export type HighlightEvento = { id: string; etiqueta: string | null; titulo: string; foto_url: string | null };
+
+// Highlights de la ficha (tarjetas 3:4 en scroll horizontal), en su orden.
+export async function highlightsDe(eventoId: string): Promise<HighlightEvento[]> {
+  "use cache";
+  cacheTag("eventos");
+  cacheLife("hours");
+  const { data } = await clientePublico()
+    .from("evento_highlights")
+    .select("id, etiqueta, titulo, foto_url")
+    .eq("evento_id", eventoId)
+    .order("orden");
+  return (data ?? []) as HighlightEvento[];
+}

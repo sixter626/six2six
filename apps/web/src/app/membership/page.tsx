@@ -37,13 +37,13 @@ export default function Membership() {
         </div>
       </CabeceraPagina>
       <main>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-16 md:px-12 md:py-24">
+        <section className="mx-auto flex flex-col gap-4 px-5 py-16 md:px-10 md:py-24">
           <p className="max-w-4xl text-2xl leading-snug font-medium md:text-[32px]">
             SIX2SIX no es un club al que uno se apunta. Es una comunidad que lleva veinte años compartiendo carretera por Europa.
           </p>
           <p className="text-lg text-gris-oscuro">Para cuidar el ambiente familiar, cada solicitud se estudia en persona.</p>
         </section>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pb-20 md:px-12">
+        <section className="mx-auto flex flex-col gap-8 px-5 pb-20 md:px-10">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">PRIVILEGIOS</span>
             <h2 className="titulo text-4xl md:text-5xl">Ser Sixter</h2>
@@ -57,7 +57,7 @@ export default function Membership() {
             ))}
           </ul>
         </section>
-        <section id="app" className="bg-negro px-5 py-20 text-blanco md:px-12">
+        <section id="app" className="bg-negro px-5 py-20 text-blanco md:px-10">
           <div className="mx-auto grid max-w-[1344px] items-center gap-10 md:grid-cols-2">
             <div className="flex flex-col gap-5">
               <span className="text-xs font-bold tracking-[0.16em] text-verde">LA APP DE MIEMBROS</span>
@@ -72,7 +72,7 @@ export default function Membership() {
             <Foto etiqueta="APP · CARNET DE MIEMBRO" className="aspect-[4/3]" />
           </div>
         </section>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-20 md:px-12">
+        <section className="mx-auto flex flex-col gap-8 px-5 py-20 md:px-10">
           <div className="flex flex-col gap-2">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">ADMISIÓN</span>
             <h2 className="titulo text-4xl md:text-5xl">Qué valoramos</h2>
@@ -88,7 +88,7 @@ export default function Membership() {
             ))}
           </ol>
         </section>
-        <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-12">
+        <section className="px-5 pb-20 md:px-10">
           <div className="flex flex-col items-start gap-4 rounded-[10px] bg-superficie p-10">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">SIXTER INSIDER</span>
             <p className="max-w-2xl text-lg">Para seguir la comunidad de cerca: actualidad por email, canales de difusión y ventas privadas de la Shop.</p>
@@ -97,7 +97,7 @@ export default function Membership() {
             </Link>
           </div>
         </section>
-        <section className="bg-negro px-5 py-20 text-blanco md:px-12 md:py-28">
+        <section className="bg-negro px-5 py-20 text-blanco md:px-10 md:py-28">
           <div className="mx-auto flex max-w-[1344px] flex-col items-start gap-5">
             <span className="text-xs font-bold tracking-[0.16em] text-verde">SOLICITUD DE ADMISIÓN</span>
             <h2 className="titulo text-4xl md:text-6xl">Preséntate</h2>

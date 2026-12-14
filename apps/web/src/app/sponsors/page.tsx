@@ -41,7 +41,7 @@ export default async function Sponsors() {
     <Pagina>
       <CabeceraPagina antetitulo="SPONSORS Y PARTNERS" titulo="Las mejores marcas" entradilla="Las marcas que comparten carretera con los Sixters." />
       <NavSobre actual="/sponsors" />
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-20 px-5 py-16 md:px-12 md:py-24">
+      <main className="mx-auto flex flex-col gap-20 px-5 py-16 md:px-10 md:py-24">
         {main.map((s) => (
           <section key={s.id} className="grid items-center gap-10 bg-negro p-10 text-blanco md:grid-cols-2 md:p-16">
             <div className="flex min-h-40 items-center justify-center">

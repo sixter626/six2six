@@ -22,12 +22,12 @@ export default function QueEs() {
       <CabeceraPagina antetitulo="BARCELONA · 2006" titulo="Qué es 6to6" entradilla="La Comunidad del Automóvil Deportivo." />
       <NavSobre actual="/que-es-6to6" />
       <main>
-        <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-12 md:py-24">
+        <section className="px-5 py-16 md:px-10 md:py-24">
           <p className="max-w-4xl text-2xl leading-snug font-medium md:text-[32px]">
             Algo más que eventos de motor: un estilo de vida que crea experiencias únicas en torno al coche deportivo.
           </p>
         </section>
-        <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 pb-20 md:grid-cols-2 md:px-12">
+        <section className="mx-auto grid items-center gap-10 px-5 pb-20 md:grid-cols-2 md:px-10">
           <Foto etiqueta="FOTO · PRIMEROS EVENTOS" className="aspect-[4/3]" />
           <div className="flex flex-col gap-5">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">NUESTRO ORIGEN</span>
@@ -42,12 +42,12 @@ export default function QueEs() {
             </p>
           </div>
         </section>
-        <section className="bg-negro px-5 py-16 text-blanco md:px-12 md:py-20">
+        <section className="bg-negro px-5 py-16 text-blanco md:px-10 md:py-20">
           <div className="mx-auto max-w-[1344px]">
             <Cifras cifras={CIFRAS} oscuro />
           </div>
         </section>
-        <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-20 md:grid-cols-2 md:px-12">
+        <section className="mx-auto grid items-center gap-10 px-5 py-20 md:grid-cols-2 md:px-10">
           <div className="flex flex-col gap-5 md:order-2">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">EL AMBIENTE</span>
             <h2 className="titulo text-4xl md:text-5xl">Un estilo de vida</h2>
@@ -58,7 +58,7 @@ export default function QueEs() {
           </div>
           <Foto etiqueta="FOTO · GRUPO DE SIXTERS" className="aspect-[4/3]" />
         </section>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pb-24 md:px-12">
+        <section className="mx-auto flex flex-col gap-8 px-5 pb-24 md:px-10">
           <div className="flex max-w-3xl flex-col gap-4">
             <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">TODO EL AÑO</span>
             <h2 className="titulo text-4xl md:text-5xl">De una ruta anual a un calendario completo</h2>

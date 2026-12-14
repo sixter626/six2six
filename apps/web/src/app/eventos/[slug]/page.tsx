@@ -5,13 +5,15 @@ import { Cabecera } from "@/components/web/cabecera";
 import { Pie } from "@/components/web/pie";
 import { Hero } from "@/components/web/hero";
 import { TarjetaEvento } from "@/components/web/tarjeta-evento";
-import { eventoPorSlug, eventosWeb, etiquetaTipo } from "@/lib/eventos";
+import Image from "next/image";
+import { eventoPorSlug, eventosWeb, etiquetaTipo, highlightsDe } from "@/lib/eventos";
 import { fechaEvento, horaEvento, mesEvento } from "@/lib/fechas";
 
 async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [e, { proximos, pasados }] = await Promise.all([eventoPorSlug(slug), eventosWeb()]);
   if (!e) notFound();
+  const highlights = await highlightsDe(e.id);
 
   const esTour = e.tipo === "tour";
   const fondo = esTour ? e.estilo?.color_fondo ?? "#0B0B0C" : "#FFFFFF";
@@ -52,7 +54,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       <div className={`border-b ${oscuro ? "border-white/10" : "border-linea"}`}>
-        <dl className="mx-auto flex max-w-[1440px] flex-wrap gap-x-14 gap-y-6 px-5 py-8 md:px-12">
+        <dl className="flex flex-wrap gap-x-14 gap-y-6 px-5 py-8 md:px-10">
           {datos.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-1">
               <dt className={`text-xs font-bold tracking-[0.14em] uppercase ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>{k}</dt>
@@ -62,13 +64,39 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         </dl>
       </div>
 
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-20 px-5 py-16 md:px-12 md:py-24">
+      <main className="flex flex-col gap-20 px-5 py-16 md:px-10 md:py-24">
         {e.texto_destacado && (
           <p className="max-w-4xl text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
         )}
 
+        {highlights.length > 0 && (
+          <section className="flex flex-col gap-[18px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="titulo text-[30px]">Highlights</h2>
+              <span className={`text-sm ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>Desliza para ver más</span>
+            </div>
+            <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:scroll-px-10 md:px-10">
+              {highlights.map((h) => (
+                <div key={h.id} className="relative flex aspect-[3/4] w-[260px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[10px] bg-[#1F2124] md:w-[300px]">
+                  {h.foto_url && (
+                    <Image src={h.foto_url} alt="" fill sizes="300px" unoptimized={!h.foto_url.includes(".supabase.co/")} className="object-cover" />
+                  )}
+                  <div className="relative flex flex-col gap-1.5 bg-gradient-to-b from-black/0 to-black/75 px-5 pt-16 pb-[22px]">
+                    {h.etiqueta && (
+                      <span className="text-[11px] font-bold tracking-[0.12em]" style={{ color: acento }}>
+                        {h.etiqueta}
+                      </span>
+                    )}
+                    <span className="text-[22px] leading-tight font-extrabold text-blanco">{h.titulo}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {(e.recorrido_titulo || e.recorrido_texto) && (
-          <section className="relative -mx-5 overflow-hidden bg-negro px-5 py-20 text-blanco md:-mx-12 md:px-12 md:py-28">
+          <section className="relative -mx-5 overflow-hidden bg-negro px-5 py-20 text-blanco md:-mx-10 md:px-10 md:py-28">
             {e.recorrido_foto_url && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={e.recorrido_foto_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />

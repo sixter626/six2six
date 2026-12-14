@@ -4,6 +4,7 @@ import { Tarjeta, BARRA_GUARDAR } from "@/components/admin/tarjeta";
 import { useActionState, useState } from "react";
 import { guardarEvento, type EstadoFormulario } from "./acciones";
 import { SubirImagen } from "@/components/admin/subir-imagen";
+import { EditorHighlights, type Highlight } from "./highlights";
 
 export type EventoFormulario = {
   id?: string;
@@ -39,6 +40,7 @@ export type EventoFormulario = {
 export type ExtrasEvento = {
   cronicas: { id: string; titulo: string; fecha: string }[];
   galeria?: { fotos: number; enWix: number } | null;
+  highlights?: Highlight[];
 };
 
 const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
@@ -150,6 +152,10 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
           <textarea name="recorrido_texto" rows={4} defaultValue={evento.recorrido_texto ?? ""} className={AREA} />
         </label>
       </Bloque>
+
+      <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Usa las flechas para cambiar el orden.">
+        <EditorHighlights iniciales={extras?.highlights ?? []} carpeta={carpeta} />
+      </Tarjeta>
 
       {tipo === "tour" && (
         <Bloque titulo="Estilo del tour">

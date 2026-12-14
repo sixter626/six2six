@@ -79,6 +79,30 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     if (error.code === "23505") return { error: "Ya existe un evento con esa dirección web (slug). Cámbiala." };
     return { error: `No se pudo guardar: ${error.message}` };
   }
+  // Highlights: se sustituyen enteros por la lista del formulario, en su orden
+  const crudo = f.get("highlights");
+  if (typeof crudo === "string") {
+    let lista: { etiqueta?: string; titulo?: string; foto_url?: string }[] = [];
+    try {
+      lista = JSON.parse(crudo);
+    } catch {}
+    const filas = lista
+      .filter((h) => (h.titulo ?? "").trim() || h.foto_url)
+      .map((h, orden) => ({
+        evento_id: data.id,
+        etiqueta: (h.etiqueta ?? "").trim() || null,
+        titulo: (h.titulo ?? "").trim(),
+        foto_url: h.foto_url || null,
+        orden,
+      }));
+    const { error: errBorrar } = await supabase.from("evento_highlights").delete().eq("evento_id", data.id);
+    if (errBorrar) return { error: `Evento guardado, pero no los highlights: ${errBorrar.message}` };
+    if (filas.length) {
+      const { error: errH } = await supabase.from("evento_highlights").insert(filas);
+      if (errH) return { error: `Evento guardado, pero no los highlights: ${errH.message}` };
+    }
+  }
+
   revalidatePath("/admin/eventos");
   updateTag("eventos");
   if (!id) redirect(`/admin/eventos/${data.id}?creado=1`);

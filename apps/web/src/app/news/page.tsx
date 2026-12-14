@@ -117,7 +117,7 @@ export default function News({ searchParams }: { searchParams: Params }) {
   return (
     <div className="bg-negro text-blanco">
       <Cabecera solida />
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 pb-24 pt-10 md:px-12 md:pt-16">
+      <main className="mx-auto flex flex-col gap-12 px-5 pb-24 pt-10 md:px-10 md:pt-16">
         <h1 className="titulo text-5xl md:text-[88px]">Sixter News</h1>
         <Suspense fallback={<div className="h-[60vh]" />}>
           <Listado searchParams={searchParams} />

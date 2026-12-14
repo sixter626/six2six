@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Pie() {
   const anio = 2026;
   return (
-    <footer className="bg-negro px-5 py-14 text-blanco md:px-12">
+    <footer className="bg-negro px-5 py-14 text-blanco md:px-10">
       <div className="mx-auto flex max-w-[1344px] flex-wrap justify-between gap-10">
         <div className="flex max-w-sm flex-col gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}

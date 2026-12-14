@@ -17,7 +17,7 @@ const SOBRE = [
 export function Cabecera({ solida = false }: { solida?: boolean }) {
   return (
     <header
-      className={`${solida ? "relative bg-negro" : "absolute inset-x-0 top-0 z-20"} flex items-center justify-between gap-6 px-5 py-5 text-blanco md:px-12`}
+      className={`${solida ? "relative bg-negro" : "absolute inset-x-0 top-0 z-20"} flex items-center justify-between gap-6 px-5 py-5 text-blanco md:px-10`}
     >
       <Link href="/" aria-label="SIX2SIX · Inicio">
         {/* eslint-disable-next-line @next/next/no-img-element */}

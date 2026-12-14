@@ -12,7 +12,7 @@ const NOVEDADES = ["Aston Martin Valhalla", "Lamborghini Temerario", "Ferrari 29
 
 function Bloque({ ante, titulo, children, foto, invertir = false }: { ante: string; titulo: string; children: React.ReactNode; foto: string; invertir?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-14 md:grid-cols-2 md:px-12">
+    <section className="mx-auto grid items-center gap-10 px-5 py-14 md:grid-cols-2 md:px-10">
       <div className={`flex flex-col gap-5 ${invertir ? "md:order-2" : ""}`}>
         <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">{ante}</span>
         <h2 className="titulo text-4xl md:text-5xl">{titulo}</h2>
@@ -29,7 +29,7 @@ export default function Esencia() {
       <CabeceraPagina antetitulo="EUROPE TOUR" titulo="La esencia" entradilla="Llegar antes no es lo que cuenta." />
       <NavSobre actual="/la-esencia-europe-tour" />
       <main>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 py-16 md:px-12 md:py-24">
+        <section className="mx-auto flex flex-col gap-10 px-5 py-16 md:px-10 md:py-24">
           <p className="max-w-4xl text-2xl leading-snug font-medium md:text-[32px]">
             Conducir puede ser un mero trámite para algunos, pero no para los participantes de 6to6.
           </p>
@@ -67,7 +67,7 @@ export default function Esencia() {
           </p>
           <p className="text-lg text-gris-oscuro">Cuatro personas de la organización acompañan al grupo toda la semana, como un participante más.</p>
         </Bloque>
-        <section className="bg-negro px-5 py-20 text-blanco md:px-12">
+        <section className="bg-negro px-5 py-20 text-blanco md:px-10">
           <div className="mx-auto grid max-w-[1344px] gap-10 md:grid-cols-2">
             <div className="flex flex-col gap-5">
               <span className="text-xs font-bold tracking-[0.16em] text-verde">SIXTERS LEGEND</span>
@@ -111,7 +111,7 @@ export default function Esencia() {
             </ul>
           </div>
         </Bloque>
-        <section className="bg-negro px-5 py-20 text-blanco md:px-12 md:py-28">
+        <section className="bg-negro px-5 py-20 text-blanco md:px-10 md:py-28">
           <div className="mx-auto flex max-w-[1344px] flex-col items-start gap-5">
             <span className="text-xs font-bold tracking-[0.16em] text-verde">PRÓXIMA EDICIÓN</span>
             <h2 className="titulo text-4xl md:text-6xl">Te esperan muchos kilómetros</h2>

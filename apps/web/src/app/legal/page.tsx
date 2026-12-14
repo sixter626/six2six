@@ -49,7 +49,7 @@ export default function Legal({ searchParams }: { searchParams: Promise<{ doc?: 
   return (
     <Pagina>
       <CabeceraPagina antetitulo="INFORMACIÓN LEGAL" titulo="Legal" />
-      <main className="mx-auto max-w-[1440px] px-5 py-14 md:px-12 md:py-20">
+      <main className="px-5 py-14 md:px-10 md:py-20">
         <Suspense fallback={null}>
           <Documento searchParams={searchParams} />
         </Suspense>

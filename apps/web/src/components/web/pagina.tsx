@@ -25,7 +25,7 @@ export function CabeceraPagina({
       )}
       <div className="relative">
         <Cabecera solida={!imagen} />
-        <div className={`px-5 pb-14 md:px-12 md:pb-20 ${imagen ? "pt-40 md:pt-56" : "pt-10 md:pt-16"}`}>
+        <div className={`px-5 pb-14 md:px-10 md:pb-20 ${imagen ? "pt-40 md:pt-56" : "pt-10 md:pt-16"}`}>
           {antetitulo && <span className="text-xs font-bold tracking-[0.16em] text-verde">{antetitulo}</span>}
           <h1 className="titulo mt-3 max-w-5xl text-5xl md:text-[88px]">{titulo}</h1>
           {entradilla && <p className="mt-5 max-w-2xl text-lg text-[#E4E6E8] md:text-xl">{entradilla}</p>}
@@ -46,7 +46,7 @@ const SOBRE = [
 export function NavSobre({ actual }: { actual: string }) {
   return (
     <nav aria-label="Sobre 6to6" className="border-b border-linea">
-      <div className="mx-auto flex max-w-[1440px] gap-6 overflow-x-auto px-5 md:px-12">
+      <div className="flex gap-6 overflow-x-auto px-5 md:px-10">
         <span className="hidden shrink-0 py-4 text-xs font-bold tracking-[0.16em] text-gris-oscuro md:block">SOBRE NOSOTROS</span>
         {SOBRE.map((s) => (
           <Link

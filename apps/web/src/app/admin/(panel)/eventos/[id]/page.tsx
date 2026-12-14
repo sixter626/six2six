@@ -16,7 +16,7 @@ export default async function EditarEvento({
   const supabase = await crearClienteServidor();
   const { data: e } = await supabase.from("eventos").select("*").eq("id", id).maybeSingle();
   if (!e) notFound();
-  const [{ data: posts }, galeria] = await Promise.all([
+  const [{ data: posts }, galeria, { data: highlights }] = await Promise.all([
     supabase.from("posts").select("id, titulo, publicado_en").not("publicado_en", "is", null).order("publicado_en", { ascending: false }),
     e.galeria_id
       ? Promise.all([
@@ -24,10 +24,12 @@ export default async function EditarEvento({
           supabase.from("fotos").select("id", { count: "exact", head: true }).eq("galeria_id", e.galeria_id).like("storage_path", "http%"),
         ]).then(([a, b]) => ({ fotos: a.count ?? 0, enWix: b.count ?? 0 }))
       : Promise.resolve(null),
+    supabase.from("evento_highlights").select("etiqueta, titulo, foto_url").eq("evento_id", id).order("orden"),
   ]);
   const extras = {
     cronicas: (posts ?? []).map((p) => ({ id: p.id, titulo: p.titulo, fecha: (p.publicado_en ?? "").slice(0, 10) })),
     galeria,
+    highlights: (highlights ?? []).map((h) => ({ etiqueta: h.etiqueta ?? "", titulo: h.titulo, foto_url: h.foto_url ?? "" })),
   };
 
   return (
