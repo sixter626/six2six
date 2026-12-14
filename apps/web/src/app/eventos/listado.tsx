@@ -22,7 +22,7 @@ const FILTROS: [string, string, boolean][] = [
   ["trackday", "Trackdays", false],
   ["gala", "Galas", false],
 ];
-const POR_PAGINA = 12;
+const POR_PAGINA = 15;
 const cuenta = (n: number) => `${n} ${n === 1 ? "evento" : "eventos"}`;
 
 function Foto({ src, nombre }: { src: string | null; nombre: string }) {
@@ -37,7 +37,7 @@ function Foto({ src, nombre }: { src: string | null; nombre: string }) {
       src={src}
       alt=""
       fill
-      sizes="(min-width: 768px) 25vw, 50vw"
+      sizes="(min-width: 768px) 20vw, 50vw"
       unoptimized={!src.includes(".supabase.co/")}
       className="object-cover transition duration-500 group-hover:scale-[1.03]"
     />
@@ -91,7 +91,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
           <span className="text-sm text-gris">{cuenta(prox.length)}</span>
         </div>
         {prox.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-5">
             {prox.map((e) => (
               <div key={e.id} className="flex flex-col gap-3">
                 <Link href={`/eventos/${e.slug}`} aria-label={e.nombre} className="group relative block aspect-[3/4] overflow-hidden rounded-[10px] bg-[#2A2C2F]">
@@ -124,7 +124,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
               <h2 className="titulo text-[26px] text-gris">Eventos pasados</h2>
               <span className="text-sm text-gris">{cuenta(pas.length)}</span>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-5">
               {pas.slice(0, visibles).map((e) => (
                 <div key={e.id} className="flex flex-col gap-3">
                   <Link href={`/eventos/${e.slug}`} aria-label={e.nombre} className="group relative block aspect-[3/4] overflow-hidden rounded-[10px] bg-[#1F2124]">
