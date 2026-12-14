@@ -84,9 +84,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                   )}
                   <div className="relative flex flex-col gap-1.5 bg-gradient-to-b from-black/0 to-black/75 px-5 pt-16 pb-[22px]">
                     {h.etiqueta && (
-                      <span className="text-[11px] font-bold tracking-[0.12em]" style={{ color: acento }}>
-                        {h.etiqueta}
-                      </span>
+                      <span className="text-[11px] font-bold tracking-[0.12em] text-blanco">{h.etiqueta}</span>
                     )}
                     <span className="text-[22px] leading-tight font-extrabold text-blanco">{h.titulo}</span>
                   </div>
