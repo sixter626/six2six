@@ -47,6 +47,22 @@ const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline
 const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
 const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 
+// Fecha y hora por separado: la hora viene puesta (inicio 9:00, fin 18:00) y se puede cambiar.
+function FechaHora({ nombre, etiqueta, valor, horaPorDefecto, obligatorio = false }: { nombre: string; etiqueta: string; valor?: string; horaPorDefecto: string; obligatorio?: boolean }) {
+  const [fecha, setFecha] = useState(valor ? valor.slice(0, 10) : "");
+  const [hora, setHora] = useState(valor ? valor.slice(11, 16) : horaPorDefecto);
+  return (
+    <div className={ETIQ}>
+      <span>{etiqueta}</span>
+      <input type="hidden" name={nombre} value={fecha ? `${fecha}T${hora || horaPorDefecto}` : ""} />
+      <div className="flex gap-2">
+        <input type="date" aria-label={`${etiqueta.replace(" *", "")}: fecha`} required={obligatorio} value={fecha} onChange={(e) => setFecha(e.target.value)} className={CAMPO} />
+        <input type="time" aria-label={`${etiqueta.replace(" *", "")}: hora`} value={hora} onChange={(e) => setHora(e.target.value)} className={`${CAMPO} !w-28 shrink-0`} />
+      </div>
+    </div>
+  );
+}
+
 function Bloque({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return <Tarjeta titulo={titulo}>{children}</Tarjeta>;
 }
@@ -86,14 +102,8 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
             <input name="serie" defaultValue={evento.serie ?? ""} placeholder="ruta-calcotada" className={CAMPO} />
             <span className="font-normal text-gris-oscuro">Agrupa las ediciones de un mismo evento para “Ediciones anteriores”.</span>
           </label>
-          <label className={ETIQ}>
-            Inicio *
-            <input name="fecha_inicio" type="datetime-local" required defaultValue={evento.fecha_inicio} className={CAMPO} />
-          </label>
-          <label className={ETIQ}>
-            Fin
-            <input name="fecha_fin" type="datetime-local" defaultValue={evento.fecha_fin} className={CAMPO} />
-          </label>
+          <FechaHora nombre="fecha_inicio" etiqueta="Inicio *" valor={evento.fecha_inicio} horaPorDefecto="09:00" obligatorio />
+          <FechaHora nombre="fecha_fin" etiqueta="Fin" valor={evento.fecha_fin} horaPorDefecto="18:00" />
           {tipo !== "tour" && (
             <>
               <label className={ETIQ}>
