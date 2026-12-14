@@ -110,6 +110,29 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
           </section>
         )}
 
+        {!esTour && (e.salida_nombre || e.comida_nombre) && (
+          <section className="grid gap-4 md:grid-cols-2">
+            {[
+              { eti: "LA SALIDA", nombre: e.salida_nombre, media: e.salida_media_url },
+              { eti: "LA COMIDA", nombre: e.comida_nombre, media: e.comida_media_url },
+            ]
+              .filter((c) => c.nombre)
+              .map((c) => (
+                <div key={c.eti} className="relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[10px] bg-[#1F2124] text-blanco">
+                  {c.media && /\.(mp4|webm|mov)$/i.test(c.media) ? (
+                    <video src={c.media} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+                  ) : c.media ? (
+                    <Image src={c.media} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" unoptimized={!c.media.includes(".supabase.co/")} className="object-cover" />
+                  ) : null}
+                  <div className="relative flex flex-col gap-2 bg-gradient-to-b from-black/0 to-black/75 px-6 pt-24 pb-7 md:px-8 md:pb-9">
+                    <span className="text-xs font-bold tracking-[0.16em]">{c.eti}</span>
+                    <span className="titulo text-3xl leading-none md:text-[40px]">{c.nombre}</span>
+                  </div>
+                </div>
+              ))}
+          </section>
+        )}
+
         {ediciones.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="titulo text-3xl">Ediciones anteriores</h2>

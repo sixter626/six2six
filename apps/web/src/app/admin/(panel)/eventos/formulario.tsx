@@ -21,6 +21,10 @@ export type EventoFormulario = {
   distancia_km?: number | null;
   recorrido_titulo?: string | null;
   recorrido_texto?: string | null;
+  salida_nombre?: string | null;
+  salida_media_url?: string | null;
+  comida_nombre?: string | null;
+  comida_media_url?: string | null;
   poster_url?: string | null;
   hero_tipo?: string;
   hero_url?: string | null;
@@ -181,6 +185,27 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
       <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Arrastra cada tarjeta para cambiar el orden (o usa las flechas).">
         <EditorHighlights iniciales={extras?.highlights ?? []} carpeta={carpeta} />
       </Tarjeta>
+
+      {tipo !== "tour" && (
+        <Tarjeta titulo="La Salida y La Comida" ayuda="Dos tarjetas debajo de La Ruta. Pon el nombre del punto de salida y del restaurante, y una foto o un vídeo corto de fondo para cada uno. Si dejas una vacía, no sale.">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-3">
+              <label className={ETIQ}>
+                Punto de salida
+                <input name="salida_nombre" defaultValue={evento.salida_nombre ?? ""} placeholder="Hotel Dolce Sitges" className={CAMPO} />
+              </label>
+              <SubirImagen nombre="salida_media_url" etiqueta="Foto o vídeo de fondo" valor={evento.salida_media_url} carpeta={carpeta} proporcion="4 / 3" aceptar="image/*,video/mp4,video/webm" />
+            </div>
+            <div className="flex flex-col gap-3">
+              <label className={ETIQ}>
+                Restaurante
+                <input name="comida_nombre" defaultValue={evento.comida_nombre ?? ""} placeholder="Masia Bou, Valls" className={CAMPO} />
+              </label>
+              <SubirImagen nombre="comida_media_url" etiqueta="Foto o vídeo de fondo" valor={evento.comida_media_url} carpeta={carpeta} proporcion="4 / 3" aceptar="image/*,video/mp4,video/webm" />
+            </div>
+          </div>
+        </Tarjeta>
+      )}
 
       {tipo === "tour" && (
         <Bloque titulo="Estilo del tour">
