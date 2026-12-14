@@ -16,7 +16,7 @@ export default async function EditarEvento({
   const supabase = await crearClienteServidor();
   const { data: e } = await supabase.from("eventos").select("*").eq("id", id).maybeSingle();
   if (!e) notFound();
-  const [{ data: posts }, galeria, { data: highlights }] = await Promise.all([
+  const [{ data: posts }, galeria, { data: highlights }, { data: cifras }, { data: etapas }, { data: hoteles }, { data: videos }] = await Promise.all([
     supabase.from("posts").select("id, titulo, publicado_en").not("publicado_en", "is", null).order("publicado_en", { ascending: false }),
     e.galeria_id
       ? Promise.all([
@@ -25,11 +25,21 @@ export default async function EditarEvento({
         ]).then(([a, b]) => ({ fotos: a.count ?? 0, enWix: b.count ?? 0 }))
       : Promise.resolve(null),
     supabase.from("evento_highlights").select("etiqueta, titulo, foto_url").eq("evento_id", id).order("orden"),
+    supabase.from("evento_cifras").select("valor, etiqueta").eq("evento_id", id).order("orden"),
+    supabase.from("evento_etapas").select("dia, origen, destino, km").eq("evento_id", id).order("orden"),
+    supabase.from("evento_hoteles").select("nombre, ciudad, texto, foto_url, web_url").eq("evento_id", id).order("orden"),
+    supabase.from("evento_videos").select("url, titulo").eq("evento_id", id).order("orden"),
   ]);
+  // Las listas viajan al formulario como texto
+  const aTexto = (filas: Record<string, unknown>[] | null) => (filas ?? []).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v == null ? "" : String(v)])));
   const extras = {
     cronicas: (posts ?? []).map((p) => ({ id: p.id, titulo: p.titulo, fecha: (p.publicado_en ?? "").slice(0, 10) })),
     galeria,
     highlights: (highlights ?? []).map((h) => ({ etiqueta: h.etiqueta ?? "", titulo: h.titulo, foto_url: h.foto_url ?? "" })),
+    cifras: aTexto(cifras),
+    etapas: aTexto(etapas),
+    hoteles: aTexto(hoteles),
+    videos: aTexto(videos),
   };
 
   return (

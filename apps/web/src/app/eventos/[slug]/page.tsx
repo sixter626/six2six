@@ -6,7 +6,8 @@ import { Pie } from "@/components/web/pie";
 import { Hero } from "@/components/web/hero";
 import { TarjetaEvento } from "@/components/web/tarjeta-evento";
 import Image from "next/image";
-import { eventoPorSlug, eventosWeb, etiquetaTipo, highlightsDe } from "@/lib/eventos";
+import { eventoPorSlug, eventosWeb, etiquetaTipo, highlightsDe, contenidoTour, idYouTube } from "@/lib/eventos";
+import { VideosYouTube } from "@/components/web/videos-youtube";
 import { ajustesHome } from "@/lib/home";
 import { fechaEvento, horaEvento, mesEvento } from "@/lib/fechas";
 
@@ -14,7 +15,11 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [e, { proximos, pasados }] = await Promise.all([eventoPorSlug(slug), eventosWeb()]);
   if (!e) notFound();
-  const [highlights, ajustes] = await Promise.all([highlightsDe(e.id), ajustesHome()]);
+  const [highlights, ajustes, tour] = await Promise.all([
+    highlightsDe(e.id),
+    ajustesHome(),
+    e.tipo === "tour" ? contenidoTour(e.id) : Promise.resolve(null),
+  ]);
   const app = { ios: ajustes.app?.ios || "/membership", android: ajustes.app?.android || "/membership" };
 
   const esTour = e.tipo === "tour";
@@ -23,6 +28,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const hex = fondo.replace("#", "");
   const lum = (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000;
   const oscuro = lum < 140;
+  const suave = oscuro ? "text-gris" : "text-gris-oscuro";
   const datos = esTour
     ? [["Fechas", fechaEvento(e.fecha_inicio, e.fecha_fin)]]
     : ([
@@ -73,6 +79,18 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
           <p className="max-w-[1165px] text-2xl leading-snug font-medium whitespace-pre-line md:text-[32px]">{e.texto_destacado}</p>
         )}
 
+        {/* TOUR · CIFRAS */}
+        {tour && tour.cifras.length > 0 && (
+          <section className="grid grid-cols-2 gap-x-4 md:grid-cols-5">
+            {tour.cifras.map((c) => (
+              <div key={c.id} className="flex flex-col gap-1.5 border-t-2 py-6" style={{ borderColor: oscuro ? "#FFFFFF" : "#0B0B0C" }}>
+                <span className="titulo text-[40px] leading-none normal-case md:text-[56px]">{c.valor}</span>
+                <span className={`text-sm ${suave}`}>{c.etiqueta}</span>
+              </div>
+            ))}
+          </section>
+        )}
+
         {highlights.length > 0 && (
           <section className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -97,7 +115,133 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
           </section>
         )}
 
-        {(e.recorrido_titulo || e.recorrido_texto) && (
+        {/* TOUR · EL RECORRIDO (mapa + etapas, sin cuadro de fondo) */}
+        {esTour && tour && (tour.etapas.length > 0 || e.recorrido_foto_url || e.recorrido_texto) && (
+          <section className="flex flex-col gap-[18px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="titulo text-[30px]">{e.recorrido_titulo || "El recorrido"}</h2>
+              {tour.etapas.length > 0 && (
+                <span className={`text-sm ${suave}`}>
+                  {tour.etapas.length} etapas
+                  {tour.etapas.some((x) => x.km) ? ` · ${tour.etapas.reduce((n, x) => n + (x.km ?? 0), 0).toLocaleString("es-ES")} km` : ""}
+                </span>
+              )}
+            </div>
+            {e.recorrido_texto && <p className={`max-w-[760px] text-lg leading-relaxed whitespace-pre-line ${suave}`}>{e.recorrido_texto}</p>}
+            <div className="flex flex-col gap-8">
+              {e.recorrido_foto_url && (
+                <div className="relative h-[240px] overflow-hidden rounded-[10px] bg-[#DADDE0] md:h-[360px]">
+                  <Media url={e.recorrido_foto_url} sizes="100vw" contener />
+                </div>
+              )}
+              {tour.etapas.length > 0 && (
+                <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+                  <ol className="relative grid min-w-[640px] gap-3" style={{ gridTemplateColumns: `repeat(${tour.etapas.length}, minmax(0, 1fr))` }}>
+                    <span aria-hidden="true" className="absolute top-2.5 h-0.5" style={{ left: `${50 / tour.etapas.length}%`, right: `${50 / tour.etapas.length}%`, background: acento }} />
+                    {tour.etapas.map((x) => (
+                      <li key={x.id} className="relative flex flex-col items-center gap-2.5 text-center">
+                        <span className="h-[22px] w-[22px] rounded-full border-[3px]" style={{ borderColor: acento, background: fondo }} />
+                        <span className="text-[11px] font-bold tracking-[0.12em]" style={{ color: acento }}>
+                          DÍA {x.dia}
+                        </span>
+                        <span className="text-lg font-extrabold">{x.destino}</span>
+                        <span className={`text-[13px] leading-snug ${suave}`}>
+                          {[x.origen && `Desde ${x.origen}`, x.km && `${x.km.toLocaleString("es-ES")} km`].filter(Boolean).join(" · ")}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* TOUR · HOTELES, EN UNA CARD ANCHA */}
+        {tour && tour.hoteles.length > 0 && (
+          <section className="relative flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#2A2C2F] text-blanco md:min-h-[760px]">
+            {e.hoteles_media_url && <Media url={e.hoteles_media_url} sizes="100vw" />}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/35 to-black/80" />
+            <div className="relative flex flex-col gap-10 px-6 pt-28 pb-8 md:px-14 md:pt-32 md:pb-14">
+              <div className="flex max-w-[620px] flex-col gap-4">
+                <span className="text-xs font-bold tracking-[0.14em]" style={{ color: acento }}>
+                  HOTELES
+                </span>
+                <h2 className="titulo text-4xl leading-[0.95] md:text-6xl">{e.hoteles_titulo || "Dónde dormimos"}</h2>
+                {e.hoteles_texto && <p className="text-[17px] leading-relaxed whitespace-pre-line text-[#E4E6E8]">{e.hoteles_texto}</p>}
+              </div>
+              <div className="-mx-6 flex snap-x gap-4 overflow-x-auto px-6 pb-2 md:-mx-14 md:px-14">
+                {tour.hoteles.map((h) => {
+                  const tarjeta = (
+                    <>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-white/15">{h.foto_url && <Media url={h.foto_url} sizes="300px" />}</div>
+                      <span className="text-[17px] font-bold">{h.nombre}</span>
+                      {(h.ciudad || h.texto) && <span className="text-[13px] text-[#C9CCCF]">{h.ciudad || h.texto}</span>}
+                    </>
+                  );
+                  return h.web_url ? (
+                    <a key={h.id} href={h.web_url} target="_blank" rel="noopener" className="flex w-[260px] shrink-0 snap-start flex-col gap-2.5 md:w-[300px]">
+                      {tarjeta}
+                    </a>
+                  ) : (
+                    <div key={h.id} className="flex w-[260px] shrink-0 snap-start flex-col gap-2.5 md:w-[300px]">
+                      {tarjeta}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* TOUR · EN VÍDEO (YouTube dentro de la página) */}
+        {tour && tour.videos.some((v) => idYouTube(v.url)) && (
+          <section className="flex flex-col gap-[18px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className="titulo text-[30px]">En vídeo</h2>
+              <span className={`text-sm ${suave}`}>Ediciones anteriores · 6TO6TV</span>
+            </div>
+            {(() => {
+              const vids = tour.videos.map((v) => ({ ...v, yt: idYouTube(v.url) })).filter((v) => v.yt);
+              const [principal, ...resto] = vids;
+              return (
+                <>
+                  <a
+                    href={principal.url}
+                    data-youtube={principal.yt!}
+                    aria-label={principal.titulo ?? "Vídeo"}
+                    className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[10px] bg-[#1F2124] text-blanco"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://i.ytimg.com/vi/${principal.yt}/hqdefault.jpg`} alt="" className="absolute inset-0 h-full w-full scale-[1.08] object-cover" />
+                    <span className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/70" />
+                    <span className="relative flex h-20 w-20 items-center justify-center rounded-full md:h-24 md:w-24" style={{ background: acento }}>
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg>
+                    </span>
+                    {principal.titulo && <span className="absolute right-6 bottom-6 left-6 text-xl font-extrabold md:right-8 md:bottom-7 md:left-8 md:text-[26px]">{principal.titulo}</span>}
+                  </a>
+                  {resto.length > 0 && (
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                      {resto.map((v) => (
+                        <div key={v.id} className="flex flex-col gap-2">
+                          <a href={v.url} data-youtube={v.yt!} aria-label={v.titulo ?? "Vídeo"} className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[10px] bg-[#2A2C2F]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={`https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`} alt="" className="absolute inset-0 h-full w-full scale-[1.08] object-cover" />
+                            <svg className="relative" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5l12 7-12 7z" /></svg>
+                          </a>
+                          {v.titulo && <span className="text-[15px] font-bold">{v.titulo}</span>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <VideosYouTube />
+                </>
+              );
+            })()}
+          </section>
+        )}
+
+        {!esTour && (e.recorrido_titulo || e.recorrido_texto) && (
           <section className="relative flex min-h-[560px] items-end overflow-hidden rounded-[10px] bg-[#2A2C2F] px-6 py-10 text-blanco md:min-h-[760px] md:items-center md:px-14 md:py-24">
             {e.recorrido_foto_url && /\.(mp4|webm|mov)$/i.test(e.recorrido_foto_url) ? (
               <video src={e.recorrido_foto_url} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
@@ -244,4 +388,11 @@ export default function PaginaEvento({ params }: { params: Promise<{ slug: strin
       <Pie />
     </>
   );
+}
+
+// Foto o vídeo de fondo (rellena su caja). "contener" para mapas: se ve entero, sin recortar.
+function Media({ url, sizes, contener = false }: { url: string; sizes: string; contener?: boolean }) {
+  const ajuste = contener ? "object-contain" : "object-cover";
+  if (/\.(mp4|webm|mov)$/i.test(url)) return <video src={url} autoPlay muted loop playsInline className={`absolute inset-0 h-full w-full ${ajuste}`} />;
+  return <Image src={url} alt="" fill sizes={sizes} unoptimized={!url.includes(".supabase.co/")} className={ajuste} />;
 }

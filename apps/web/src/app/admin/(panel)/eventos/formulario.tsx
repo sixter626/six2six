@@ -5,6 +5,7 @@ import { useActionState, useState } from "react";
 import { guardarEvento, type EstadoFormulario } from "./acciones";
 import { SubirImagen } from "@/components/admin/subir-imagen";
 import { EditorHighlights, type Highlight } from "./highlights";
+import { EditorLista } from "@/components/admin/editor-lista";
 
 export type EventoFormulario = {
   id?: string;
@@ -28,6 +29,9 @@ export type EventoFormulario = {
   comida_media_url?: string | null;
   salida_texto?: string | null;
   comida_texto?: string | null;
+  hoteles_titulo?: string | null;
+  hoteles_texto?: string | null;
+  hoteles_media_url?: string | null;
   poster_url?: string | null;
   hero_tipo?: string;
   hero_url?: string | null;
@@ -48,6 +52,10 @@ export type ExtrasEvento = {
   cronicas: { id: string; titulo: string; fecha: string }[];
   galeria?: { fotos: number; enWix: number } | null;
   highlights?: Highlight[];
+  cifras?: Record<string, string>[];
+  etapas?: Record<string, string>[];
+  hoteles?: Record<string, string>[];
+  videos?: Record<string, string>[];
 };
 
 const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
@@ -193,6 +201,22 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
         />
       </Bloque>
 
+      {tipo === "tour" && (
+        <Tarjeta titulo="Cifras del tour" ayuda="Los números grandes bajo el texto destacado: 8 países, 3.200 km, 6 días… Hasta 5 en una fila.">
+          <EditorLista
+            nombre="cifras"
+            campos={[
+              { clave: "valor", etiqueta: "Cifra", placeholder: "3.200", ancho: "md:w-32" },
+              { clave: "etiqueta", etiqueta: "Texto", placeholder: "kilómetros" },
+            ]}
+            iniciales={extras?.cifras ?? []}
+            carpeta={carpeta}
+            textoAnadir="Añadir cifra"
+            vacio="Sin cifras. Si no añades ninguna, el bloque no sale."
+          />
+        </Tarjeta>
+      )}
+
       <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Arrastra cada tarjeta para cambiar el orden (o usa las flechas).">
         <EditorHighlights iniciales={extras?.highlights ?? []} carpeta={carpeta} />
       </Tarjeta>
@@ -224,6 +248,67 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
             </div>
           </div>
         </Tarjeta>
+      )}
+
+      {tipo === "tour" && (
+        <>
+          <Tarjeta titulo="El recorrido · etapas" ayuda="Las paradas del tour, día a día. Salen en una línea bajo el mapa (la foto de fondo del recorrido, en Textos de la ficha).">
+            <EditorLista
+              nombre="etapas"
+              campos={[
+                { clave: "dia", etiqueta: "Día", tipo: "numero", placeholder: "1", ancho: "md:w-20" },
+                { clave: "origen", etiqueta: "Desde", placeholder: "Madrid" },
+                { clave: "destino", etiqueta: "Hasta", placeholder: "Burdeos" },
+                { clave: "km", etiqueta: "Km", tipo: "numero", placeholder: "690", ancho: "md:w-24" },
+              ]}
+              iniciales={extras?.etapas ?? []}
+              carpeta={carpeta}
+              textoAnadir="Añadir etapa"
+              vacio="Sin etapas todavía."
+            />
+          </Tarjeta>
+
+          <Tarjeta titulo="Hoteles" ayuda="Card ancha con foto o vídeo de fondo, un título, un texto y la lista de hoteles. Si no hay hoteles, el bloque no sale.">
+            <div className="grid gap-4 md:grid-cols-2">
+              <label className={ETIQ}>
+                Título del bloque
+                <input name="hoteles_titulo" defaultValue={evento.hoteles_titulo ?? ""} placeholder="Dormir en el Atlas" className={CAMPO} />
+              </label>
+              <label className={ETIQ}>
+                Texto
+                <textarea name="hoteles_texto" rows={2} defaultValue={evento.hoteles_texto ?? ""} placeholder="Riads en la medina y kasbahs a pie de montaña…" className={AREA} />
+              </label>
+            </div>
+            <SubirImagen nombre="hoteles_media_url" etiqueta="Foto o vídeo de fondo" valor={evento.hoteles_media_url} carpeta={carpeta} proporcion="16 / 9" aceptar="image/*,video/mp4,video/webm" />
+            <EditorLista
+              nombre="hoteles"
+              campos={[
+                { clave: "foto_url", etiqueta: "Foto", tipo: "media" },
+                { clave: "nombre", etiqueta: "Hotel", placeholder: "Riad Fès" },
+                { clave: "ciudad", etiqueta: "Ciudad", placeholder: "Fez · 2 noches" },
+                { clave: "web_url", etiqueta: "Web (opcional)", placeholder: "https://…" },
+              ]}
+              iniciales={extras?.hoteles ?? []}
+              carpeta={carpeta}
+              textoAnadir="Añadir hotel"
+              vacio="Sin hoteles todavía."
+            />
+          </Tarjeta>
+
+          <Tarjeta titulo="En vídeo" ayuda="Vídeos de YouTube de ediciones anteriores. El primero es el principal; los demás salen debajo como miniaturas.">
+            <EditorLista
+              nombre="videos"
+              campos={[
+                { clave: "url", etiqueta: "Enlace de YouTube", placeholder: "https://www.youtube.com/watch?v=…" },
+                { clave: "titulo", etiqueta: "Título", placeholder: "Europe Tour 2025 · Alpes" },
+              ]}
+              iniciales={extras?.videos ?? []}
+              carpeta={carpeta}
+              textoAnadir="Añadir vídeo"
+              vacio="Sin vídeos todavía."
+            />
+          </Tarjeta>
+        </>
       )}
 
       {tipo === "tour" && (

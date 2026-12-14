@@ -66,6 +66,9 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     comida_media_url: texto(f, "comida_media_url"),
     salida_texto: texto(f, "salida_texto"),
     comida_texto: texto(f, "comida_texto"),
+    hoteles_titulo: texto(f, "hoteles_titulo"),
+    hoteles_texto: texto(f, "hoteles_texto"),
+    hoteles_media_url: texto(f, "hoteles_media_url"),
     video_url: texto(f, "video_url"),
     cronica_post_id: texto(f, "cronica_post_id"),
     publicado: f.get("publicado") === "on",
@@ -107,6 +110,49 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     if (filas.length) {
       const { error: errH } = await supabase.from("evento_highlights").insert(filas);
       if (errH) return { error: `Evento guardado, pero no los highlights: ${errH.message}` };
+    }
+  }
+
+  // Listas del tour (cifras, etapas, hoteles, vídeos): igual que los highlights, se sustituyen enteras
+  const num = (v?: string) => (v && !isNaN(Number(v)) ? Math.round(Number(v)) : null);
+  const LISTAS: { campo: string; tabla: string; nombre: string; fila: (x: Record<string, string>, orden: number) => Record<string, unknown> | null }[] = [
+    { campo: "cifras", tabla: "evento_cifras", nombre: "las cifras", fila: (x, orden) => (x.valor?.trim() ? { valor: x.valor.trim(), etiqueta: (x.etiqueta ?? "").trim(), orden } : null) },
+    {
+      campo: "etapas",
+      tabla: "evento_etapas",
+      nombre: "las etapas",
+      fila: (x, orden) => (x.destino?.trim() ? { dia: num(x.dia) ?? orden + 1, origen: (x.origen ?? "").trim(), destino: x.destino.trim(), km: num(x.km), orden } : null),
+    },
+    {
+      campo: "hoteles",
+      tabla: "evento_hoteles",
+      nombre: "los hoteles",
+      fila: (x, orden) =>
+        x.nombre?.trim()
+          ? { nombre: x.nombre.trim(), ciudad: x.ciudad?.trim() || null, texto: x.texto?.trim() || null, foto_url: x.foto_url || null, web_url: x.web_url?.trim() || null, orden }
+          : null,
+    },
+    {
+      campo: "videos",
+      tabla: "evento_videos",
+      nombre: "los vídeos",
+      fila: (x, orden) =>
+        x.url?.trim() ? { url: x.url.trim(), titulo: x.titulo?.trim() || null, plataforma: /instagram\.com/i.test(x.url) ? "instagram" : "youtube", orden } : null,
+    },
+  ];
+  for (const l of LISTAS) {
+    const crudoL = f.get(l.campo);
+    if (typeof crudoL !== "string") continue;
+    let listaL: Record<string, string>[] = [];
+    try {
+      listaL = JSON.parse(crudoL);
+    } catch {}
+    const filasL = listaL.map((x, i) => l.fila(x, i)).filter(Boolean).map((x) => ({ ...x, evento_id: data.id }));
+    const { error: eB } = await supabase.from(l.tabla).delete().eq("evento_id", data.id);
+    if (eB) return { error: `Evento guardado, pero no ${l.nombre}: ${eB.message}` };
+    if (filasL.length) {
+      const { error: eI } = await supabase.from(l.tabla).insert(filasL);
+      if (eI) return { error: `Evento guardado, pero no ${l.nombre}: ${eI.message}` };
     }
   }
 
