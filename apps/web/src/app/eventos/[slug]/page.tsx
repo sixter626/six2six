@@ -151,7 +151,7 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
               {
                 titulo: "Si es la primera vez que participas",
                 pasos: [
-                  ["Solicita plaza", "Rellena la solicitud de admisión. El equipo la revisa y te contacta."],
+                  ["Solicita tu Alta", "Rellena la solicitud de admisión. El equipo la revisa y te contacta."],
                   ["Activa tu Membership Anual", "Si se aprueba, recibes la invitación a la app y activas tu Membership Anual."],
                   ["Inscríbete desde la app", "Elige tu tarifa y paga el ticket del evento. Recibirás la factura, el roadbook y el grupo del evento."],
                 ],
