@@ -14,13 +14,11 @@ export type EventoLista = {
   foto: string | null;
 };
 
-// Escritorio: los 5 filtros del canvas. Móvil: solo Todos, Rutas y Tours.
-const FILTROS: [string, string, boolean][] = [
-  ["todos", "Todos", true],
-  ["ruta", "Rutas", true],
-  ["tour", "Tours", true],
-  ["trackday", "Trackdays", false],
-  ["gala", "Galas", false],
+// Filtros rápidos: Todos, Rutas y Tours.
+const FILTROS: [string, string][] = [
+  ["todos", "Todos"],
+  ["ruta", "Rutas"],
+  ["tour", "Tours"],
 ];
 const POR_PAGINA = 15;
 const cuenta = (n: number) => `${n} ${n === 1 ? "evento" : "eventos"}`;
@@ -57,9 +55,8 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
       <section className="sticky top-0 z-10 border-b border-white/[0.14] bg-negro">
         <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4 px-5 py-[18px] md:px-10">
           <div className="flex flex-wrap items-center gap-5">
-            <h2 className="titulo text-[22px] md:text-[30px]">Eventos</h2>
             <div role="group" aria-label="Tipo de evento" className="flex flex-wrap gap-2">
-              {FILTROS.map(([id, label, enMovil]) => {
+              {FILTROS.map(([id, label]) => {
                 const activo = tipo === id;
                 return (
                   <button
@@ -70,7 +67,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
                       setTipo(id);
                       setVisibles(POR_PAGINA);
                     }}
-                    className={`${enMovil ? "inline-flex" : "hidden md:inline-flex"} h-11 cursor-pointer items-center rounded-full border-[1.5px] px-[18px] text-sm font-bold ${
+                    className={`inline-flex h-11 cursor-pointer items-center rounded-full border-[1.5px] px-[18px] text-sm font-bold ${
                       activo ? "border-blanco bg-blanco text-negro" : "border-white/25 bg-transparent text-blanco"
                     }`}
                   >
@@ -121,7 +118,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
         <section className="mt-14 border-t border-white/[0.14] bg-[#141517] md:mt-[88px]">
           <div className="flex flex-col gap-6 px-5 pt-8 pb-12 md:px-10 md:pt-14 md:pb-[72px]">
             <div className="flex items-baseline gap-3">
-              <h2 className="titulo text-[26px] text-gris">Eventos pasados</h2>
+              <h2 className="titulo text-[26px]">Eventos pasados</h2>
               <span className="text-sm text-gris">{cuenta(pas.length)}</span>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-5">
