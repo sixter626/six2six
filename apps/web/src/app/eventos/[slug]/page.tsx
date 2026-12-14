@@ -7,13 +7,15 @@ import { Hero } from "@/components/web/hero";
 import { TarjetaEvento } from "@/components/web/tarjeta-evento";
 import Image from "next/image";
 import { eventoPorSlug, eventosWeb, etiquetaTipo, highlightsDe } from "@/lib/eventos";
+import { ajustesHome } from "@/lib/home";
 import { fechaEvento, horaEvento, mesEvento } from "@/lib/fechas";
 
 async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [e, { proximos, pasados }] = await Promise.all([eventoPorSlug(slug), eventosWeb()]);
   if (!e) notFound();
-  const highlights = await highlightsDe(e.id);
+  const [highlights, ajustes] = await Promise.all([highlightsDe(e.id), ajustesHome()]);
+  const app = { ios: ajustes.app?.ios || "/membership", android: ajustes.app?.android || "/membership" };
 
   const esTour = e.tipo === "tour";
   const fondo = esTour ? e.estilo?.color_fondo ?? "#0B0B0C" : "#FFFFFF";
@@ -139,35 +141,63 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
 
         {/* CÓMO INSCRIBIRSE · mismo bloque en todas las rutas y tours */}
         {!esPasado && (
-          <section className={`flex flex-col gap-8 rounded-[10px] bg-[#1A1B1D] px-6 py-10 text-blanco md:px-12 md:py-14 ${oscuro ? "border border-white/15" : ""}`}>
+          <section className={`flex flex-col gap-10 rounded-[10px] bg-[#1A1B1D] px-6 py-10 text-blanco md:px-12 md:py-14 ${oscuro ? "border border-white/15" : ""}`}>
             <div className="flex flex-col gap-3">
               <span className="text-xs font-bold tracking-[0.16em] text-gris">INSCRIPCIÓN</span>
               <h2 className="titulo text-3xl md:text-[40px]">Cómo inscribirse</h2>
-              <p className="max-w-[720px] text-base leading-relaxed text-[#C4C7CA] md:text-[17px]">
-                Los eventos son exclusivos para Miembros. Primero se solicita el alta en la comunidad y, una vez dentro, la plaza se reserva desde la app.
-              </p>
+              <p className="max-w-[720px] text-base leading-relaxed text-[#C4C7CA] md:text-[17px]">Los eventos son exclusivos para Miembros.</p>
             </div>
-            <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
-              {[
-                ["Solicita plaza", "Rellena la solicitud de admisión. El equipo la revisa y te contacta."],
-                ["Activa tu Membership Anual", "Si se aprueba, recibes la invitación a la app y activas tu Membership Anual."],
-                ["Inscríbete desde la app", "Elige tu tarifa y paga el ticket del evento. Recibirás la factura, el roadbook y el grupo del evento."],
-              ].map(([t, d], i) => (
-                <li key={t} className="flex flex-col gap-3 border-t border-white/15 pt-5">
-                  <span className="titulo text-[32px] leading-none" style={{ color: acento }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-lg font-bold">{t}</span>
-                  <span className="text-[15px] leading-relaxed text-[#C4C7CA]">{d}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/admision" className="rounded-full px-7 py-3.5 text-[15px] font-bold text-blanco" style={{ background: acento }}>
-                Solicitar plaza
-              </Link>
-              <span className="text-sm text-gris">¿Ya eres Miembro? Inscríbete desde la app.</span>
-            </div>
+            {[
+              {
+                titulo: "Si es la primera vez que participas",
+                pasos: [
+                  ["Solicita plaza", "Rellena la solicitud de admisión. El equipo la revisa y te contacta."],
+                  ["Activa tu Membership Anual", "Si se aprueba, recibes la invitación a la app y activas tu Membership Anual."],
+                  ["Inscríbete desde la app", "Elige tu tarifa y paga el ticket del evento. Recibirás la factura, el roadbook y el grupo del evento."],
+                ],
+                pie: (
+                  <Link href="/admision" className="self-start rounded-full px-7 py-3.5 text-[15px] font-bold text-blanco" style={{ background: acento }}>
+                    Solicitar plaza
+                  </Link>
+                ),
+              },
+              {
+                titulo: "Si ya eres Miembro",
+                pasos: [
+                  ["Descarga la app", "Entra con el email con el que te diste de alta."],
+                  ["Membership Anual activa", "Comprueba en la app que tu Membership Anual está al día."],
+                  ["Reserva tu plaza", "Abre el evento en la app, pulsa Inscríbete y paga el ticket."],
+                ],
+                pie: (
+                  <div className="flex flex-wrap gap-3">
+                    <a href={app.ios} target="_blank" rel="noopener" aria-label="Descargar en el App Store">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/tiendas/app-store.png" alt="Descargar en el App Store" className="h-11 w-auto" />
+                    </a>
+                    <a href={app.android} target="_blank" rel="noopener" aria-label="Disponible en Google Play">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/tiendas/google-play.png" alt="Disponible en Google Play" className="h-11 w-auto" />
+                    </a>
+                  </div>
+                ),
+              },
+            ].map((parte) => (
+              <div key={parte.titulo} className="flex flex-col gap-6 border-t border-white/15 pt-8">
+                <h3 className="text-xl font-bold md:text-2xl">{parte.titulo}</h3>
+                <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
+                  {parte.pasos.map(([t, d], n) => (
+                    <li key={t} className="flex flex-col gap-2.5">
+                      <span className="titulo text-[28px] leading-none" style={{ color: acento }}>
+                        {String(n + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-lg font-bold">{t}</span>
+                      <span className="text-[15px] leading-relaxed text-[#C4C7CA]">{d}</span>
+                    </li>
+                  ))}
+                </ol>
+                {parte.pie}
+              </div>
+            ))}
           </section>
         )}
 
