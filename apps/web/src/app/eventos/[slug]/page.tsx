@@ -139,6 +139,36 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
           </section>
         )}
 
+        {ediciones.length > 0 && (
+          <section className="flex flex-col gap-6">
+            <h2 className="titulo text-3xl">Ediciones anteriores</h2>
+            {/* Escritorio: una fila de 6. Móvil: deslizar en horizontal */}
+            <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 md:pb-0">
+              {ediciones.map((p) => (
+                <div key={p.id} className="w-[44vw] max-w-[220px] shrink-0 snap-start md:w-auto md:max-w-none">
+                  <TarjetaEvento e={p} pasado oscuro={oscuro} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {mas.length > 0 && (
+          <section className="flex flex-col gap-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="titulo text-3xl">Más eventos</h2>
+              <Link href="/eventos" className="font-bold" style={{ color: oscuro ? "#FFFFFF" : "#008549" }}>
+                Ver eventos
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-5">
+              {mas.map((p) => (
+                <TarjetaEvento key={p.id} e={p} oscuro={oscuro} />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* CÓMO INSCRIBIRSE · mismo bloque en todas las rutas y tours */}
         {!esPasado && (
           <section className={`flex flex-col gap-10 rounded-[10px] bg-[#1A1B1D] px-6 py-10 text-blanco md:px-12 md:py-14 ${oscuro ? "border border-white/15" : ""}`}>
@@ -198,36 +228,6 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
                 {parte.pie}
               </div>
             ))}
-          </section>
-        )}
-
-        {ediciones.length > 0 && (
-          <section className="flex flex-col gap-6">
-            <h2 className="titulo text-3xl">Ediciones anteriores</h2>
-            {/* Escritorio: una fila de 6. Móvil: deslizar en horizontal */}
-            <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 md:pb-0">
-              {ediciones.map((p) => (
-                <div key={p.id} className="w-[44vw] max-w-[220px] shrink-0 snap-start md:w-auto md:max-w-none">
-                  <TarjetaEvento e={p} pasado oscuro={oscuro} />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {mas.length > 0 && (
-          <section className="flex flex-col gap-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="titulo text-3xl">Más eventos</h2>
-              <Link href="/eventos" className="font-bold" style={{ color: oscuro ? "#FFFFFF" : "#008549" }}>
-                Ver eventos
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-5">
-              {mas.map((p) => (
-                <TarjetaEvento key={p.id} e={p} oscuro={oscuro} />
-              ))}
-            </div>
           </section>
         )}
       </main>
