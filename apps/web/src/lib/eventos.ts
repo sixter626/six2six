@@ -86,3 +86,10 @@ export async function highlightsDe(eventoId: string): Promise<HighlightEvento[]>
     .order("orden");
   return (data ?? []) as HighlightEvento[];
 }
+
+// Enlace "Europe Tour" del menú (Home y resto de páginas): el próximo Europe Tour o, si no hay, los tours.
+export async function enlaceEuropeTour(): Promise<string> {
+  const { proximos } = await eventosWeb();
+  const et = proximos.find((e) => e.serie === "et" || e.serie === "europe-tour" || /^europe tour/i.test(e.titulo));
+  return et ? `/eventos/${et.slug}` : "/eventos?tipo=tour";
+}

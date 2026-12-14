@@ -583,7 +583,7 @@ export function HomeMovil({ d }: { d: any }) {
                 Eventos
               </span>
               <a href="/eventos" style={{ color: "#E4E6E8", textDecoration: "none" }}>
-                Calendario
+                Eventos
               </a>
               <a href={d.hrefEuropeTour} style={{ color: "#E4E6E8", textDecoration: "none" }}>
                 Europe Tour

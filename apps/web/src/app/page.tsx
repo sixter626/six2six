@@ -1,6 +1,6 @@
 import { HomeEscritorio } from "@/vistas/home-escritorio";
 import { HomeMovil } from "@/vistas/home-movil";
-import { eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
+import { eventosWeb, etiquetaTipo, type Evento, enlaceEuropeTour } from "@/lib/eventos";
 import { postsWeb, sponsorsWeb, CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento, mesEvento } from "@/lib/fechas";
 import { ajustesHome, colorCapa, cssFuente, urlFuente } from "@/lib/home";
@@ -34,7 +34,6 @@ export default async function Home() {
   const h =
     ah.origen === "propio" ? undefined : ah.origen === "evento" ? todos.find((e) => e.id === ah.evento_id) : (tours[0] ?? proximos[0]);
   const o = (v: string | undefined | null) => (v && v.trim() ? v.trim() : null); // texto escrito en el panel
-  const europeTour = proximos.find((e) => e.serie === "europe-tour");
   const main = sponsors.find((s) => s.nivel === "main");
   const otros = sponsors.filter((s) => s.nivel !== "main").map((s) => ({ nombre: s.nombre, logo: s.logo_url }));
   // Eventos recientes: los elegidos en el panel, o los últimos celebrados
@@ -55,7 +54,7 @@ export default async function Home() {
       foto: o(ajustes.sixter?.foto),
       posicion: ajustes.sixter?.posicion === "top" ? "center top" : ajustes.sixter?.posicion === "bottom" ? "center bottom" : "center",
     },
-    hrefEuropeTour: europeTour ? `/eventos/${europeTour.slug}` : "/eventos?tipo=tour",
+    hrefEuropeTour: await enlaceEuropeTour(),
     hero: {
       ...(h
         ? {
