@@ -76,10 +76,10 @@ export function HomeMovil({ d }: { d: any }) {
       <section aria-label="Sponsors" style={{ padding: "28px 20px 0" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", background: "#FFFFFF", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-            <div style={{ width: "220px", height: "72px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
+            <div style={{ width: "260px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
             </div>
-            <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
+            <span style={{ display: "none", fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
               MAIN SPONSOR
             </span>
           </div>
@@ -87,7 +87,7 @@ export function HomeMovil({ d }: { d: any }) {
             <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
               {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
-                  <div style={{ flex: "0 0 140px", height: "72px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
+                  <div style={{ flex: "0 0 170px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
                     {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
                   </div>
                 </Fragment>
@@ -520,10 +520,10 @@ export function HomeMovil({ d }: { d: any }) {
       <section aria-label="Sponsors" style={{ padding: "8px 20px 40px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", background: "#FFFFFF", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-            <div style={{ width: "220px", height: "72px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
+            <div style={{ width: "260px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
             </div>
-            <span style={{ fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
+            <span style={{ display: "none", fontSize: "10px", fontWeight: "700", letterSpacing: "0.16em", color: "#9AA0A6" }}>
               MAIN SPONSOR
             </span>
           </div>
@@ -531,7 +531,7 @@ export function HomeMovil({ d }: { d: any }) {
             <div className="marquesina" style={{ display: "flex", gap: "12px", width: "max-content" }}>
               {(d.logosMarquesina ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
-                  <div style={{ flex: "0 0 140px", height: "72px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
+                  <div style={{ flex: "0 0 170px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "600", color: "#9AA0A6" }}>
                     {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
                   </div>
                 </Fragment>
