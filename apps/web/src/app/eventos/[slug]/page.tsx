@@ -30,7 +30,8 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         e.distancia_km && ["Distancia", `${e.distancia_km} km`],
       ].filter(Boolean) as string[][]);
   const ediciones = e.serie ? pasados.filter((p) => p.serie === e.serie && p.id !== e.id) : [];
-  const mas = proximos.filter((p) => p.id !== e.id && (esTour ? p.tipo === "tour" : p.tipo !== "tour")).slice(0, 4);
+  // Más eventos: los próximos, rutas y tours juntos, por fecha
+  const mas = proximos.filter((p) => p.id !== e.id).slice(0, 5);
   const esPasado = pasados.some((p) => p.id === e.id);
 
   return (
@@ -125,12 +126,12 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         {mas.length > 0 && (
           <section className="flex flex-col gap-6">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="titulo text-3xl">{esTour ? "Más tours" : "Más eventos"}</h2>
+              <h2 className="titulo text-3xl">Más eventos</h2>
               <Link href="/eventos" className="font-bold" style={{ color: oscuro ? "#FFFFFF" : "#008549" }}>
                 Ver eventos
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-5">
               {mas.map((p) => (
                 <TarjetaEvento key={p.id} e={p} oscuro={oscuro} />
               ))}
