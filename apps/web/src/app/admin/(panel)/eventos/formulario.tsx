@@ -47,17 +47,32 @@ const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline
 const AREA = "w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro";
 const ETIQ = "flex flex-col gap-1.5 text-[13px] font-semibold";
 
+const HORAS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+const MINUTOS = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, "0"));
+
 // Fecha y hora por separado: la hora viene puesta (inicio 9:00, fin 18:00) y se puede cambiar.
 function FechaHora({ nombre, etiqueta, valor, horaPorDefecto, obligatorio = false }: { nombre: string; etiqueta: string; valor?: string; horaPorDefecto: string; obligatorio?: boolean }) {
   const [fecha, setFecha] = useState(valor ? valor.slice(0, 10) : "");
   const [hora, setHora] = useState(valor ? valor.slice(11, 16) : horaPorDefecto);
+  const hh = hora.slice(0, 2);
+  // Minutos de 5 en 5; una hora antigua que no encaje se redondea hacia abajo
+  const mm = String(Math.floor(Number(hora.slice(3, 5)) / 5) * 5).padStart(2, "0");
   return (
     <div className={ETIQ}>
       <span>{etiqueta}</span>
-      <input type="hidden" name={nombre} value={fecha ? `${fecha}T${hora || horaPorDefecto}` : ""} />
+      <input type="hidden" name={nombre} value={fecha ? `${fecha}T${hh}:${mm}` : ""} />
       <div className="flex gap-2">
         <input type="date" aria-label={`${etiqueta.replace(" *", "")}: fecha`} required={obligatorio} value={fecha} onChange={(e) => setFecha(e.target.value)} className={CAMPO} />
-        <input type="time" aria-label={`${etiqueta.replace(" *", "")}: hora`} value={hora} onChange={(e) => setHora(e.target.value)} className={`${CAMPO} !w-28 shrink-0`} />
+        <select aria-label={`${etiqueta.replace(" *", "")}: hora`} value={hh} onChange={(e) => setHora(`${e.target.value}:${mm}`)} className={`${CAMPO} !w-[72px] shrink-0`}>
+          {HORAS.map((h) => (
+            <option key={h} value={h}>{h}</option>
+          ))}
+        </select>
+        <select aria-label={`${etiqueta.replace(" *", "")}: minutos`} value={mm} onChange={(e) => setHora(`${hh}:${e.target.value}`)} className={`${CAMPO} !w-[72px] shrink-0`}>
+          {MINUTOS.map((m) => (
+            <option key={m} value={m}>{m}</option>
+          ))}
+        </select>
       </div>
     </div>
   );
