@@ -29,8 +29,8 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         ["Hora", horaEvento(e.fecha_inicio)],
         e.distancia_km && ["Distancia", `${e.distancia_km} km`],
       ].filter(Boolean) as string[][]);
-  // Ediciones anteriores: las 5 más recientes de la misma serie
-  const ediciones = e.serie ? pasados.filter((p) => p.serie === e.serie && p.id !== e.id).slice(0, 5) : [];
+  // Ediciones anteriores: las 6 más recientes de la misma serie
+  const ediciones = e.serie ? pasados.filter((p) => p.serie === e.serie && p.id !== e.id).slice(0, 6) : [];
   // Más eventos: los próximos, rutas y tours juntos, por fecha
   const mas = proximos.filter((p) => p.id !== e.id).slice(0, 5);
   const esPasado = pasados.some((p) => p.id === e.id);
@@ -140,9 +140,12 @@ async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
         {ediciones.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="titulo text-3xl">Ediciones anteriores</h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-5">
+            {/* Escritorio: una fila de 6. Móvil: deslizar en horizontal */}
+            <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 md:pb-0">
               {ediciones.map((p) => (
-                <TarjetaEvento key={p.id} e={p} pasado oscuro={oscuro} />
+                <div key={p.id} className="w-[44vw] max-w-[220px] shrink-0 snap-start md:w-auto md:max-w-none">
+                  <TarjetaEvento e={p} pasado oscuro={oscuro} />
+                </div>
               ))}
             </div>
           </section>
