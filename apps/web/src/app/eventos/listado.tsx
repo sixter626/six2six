@@ -20,7 +20,7 @@ const FILTROS: [string, string][] = [
   ["ruta", "Rutas"],
   ["tour", "Tours"],
 ];
-const POR_PAGINA = 15;
+const POR_PAGINA = 18;
 const cuenta = (n: number) => `${n} ${n === 1 ? "evento" : "eventos"}`;
 
 function Foto({ src, nombre }: { src: string | null; nombre: string }) {
@@ -121,7 +121,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
               <h2 className="titulo text-[26px]">Eventos pasados</h2>
               <span className="text-sm text-gris">{cuenta(pas.length)}</span>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-6">
               {pas.slice(0, visibles).map((e) => (
                 <div key={e.id} className="flex flex-col gap-3">
                   <Link href={`/eventos/${e.slug}`} aria-label={e.nombre} className="group relative block aspect-[3/4] overflow-hidden rounded-[10px] bg-[#1F2124]">
