@@ -153,7 +153,7 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
         </label>
       </Bloque>
 
-      <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Usa las flechas para cambiar el orden.">
+      <Tarjeta titulo="Highlights" ayuda="Tarjetas verticales (3:4) que se deslizan en horizontal en la ficha. Foto, etiqueta corta (CARRETERA, BODEGA…) y título. Arrastra cada tarjeta para cambiar el orden (o usa las flechas).">
         <EditorHighlights iniciales={extras?.highlights ?? []} carpeta={carpeta} />
       </Tarjeta>
 

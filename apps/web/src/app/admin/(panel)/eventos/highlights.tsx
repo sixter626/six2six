@@ -14,6 +14,20 @@ export function EditorHighlights({ iniciales, carpeta }: { iniciales: Highlight[
   const [lista, setLista] = useState<Highlight[]>(iniciales);
   const [subiendo, setSubiendo] = useState<number | null>(null);
   const [error, setError] = useState("");
+  // Arrastrar y soltar para reordenar
+  const [arrastrando, setArrastrando] = useState<number | null>(null);
+  const [sobre, setSobre] = useState<number | null>(null);
+  const soltar = (destino: number) => {
+    if (arrastrando !== null && arrastrando !== destino)
+      setLista((l) => {
+        const n = [...l];
+        const [h] = n.splice(arrastrando, 1);
+        n.splice(destino, 0, h);
+        return n;
+      });
+    setArrastrando(null);
+    setSobre(null);
+  };
 
   const cambiar = (i: number, campo: keyof Highlight, valor: string) =>
     setLista((l) => l.map((h, j) => (j === i ? { ...h, [campo]: valor } : h)));
@@ -43,7 +57,36 @@ export function EditorHighlights({ iniciales, carpeta }: { iniciales: Highlight[
       <input type="hidden" name="highlights" value={JSON.stringify(lista.filter((h) => h.titulo.trim() || h.foto_url))} />
       {lista.length === 0 && <p className="text-[13px] text-gris-oscuro">Todavía no hay highlights. Si no añades ninguno, el bloque no sale en la ficha.</p>}
       {lista.map((h, i) => (
-        <div key={i} className="flex flex-wrap gap-4 border-b border-linea pb-4 last:border-0">
+        <div
+          key={i}
+          draggable
+          onDragStart={(e) => {
+            setArrastrando(i);
+            e.dataTransfer.effectAllowed = "move";
+          }}
+          onDragOver={(e) => {
+            e.preventDefault();
+            if (sobre !== i) setSobre(i);
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            soltar(i);
+          }}
+          onDragEnd={() => {
+            setArrastrando(null);
+            setSobre(null);
+          }}
+          className={`flex flex-wrap gap-4 rounded-[5px] border-b border-linea p-2 pb-4 last:border-0 ${arrastrando === i ? "opacity-40" : ""} ${
+            sobre === i && arrastrando !== null && arrastrando !== i ? "bg-superficie outline-2 outline-dashed outline-negro/30" : ""
+          }`}
+        >
+          <span aria-hidden="true" title="Arrastra para cambiar el orden" className="flex w-5 cursor-grab items-start justify-center pt-1 text-gris-oscuro active:cursor-grabbing">
+            <svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor">
+              <circle cx="4" cy="4" r="1.6" /><circle cx="10" cy="4" r="1.6" />
+              <circle cx="4" cy="10" r="1.6" /><circle cx="10" cy="10" r="1.6" />
+              <circle cx="4" cy="16" r="1.6" /><circle cx="10" cy="16" r="1.6" />
+            </svg>
+          </span>
           <div className="flex w-24 flex-col gap-2">
             <div className="relative aspect-[3/4] w-24 overflow-hidden rounded-[5px] bg-superficie">
               {h.foto_url ? (
