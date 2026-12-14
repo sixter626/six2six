@@ -17,6 +17,7 @@ export function EditorHighlights({ iniciales, carpeta }: { iniciales: Highlight[
   // Arrastrar y soltar para reordenar
   const [arrastrando, setArrastrando] = useState<number | null>(null);
   const [sobre, setSobre] = useState<number | null>(null);
+  const [agarre, setAgarre] = useState<number | null>(null); // solo se arrastra desde el asa
   const soltar = (destino: number) => {
     if (arrastrando !== null && arrastrando !== destino)
       setLista((l) => {
@@ -59,7 +60,7 @@ export function EditorHighlights({ iniciales, carpeta }: { iniciales: Highlight[
       {lista.map((h, i) => (
         <div
           key={i}
-          draggable
+          draggable={agarre === i}
           onDragStart={(e) => {
             setArrastrando(i);
             e.dataTransfer.effectAllowed = "move";
@@ -75,12 +76,13 @@ export function EditorHighlights({ iniciales, carpeta }: { iniciales: Highlight[
           onDragEnd={() => {
             setArrastrando(null);
             setSobre(null);
+            setAgarre(null);
           }}
           className={`flex flex-wrap gap-4 rounded-[5px] border-b border-linea p-2 pb-4 last:border-0 ${arrastrando === i ? "opacity-40" : ""} ${
             sobre === i && arrastrando !== null && arrastrando !== i ? "bg-superficie outline-2 outline-dashed outline-negro/30" : ""
           }`}
         >
-          <span aria-hidden="true" title="Arrastra para cambiar el orden" className="flex w-5 cursor-grab items-start justify-center pt-1 text-gris-oscuro active:cursor-grabbing">
+          <span aria-hidden="true" title="Arrastra para cambiar el orden" onMouseDown={() => setAgarre(i)} onMouseUp={() => setAgarre(null)} className="flex w-5 cursor-grab items-start justify-center pt-1 text-gris-oscuro active:cursor-grabbing">
             <svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor">
               <circle cx="4" cy="4" r="1.6" /><circle cx="10" cy="4" r="1.6" />
               <circle cx="4" cy="10" r="1.6" /><circle cx="10" cy="10" r="1.6" />
