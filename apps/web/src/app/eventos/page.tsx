@@ -1,61 +1,94 @@
 import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Cabecera } from "@/components/web/cabecera";
 import { Pie } from "@/components/web/pie";
-import { TarjetaEvento } from "@/components/web/tarjeta-evento";
-import { eventosWeb, type Evento } from "@/lib/eventos";
-import { FiltroEventos } from "./filtro";
+import { eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
+import { fechaEvento, mesEvento } from "@/lib/fechas";
+import { ListadoEventos, type EventoLista } from "./listado";
 
+// Página "Eventos": fiel al canvas "SIX2SIX — Web pública" (Calendario / CalendarioMovil).
 export const metadata = { title: "Eventos · SIX2SIX" };
 
-function Rejilla({ lista, pasado = false }: { lista: Evento[]; pasado?: boolean }) {
-  if (lista.length === 0) return <p className="text-gris-oscuro">No hay eventos en esta categoría todavía.</p>;
+const DIA = 24 * 60 * 60 * 1000;
+const fotoDestacada = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null);
+
+function aLista(e: Evento, pasado: boolean): EventoLista {
+  return {
+    id: e.id,
+    slug: e.slug,
+    nombre: e.titulo,
+    tipo: e.tipo,
+    etiqueta: etiquetaTipo(e.tipo).toUpperCase(),
+    fecha: fechaEvento(e.fecha_inicio, e.fecha_fin),
+    // Próximos: el póster vertical. Pasados: siempre la foto destacada, a todo color.
+    foto: pasado ? (fotoDestacada(e) ?? e.poster_url) : (e.poster_url ?? fotoDestacada(e)),
+  };
+}
+
+// Hero: el próximo tour; si no hay, el próximo evento.
+function Hero({ e }: { e: Evento | undefined }) {
+  if (!e) {
+    return (
+      <section className="relative flex h-[420px] items-end bg-negro md:h-[520px]">
+        <Cabecera />
+        <div className="w-full px-5 pb-10 md:px-10 md:pb-16">
+          <h1 className="titulo text-[34px] leading-[0.9] md:text-[88px]">Eventos</h1>
+        </div>
+      </section>
+    );
+  }
+  const foto = fotoDestacada(e) ?? e.poster_url;
+  const dias = e.fecha_fin ? Math.round((new Date(e.fecha_fin).getTime() - new Date(e.fecha_inicio).getTime()) / DIA) + 1 : 1;
+  const sello = { tour: "PRÓXIMO TOUR", ruta: "PRÓXIMA RUTA", trackday: "PRÓXIMO TRACKDAY", gala: "PRÓXIMA GALA" }[e.tipo as string] ?? "PRÓXIMO EVENTO";
+  const meta = [mesEvento(e.fecha_inicio), dias > 1 ? `${dias} días` : null, e.subtitulo ?? e.lugar_salida].filter(Boolean).join(" · ");
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
-      {lista.map((e) => (
-        <TarjetaEvento key={e.id} e={e} pasado={pasado} />
-      ))}
-    </div>
+    <section className="relative flex h-[640px] items-end overflow-hidden bg-[#1F2124] text-blanco">
+      {foto && (
+        <Image src={foto} alt="" fill priority sizes="100vw" unoptimized={!foto.includes(".supabase.co/")} className="object-cover" />
+      )}
+      <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-b from-black/0 to-black/80" />
+      <Cabecera />
+      <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-10 md:px-10 md:pb-16">
+        <div className="flex max-w-[760px] flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full bg-verde px-3 py-1.5 text-xs font-bold tracking-[0.14em]">{sello}</span>
+            <span className="text-sm font-semibold text-[#D7DADD]">{meta}</span>
+          </div>
+          <h1 className="titulo text-[34px] leading-[0.9] md:text-[88px]">{e.titulo}</h1>
+        </div>
+        <Link
+          href={`/eventos/${e.slug}`}
+          className="flex h-[52px] items-center rounded-full bg-blanco px-7 text-[15px] font-bold text-negro"
+        >
+          Ver evento
+        </Link>
+      </div>
+    </section>
   );
 }
 
-async function Listado({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
+async function Contenido({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
   const [{ tipo }, { proximos, pasados }] = await Promise.all([searchParams, eventosWeb()]);
-  const panel = (t: string) => {
-    const f = (l: Evento[]) => (t === "todos" ? l : l.filter((e) => e.tipo === t));
-    return (
-      <div className="flex flex-col gap-16">
-        <section className="flex flex-col gap-6">
-          <h2 className="titulo text-2xl md:text-3xl">Próximos</h2>
-          <Rejilla lista={f(proximos)} />
-        </section>
-        {f(pasados).length > 0 && (
-          <section className="flex flex-col gap-6 border-t border-linea pt-12">
-            <h2 className="titulo text-2xl text-gris-oscuro md:text-3xl">Eventos pasados</h2>
-            <Rejilla lista={f(pasados)} pasado />
-          </section>
-        )}
-      </div>
-    );
-  };
-  return <FiltroEventos inicial={tipo ?? "todos"} paneles={{ todos: panel("todos"), ruta: panel("ruta"), tour: panel("tour") }} />;
+  return (
+    <ListadoEventos
+      inicial={tipo ?? "todos"}
+      proximos={proximos.map((e) => aLista(e, false))}
+      pasados={pasados.map((e) => aLista(e, true))}
+    />
+  );
 }
 
-export default function Eventos({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
+export default async function Eventos({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
+  const { proximos } = await eventosWeb();
+  const destacado = proximos.find((e) => e.tipo === "tour") ?? proximos[0];
   return (
-    <>
-      <div className="bg-negro text-blanco">
-        <Cabecera solida />
-        <div className="px-5 pb-14 pt-10 md:px-12 md:pb-20 md:pt-16">
-          <h1 className="titulo text-5xl md:text-[88px]">Eventos</h1>
-          <p className="mt-4 max-w-xl text-lg text-gris">Rutas, tours y encuentros de la temporada. Las plazas son limitadas.</p>
-        </div>
-      </div>
-      <main className="mx-auto max-w-[1440px] px-5 py-14 md:px-12">
-        <Suspense fallback={<p className="text-gris-oscuro">Cargando eventos…</p>}>
-          <Listado searchParams={searchParams} />
-        </Suspense>
-      </main>
+    <div className="min-h-screen bg-negro text-blanco">
+      <Hero e={destacado} />
+      <Suspense fallback={<p className="px-5 py-10 text-gris md:px-10">Cargando eventos…</p>}>
+        <Contenido searchParams={searchParams} />
+      </Suspense>
       <Pie />
-    </>
+    </div>
   );
 }
