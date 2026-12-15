@@ -6,19 +6,44 @@ const MENU = [
   { href: "/news", label: "News" },
   { href: "/#shop", label: "Shop" },
 ];
-const SOBRE = [
+export const SOBRE = [
   { href: "/que-es-6to6", label: "Qué es 6to6", texto: "La Comunidad del Automóvil Deportivo." },
   { href: "/historia", label: "Historia", texto: "20 años y 15 Europe Tours, edición a edición." },
-  { href: "/la-esencia-europe-tour", label: "La esencia de Europe Tour", texto: "Llegar antes no es lo que cuenta." },
   { href: "/sponsors", label: "Sponsors y Partners", texto: "Las marcas que nos acompañan." },
 ];
+// Europe Tour: la próxima edición se calcula (enlaceEuropeTour); las otras dos son páginas fijas
+export const EUROPE_TOUR = (proxima: string) => [
+  { href: proxima, label: "Próxima edición", texto: "La siguiente salida del Europe Tour." },
+  { href: "/europe-tour/que-es-et", label: "Qué es ET", texto: "Llegar antes no es lo que cuenta." },
+  { href: "/europe-tour/ediciones-pasadas", label: "Ediciones pasadas", texto: "Todas las ediciones, año a año." },
+];
+
+function Desplegable({ titulo, items, ancho }: { titulo: string; items: { href: string; label: string; texto: string }[]; ancho: string }) {
+  return (
+    <details className="group relative">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 hover:opacity-90">
+        {titulo}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition group-open:rotate-180">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </summary>
+      <div className={`absolute left-1/2 top-9 z-30 grid -translate-x-1/2 gap-px bg-white/10 shadow-2xl ${ancho}`}>
+        {items.map((s) => (
+          <Link key={s.label} href={s.href} className="flex flex-col gap-1 bg-negro p-5 hover:bg-superficie-oscura">
+            <span className="font-bold">{s.label}</span>
+            <span className="text-sm font-normal text-gris">{s.texto}</span>
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 // Cabecera sobre el hero (transparente) o sólida en páginas sin hero.
 // Mismas medidas que la cabecera de la Home (canvas): escritorio 22px 40px, logo 28px,
 // menú a 14px con 28px de separación y botón verde de 44px; móvil 16px 20px, logo 24px y hamburguesa a /menu.
 export async function Cabecera({ solida = false }: { solida?: boolean }) {
   const europeTour = await enlaceEuropeTour();
-  const menu = [MENU[0], { href: europeTour, label: "Europe Tour" }, ...MENU.slice(1)];
   return (
     <header className={`${solida ? "relative bg-negro" : "absolute inset-x-0 top-0 z-20"} text-blanco`}>
       <div className="flex flex-wrap items-center justify-between gap-5 px-5 py-4 md:px-10 md:py-[22px]">
@@ -27,28 +52,12 @@ export async function Cabecera({ solida = false }: { solida?: boolean }) {
           <img src="/marca/six2six-horizontal-blanco.svg" alt="SIX2SIX" width={130} height={30} className="block h-6 w-auto md:h-7" />
         </Link>
         <nav aria-label="Principal" className="hidden flex-wrap gap-7 text-sm font-semibold md:flex">
-          {menu.slice(0, 2).map((m) => (
-            <Link key={m.label} href={m.href} className="hover:opacity-90">
-              {m.label}
-            </Link>
-          ))}
-          <details className="group relative">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 hover:opacity-90">
-              Sobre 6to6
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </summary>
-            <div className="absolute left-1/2 top-9 z-30 grid w-[560px] -translate-x-1/2 grid-cols-2 gap-px bg-white/10 shadow-2xl">
-              {SOBRE.map((s) => (
-                <Link key={s.href} href={s.href} className="flex flex-col gap-1 bg-negro p-5 hover:bg-superficie-oscura">
-                  <span className="font-bold">{s.label}</span>
-                  <span className="text-sm font-normal text-gris">{s.texto}</span>
-                </Link>
-              ))}
-            </div>
-          </details>
-          {menu.slice(2).map((m) => (
+          <Link href={MENU[0].href} className="hover:opacity-90">
+            {MENU[0].label}
+          </Link>
+          <Desplegable titulo="Europe Tour" items={EUROPE_TOUR(europeTour)} ancho="w-[300px] grid-cols-1" />
+          <Desplegable titulo="Sobre 6to6" items={SOBRE} ancho="w-[300px] grid-cols-1" />
+          {MENU.slice(1).map((m) => (
             <Link key={m.label} href={m.href} className="hover:opacity-90">
               {m.label}
             </Link>

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CabeceraPagina, Foto, NavSobre, Pagina } from "@/components/web/pagina";
+import { CabeceraPagina, Foto, NavEuropeTour, Pagina } from "@/components/web/pagina";
 
-export const metadata = { title: "La esencia de Europe Tour · SIX2SIX" };
+export const metadata = { title: "Qué es ET · Europe Tour · SIX2SIX" };
 
 const PILARES = [
   { titulo: "Conducción", texto: "Montaña, circuito y autopista: el coche y el piloto ante todo tipo de condiciones." },
@@ -23,11 +23,11 @@ function Bloque({ ante, titulo, children, foto, invertir = false }: { ante: stri
   );
 }
 
-export default function Esencia() {
+export default function QueEsET() {
   return (
     <Pagina>
-      <CabeceraPagina antetitulo="EUROPE TOUR" titulo="La esencia" entradilla="Llegar antes no es lo que cuenta." />
-      <NavSobre actual="/la-esencia-europe-tour" />
+      <CabeceraPagina antetitulo="EUROPE TOUR" titulo="Qué es ET" entradilla="Llegar antes no es lo que cuenta." />
+      <NavEuropeTour actual="/europe-tour/que-es-et" />
       <main>
         <section className="mx-auto flex flex-col gap-10 px-5 py-16 md:px-10 md:py-24">
           <p className="max-w-4xl text-2xl leading-snug font-medium md:text-[32px]">

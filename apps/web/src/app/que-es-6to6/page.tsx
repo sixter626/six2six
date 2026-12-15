@@ -84,9 +84,9 @@ export default function QueEs() {
             <span className="text-xs font-bold tracking-[0.16em] text-gris-oscuro">SIGUE LEYENDO · 2006 – 2026</span>
             <span className="titulo text-4xl">Historia</span>
           </Link>
-          <Link href="/la-esencia-europe-tour" className="flex flex-col gap-2 bg-blanco p-10 hover:bg-superficie md:p-14">
+          <Link href="/europe-tour/que-es-et" className="flex flex-col gap-2 bg-blanco p-10 hover:bg-superficie md:p-14">
             <span className="text-xs font-bold tracking-[0.16em] text-gris-oscuro">EUROPE TOUR</span>
-            <span className="titulo text-4xl">La esencia</span>
+            <span className="titulo text-4xl">Qué es ET</span>
           </Link>
         </section>
       </main>

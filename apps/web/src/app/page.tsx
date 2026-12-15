@@ -1,3 +1,4 @@
+import { Cabecera } from "@/components/web/cabecera";
 import { HomeEscritorio } from "@/vistas/home-escritorio";
 import { HomeMovil } from "@/vistas/home-movil";
 import { eventosWeb, etiquetaTipo, type Evento, enlaceEuropeTour } from "@/lib/eventos";
@@ -55,6 +56,8 @@ export default async function Home() {
       posicion: ajustes.sixter?.posicion === "top" ? "center top" : ajustes.sixter?.posicion === "bottom" ? "center bottom" : "center",
     },
     hrefEuropeTour: await enlaceEuropeTour(),
+    // Cabecera común (con los desplegables de Europe Tour y Sobre 6to6) en la Home de escritorio
+    cabecera: <Cabecera />,
     hero: {
       ...(h
         ? {

@@ -137,6 +137,18 @@ def oscuro(html):
         return f'style="{st}"'
     return re.sub(r'style="([^"]*)"', estilo, html)
 
+def cabecera_comun(tsx):
+    """Home de escritorio: su <header> se sustituye por la cabecera de la web (la misma en todas las páginas,
+    con los desplegables de Europe Tour y Sobre 6to6). La página la pasa en d.cabecera."""
+    import re as _re
+    nuevo, n = _re.subn(r"\n(\s*)<header style=\{\{ position: \"absolute\"[\s\S]*?</header>", r"\n\1{d.cabecera}", tsx, count=1)
+    if n != 1:
+        raise SystemExit("No se encontró la cabecera de la Home")
+    return nuevo
+
+
+POST = {"home-escritorio.tsx": cabecera_comun}
+
 VISTAS = [
     ("Main.dc.html", "HomeEscritorio", "home-escritorio.tsx", home),
     ("MainMovil.dc.html", "HomeMovil", "home-movil.tsx", lambda h: sub(home(h), 'list="{{ productos }}"', 'list="{{ productosMovil }}"')),  # en móvil, como mucho 4 productos y siempre en número par
@@ -154,3 +166,7 @@ for art, comp, salida, fn in VISTAS:
     tmp = f"/tmp/vista-{art}"
     open(tmp, "w", encoding="utf-8").write(html)
     subprocess.run([sys.executable, os.path.join(RAIZ, "tools/dc2tsx.py"), tmp, comp, os.path.join(SAL, salida), os.path.join(RAIZ, "tools/rutas.json")], check=True)
+    if salida in POST:
+        ruta = os.path.join(SAL, salida)
+        texto = POST[salida](open(ruta, encoding="utf-8").read())
+        open(ruta, "w", encoding="utf-8").write(texto)

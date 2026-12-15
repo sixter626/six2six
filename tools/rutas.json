@@ -13,8 +13,8 @@
  "QueEs6to6Movil.dc.html": "/que-es-6to6",
  "Historia.dc.html": "/historia",
  "HistoriaMovil.dc.html": "/historia",
- "EsenciaET.dc.html": "/la-esencia-europe-tour",
- "EsenciaETMovil.dc.html": "/la-esencia-europe-tour",
+ "EsenciaET.dc.html": "/europe-tour/que-es-et",
+ "EsenciaETMovil.dc.html": "/europe-tour/que-es-et",
  "Sponsors.dc.html": "/sponsors",
  "SponsorsMovil.dc.html": "/sponsors",
  "News.dc.html": "/news",
@@ -38,5 +38,7 @@
  "#socio": "/membership",
  "#legal": "/legal",
  "#shop": "#shop",
- "#instagram": "https://www.instagram.com/6to6motor/"
+ "#instagram": "https://www.instagram.com/6to6motor/",
+ "EdicionesET.dc.html": "/europe-tour/ediciones-pasadas",
+ "EdicionesETMovil.dc.html": "/europe-tour/ediciones-pasadas"
 }

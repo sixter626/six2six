@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Cabecera } from "./cabecera";
 import { Pie } from "./pie";
+import { enlaceEuropeTour } from "@/lib/eventos";
 
 // Cabecera de página interior: fondo negro, título grande y entradilla.
 export function CabeceraPagina({
@@ -39,27 +40,49 @@ export function CabeceraPagina({
 const SOBRE = [
   { href: "/que-es-6to6", label: "Qué es 6to6" },
   { href: "/historia", label: "Historia" },
-  { href: "/la-esencia-europe-tour", label: "La esencia de Europe Tour" },
   { href: "/sponsors", label: "Sponsors y Partners" },
 ];
 
-export function NavSobre({ actual }: { actual: string }) {
+// Pestañas bajo la cabecera de las páginas de un apartado del menú (Sobre 6to6 o Europe Tour)
+function Pestanas({ etiqueta, items, actual, oscuro = false }: { etiqueta: string; items: { href: string; label: string }[]; actual: string; oscuro?: boolean }) {
   return (
-    <nav aria-label="Sobre 6to6" className="border-b border-linea">
+    <nav aria-label={etiqueta} className={`border-b ${oscuro ? "border-white/[0.14]" : "border-linea"}`}>
       <div className="flex gap-6 overflow-x-auto px-5 md:px-10">
-        <span className="hidden shrink-0 py-4 text-xs font-bold tracking-[0.16em] text-gris-oscuro md:block">SOBRE NOSOTROS</span>
-        {SOBRE.map((s) => (
+        <span className={`hidden shrink-0 py-4 text-xs font-bold tracking-[0.16em] uppercase md:block ${oscuro ? "text-gris" : "text-gris-oscuro"}`}>{etiqueta}</span>
+        {items.map((s) => (
           <Link
             key={s.href}
             href={s.href}
             aria-current={actual === s.href ? "page" : undefined}
-            className={`shrink-0 border-b-2 py-4 text-sm font-semibold ${actual === s.href ? "border-negro" : "border-transparent text-gris-oscuro hover:text-negro"}`}
+            className={`shrink-0 border-b-2 py-4 text-sm font-semibold ${
+              actual === s.href ? (oscuro ? "border-blanco" : "border-negro") : oscuro ? "border-transparent text-gris hover:text-blanco" : "border-transparent text-gris-oscuro hover:text-negro"
+            }`}
           >
             {s.label}
           </Link>
         ))}
       </div>
     </nav>
+  );
+}
+
+export function NavSobre({ actual }: { actual: string }) {
+  return <Pestanas etiqueta="Sobre nosotros" items={SOBRE} actual={actual} />;
+}
+
+export async function NavEuropeTour({ actual, oscuro = false }: { actual: string; oscuro?: boolean }) {
+  const proxima = await enlaceEuropeTour();
+  return (
+    <Pestanas
+      etiqueta="Europe Tour"
+      items={[
+        { href: proxima, label: "Próxima edición" },
+        { href: "/europe-tour/que-es-et", label: "Qué es ET" },
+        { href: "/europe-tour/ediciones-pasadas", label: "Ediciones pasadas" },
+      ]}
+      actual={actual}
+      oscuro={oscuro}
+    />
   );
 }
 

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/post/:slug", destination: "/news/:slug", permanent: true },
       { source: "/blog", destination: "/news", permanent: true },
+      // "La esencia de Europe Tour" ahora es "Qué es ET", dentro de Europe Tour
+      { source: "/la-esencia-europe-tour", destination: "/europe-tour/que-es-et", permanent: true },
     ];
   },
   partialPrefetching: true,

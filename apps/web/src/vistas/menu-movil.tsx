@@ -37,9 +37,30 @@ export function MenuMovil({ d }: { d: any }) {
         <a href="/eventos" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
           Eventos
         </a>
-        <a href={d.hrefEuropeTour} style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
-          Europe Tour
-        </a>
+        <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "12px" }}>
+          <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#00904F", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", cursor: "pointer" }}>
+            Europe Tour
+            {" "}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 15l6-6 6 6">
+              </path>
+            </svg>
+          </button>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {(d.subET ?? []).map((i: any, $index: number) => (
+              <Fragment key={$index}>
+                <a href={i.href} style={{ minHeight: "48px", paddingLeft: "16px", borderLeft: "2px solid rgba(255,255,255,0.16)", display: "flex", flexDirection: "column", justifyContent: "center", gap: "2px", textDecoration: "none" }}>
+                  <span style={{ fontSize: "17px", fontWeight: "600" }}>
+                    {String(i.titulo ?? '')}
+                  </span>
+                  <span style={{ fontSize: "13px", color: "#9AA0A6" }}>
+                    {String(i.texto ?? '')}
+                  </span>
+                </a>
+              </Fragment>
+            ))}
+          </div>
+        </div>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "12px" }}>
           <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#00904F", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", cursor: "pointer" }}>
             Sobre 6to6
