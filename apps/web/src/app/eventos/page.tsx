@@ -44,6 +44,7 @@ function Hero({ e }: { e: Evento | undefined }) {
     );
   }
   const foto = fotoDestacada(e) ?? e.poster_url;
+  const video = e.hero_tipo === "video" ? e.hero_url : null;
   const dias = e.fecha_fin
     ? Math.round(
         (new Date(e.fecha_fin).getTime() - new Date(e.fecha_inicio).getTime()) /
@@ -70,16 +71,29 @@ function Hero({ e }: { e: Evento | undefined }) {
       <Cabecera solida />
       <div className="px-5 md:px-10">
         <div className="relative flex h-[480px] items-end overflow-hidden rounded-[10px] bg-[#1F2124] md:h-[560px]">
-          {foto && (
-            <Image
-              src={foto}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              unoptimized={!foto.includes(".supabase.co/")}
-              className="object-cover"
+          {/* Igual que el hero de la ficha: vídeo si el evento tiene vídeo de cabecera; si no, la foto */}
+          {video ? (
+            <video
+              src={video}
+              poster={foto ?? undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
             />
+          ) : (
+            foto && (
+              <Image
+                src={foto}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                unoptimized={!foto.includes(".supabase.co/")}
+                className="object-cover"
+              />
+            )
           )}
           <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-b from-black/0 to-black/80" />
           <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-6 pb-7 md:px-12 md:pb-12">
