@@ -4,7 +4,7 @@ import { enlaceEuropeTour } from "@/lib/eventos";
 const MENU = [
   { href: "/eventos", label: "Eventos" },
   { href: "/news", label: "News" },
-  { href: "/#shop", label: "Shop" },
+  { href: "https://shop.6to6motor.com", label: "Shop" },
 ];
 export const SOBRE = [
   { href: "/que-es-6to6", label: "Qué es 6to6", texto: "La Comunidad del Automóvil Deportivo." },
@@ -58,7 +58,7 @@ export async function Cabecera({ solida = false }: { solida?: boolean }) {
           <Desplegable titulo="Europe Tour" items={EUROPE_TOUR(europeTour)} ancho="w-[300px] grid-cols-1" />
           <Desplegable titulo="Sobre 6to6" items={SOBRE} ancho="w-[300px] grid-cols-1" />
           {MENU.slice(1).map((m) => (
-            <Link key={m.label} href={m.href} className="hover:opacity-90">
+            <Link key={m.label} href={m.href} className="hover:opacity-90" {...(m.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
               {m.label}
             </Link>
           ))}

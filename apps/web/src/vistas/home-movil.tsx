@@ -599,7 +599,7 @@ export function HomeMovil({ d }: { d: any }) {
               <a href="/contacto" style={{ color: "#E4E6E8", textDecoration: "none" }}>
                 Contacto
               </a>
-              <a href="#shop" style={{ color: "#E4E6E8", textDecoration: "none" }}>
+              <a href="https://shop.6to6motor.com" target="_blank" rel="noopener" style={{ color: "#E4E6E8", textDecoration: "none" }}>
                 Shop
               </a>
               <a href="/legal" style={{ color: "#E4E6E8", textDecoration: "none" }}>

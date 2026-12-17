@@ -8,7 +8,7 @@ export async function Pie() {
   const columnas: { titulo: string; enlaces: [string, string][] }[] = [
     { titulo: "Comunidad", enlaces: [["/membership", "Hazte miembro"], ["/historia", "Historia"]] },
     { titulo: "Eventos", enlaces: [["/eventos", "Eventos"], [europeTour, "Europe Tour"], ["/eventos", "Media"]] },
-    { titulo: "Contacto", enlaces: [["/contacto", "Contacto"], ["/#shop", "Shop"], ["/legal", "Aviso legal"]] },
+    { titulo: "Contacto", enlaces: [["/contacto", "Contacto"], ["https://shop.6to6motor.com", "Shop"], ["/legal", "Aviso legal"]] },
   ];
   return (
     <footer className="bg-negro text-blanco">
@@ -23,7 +23,7 @@ export async function Pie() {
             <div key={c.titulo} className="flex flex-col gap-2.5">
               <span className="font-bold text-verde">{c.titulo}</span>
               {c.enlaces.map(([href, label]) => (
-                <Link key={label} href={href} className="text-[#E4E6E8]">
+                <Link key={label} href={href} className="text-[#E4E6E8]" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
                   {label}
                 </Link>
               ))}

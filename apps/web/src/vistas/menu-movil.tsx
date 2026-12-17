@@ -88,7 +88,7 @@ export function MenuMovil({ d }: { d: any }) {
         <a href="/news" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
           News
         </a>
-        <a href="/#shop" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
+        <a href="https://shop.6to6motor.com" target="_blank" rel="noopener" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
           Shop
         </a>
       </nav>
