@@ -66,7 +66,7 @@ export async function fotosHistoria(rangos: string[]): Promise<Record<string, Fo
         portada,
         fotos: repartidas(horizontales.filter((u) => u !== portada), 4),
         href: `/eventos/${elegido.slug}`,
-        evento: /\d{4}/.test(elegido.titulo) ? elegido.titulo : `${elegido.titulo} ${new Date(elegido.fecha_inicio).getFullYear()}`,
+        evento: elegido.titulo,
       };
     }),
   );
