@@ -163,54 +163,54 @@ export function HomeMovil({ d }: { d: any }) {
             <br />
             comunidad
           </h2>
-          <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#E4E6E8" }}>
+          <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#C4C7CA" }}>
             Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
           </p>
-          <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "1fr", gap: "12px", fontSize: "14px", color: "#E4E6E8" }}>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 12px", fontSize: "12px", lineHeight: "1.3", color: "#E4E6E8" }}>
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               Acceso prioritario a Rutas y Tours
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               App con carnet digital
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               Descuento en Productos
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               Ventajas en Partners y Colaboradores
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               Garage con tus coches
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
               Reserva rápida de eventos
             </li>
-            <li style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
+              <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12l5 5L20 7">
                 </path>
               </svg>
