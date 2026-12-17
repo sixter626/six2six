@@ -19,7 +19,8 @@ export function CabeceraPagina({
   children?: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden bg-negro text-blanco">
+    {/* Sin overflow-hidden: el megamenú de la cabecera debe poder salir por debajo */}
+    <div className="relative bg-negro text-blanco">
       {imagen && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imagen} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
