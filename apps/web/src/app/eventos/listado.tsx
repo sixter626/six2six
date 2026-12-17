@@ -115,7 +115,7 @@ export function ListadoEventos({ inicial, proximos, pasados }: { inicial: string
 
       {/* EVENTOS PASADOS */}
       {pas.length > 0 && (
-        <section className="mt-14 border-t border-white/[0.14] bg-[#141517] md:mt-[88px]">
+        <section id="pasados" className="scroll-mt-20 mt-14 border-t border-white/[0.14] bg-[#141517] md:mt-[88px]">
           <div className="flex flex-col gap-6 px-5 pt-8 pb-12 md:px-10 md:pt-14 md:pb-[72px]">
             <div className="flex items-baseline gap-3">
               <h2 className="titulo text-[26px]">Eventos pasados</h2>

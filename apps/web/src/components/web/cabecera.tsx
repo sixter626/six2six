@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { enlaceEuropeTour } from "@/lib/eventos";
+import { enlaceEuropeTour, eventosWeb, etiquetaTipo, type Evento } from "@/lib/eventos";
+import { fechaEvento } from "@/lib/fechas";
+import { NavMegamenu, type DatosMegamenu, type TarjetaMenu } from "./megamenu";
 
 const MENU = [
   { href: "/eventos", label: "Eventos" },
@@ -18,51 +20,43 @@ export const EUROPE_TOUR = (proxima: string) => [
   { href: "/europe-tour/ediciones-pasadas", label: "Ediciones pasadas", texto: "Todas las ediciones, año a año." },
 ];
 
-function Desplegable({ titulo, items, ancho }: { titulo: string; items: { href: string; label: string; texto: string }[]; ancho: string }) {
-  return (
-    <details className="group relative">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 hover:opacity-90">
-        {titulo}
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="transition group-open:rotate-180">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </summary>
-      <div className={`absolute left-1/2 top-9 z-30 grid -translate-x-1/2 gap-px bg-white/10 shadow-2xl ${ancho}`}>
-        {items.map((s) => (
-          <Link key={s.label} href={s.href} className="flex flex-col gap-1 bg-negro p-5 hover:bg-superficie-oscura">
-            <span className="font-bold">{s.label}</span>
-            <span className="text-sm font-normal text-gris">{s.texto}</span>
-          </Link>
-        ))}
-      </div>
-    </details>
-  );
+const esET = (e: Evento) => e.serie === "et" || e.serie === "europe-tour" || /^europe tour/i.test(e.titulo);
+const fotoDe = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null) ?? e.poster_url;
+const tarjeta = (e: Evento, titulo = e.titulo): TarjetaMenu => ({
+  href: `/eventos/${e.slug}`,
+  titulo,
+  meta: `${fechaEvento(e.fecha_inicio, e.fecha_fin)} · ${etiquetaTipo(e.tipo)}`,
+  etiqueta: etiquetaTipo(e.tipo).toUpperCase(),
+  foto: fotoDe(e),
+});
+
+// Datos del megamenú: próximos eventos y Europe Tour (los mismos que ven Eventos y Ediciones pasadas).
+async function datosMegamenu(): Promise<DatosMegamenu> {
+  const [{ proximos, pasados }, enlaceET] = await Promise.all([eventosWeb(), enlaceEuropeTour()]);
+  const et = proximos.find(esET);
+  const anio = (e: Evento) => String(new Date(e.fecha_inicio).getFullYear());
+  return {
+    proximo: proximos[0] ? tarjeta(proximos[0]) : null,
+    siguientes: proximos.slice(1, 4).map((e) => ({ ...tarjeta(e), meta: fechaEvento(e.fecha_inicio, e.fecha_fin), foto: e.poster_url ?? fotoDe(e) })),
+    proximaET: et ? { ...tarjeta(et), meta: fechaEvento(et.fecha_inicio, et.fecha_fin) } : null,
+    ediciones: pasados.filter(esET).slice(0, 4).map((e) => ({ ...tarjeta(e, anio(e)), meta: e.subtitulo ?? fechaEvento(e.fecha_inicio, e.fecha_fin) })),
+    enlaceET,
+  };
 }
 
 // Cabecera sobre el hero (transparente) o sólida en páginas sin hero.
 // Mismas medidas que la cabecera de la Home (canvas): escritorio 22px 40px, logo 28px,
 // menú a 14px con 28px de separación y botón verde de 44px; móvil 16px 20px, logo 24px y hamburguesa a /menu.
 export async function Cabecera({ solida = false }: { solida?: boolean }) {
-  const europeTour = await enlaceEuropeTour();
+  const datos = await datosMegamenu();
   return (
-    <header className={`${solida ? "relative bg-negro" : "absolute inset-x-0 top-0 z-20"} text-blanco`}>
-      <div className="flex flex-wrap items-center justify-between gap-5 px-5 py-4 md:px-10 md:py-[22px]">
+    <header className={`${solida ? "relative z-30 bg-negro" : "absolute inset-x-0 top-0 z-30"} text-blanco has-[[aria-expanded=true]]:bg-negro`}>
+      <div className="relative z-[2] flex flex-wrap items-center justify-between gap-5 px-5 py-4 md:px-10 md:py-[22px]">
         <Link href="/" aria-label="SIX2SIX · Inicio">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/six2six-horizontal-blanco.svg" alt="SIX2SIX" width={130} height={30} className="block h-6 w-auto md:h-7" />
         </Link>
-        <nav aria-label="Principal" className="hidden flex-wrap gap-7 text-sm font-semibold md:flex">
-          <Link href={MENU[0].href} className="hover:opacity-90">
-            {MENU[0].label}
-          </Link>
-          <Desplegable titulo="Europe Tour" items={EUROPE_TOUR(europeTour)} ancho="w-[300px] grid-cols-1" />
-          <Desplegable titulo="Sobre 6to6" items={SOBRE} ancho="w-[300px] grid-cols-1" />
-          {MENU.slice(1).map((m) => (
-            <Link key={m.label} href={m.href} className="hover:opacity-90" {...(m.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-              {m.label}
-            </Link>
-          ))}
-        </nav>
+        <NavMegamenu d={datos} enlaces={MENU} />
         <div className="hidden gap-2.5 md:flex">
           <Link href="/membership" className="flex h-11 items-center rounded-full bg-verde px-5 text-sm font-bold text-blanco">
             Hazte miembro
