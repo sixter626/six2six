@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 // Megamenú de escritorio (canvas: "Megamenú · Eventos / Europe Tour / Sobre 6to6").
 // Un solo panel abierto a la vez, a todo el ancho bajo la cabecera, con velo sobre la página.
-// Se abre al pasar el ratón o al hacer clic; se cierra al salir, con Esc o al elegir un enlace.
+// Solo fotos, nunca vídeos. Se abre al pasar el ratón o al hacer clic; se cierra al salir, con Esc o al elegir un enlace.
 
-export type TarjetaMenu = { href: string; titulo: string; meta: string; etiqueta?: string; foto: string | null; video?: string | null; esPoster?: boolean };
+export type TarjetaMenu = { href: string; titulo: string; meta: string; etiqueta?: string; foto: string | null; esPoster?: boolean };
 export type DatosMegamenu = {
   proximo: TarjetaMenu | null;
   siguientes: TarjetaMenu[];
@@ -75,14 +75,14 @@ function Seccion({ titulo, href, texto }: { titulo: string; href?: string; texto
   );
 }
 
-function Destacado({ etiqueta, titulo, meta, cta, href, foto, video = null, esPoster = false, fondo = "#2A2C2F" }: { etiqueta: string; titulo: string; meta: string; cta: string; href: string; foto: string | null; video?: string | null; esPoster?: boolean; fondo?: string }) {
+function Destacado({ etiqueta, titulo, meta, cta, href, foto, esPoster = false, fondo = "#2A2C2F" }: { etiqueta: string; titulo: string; meta: string; cta: string; href: string; foto: string | null; esPoster?: boolean; fondo?: string }) {
   return (
     <Link href={href} className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[10px] text-blanco" style={{ background: fondo }}>
-      {video ? <video src={video} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" /> : <Foto src={foto} />}
+      <Foto src={foto} />
       {/* Un póster ya lleva su título y fechas: solo se le añade el botón */}
-      <span className={`absolute inset-0 ${esPoster && !video ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_70%,rgba(0,0,0,0.6)_100%)]" : "bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.85)_100%)]"}`} />
+      <span className={`absolute inset-0 ${esPoster ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_70%,rgba(0,0,0,0.6)_100%)]" : "bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.85)_100%)]"}`} />
       <span className="relative flex flex-col gap-2.5 p-6">
-        {esPoster && !video ? null : (
+        {esPoster ? null : (
           <>
             <span className="self-start rounded-full bg-verde px-2.5 py-[5px] text-[11px] font-bold tracking-[0.1em]">{etiqueta}</span>
             <span className="titulo text-[30px] leading-none">{titulo}</span>
@@ -145,7 +145,7 @@ function Panel({ clave, d }: { clave: Clave; d: DatosMegamenu }) {
       </div>
     );
     destacado = d.proximo ? (
-      <Destacado etiqueta="PRÓXIMO EVENTO" titulo={d.proximo.titulo} meta={d.proximo.meta} cta="Ver evento" href={d.proximo.href} foto={d.proximo.foto} video={d.proximo.video} esPoster={d.proximo.esPoster} />
+      <Destacado etiqueta="PRÓXIMO EVENTO" titulo={d.proximo.titulo} meta={d.proximo.meta} cta="Ver evento" href={d.proximo.href} foto={d.proximo.foto} esPoster={d.proximo.esPoster} />
     ) : null;
   } else if (clave === "et") {
     centro = (
@@ -164,7 +164,7 @@ function Panel({ clave, d }: { clave: Clave; d: DatosMegamenu }) {
       </div>
     );
     destacado = d.proximaET ? (
-      <Destacado etiqueta="PRÓXIMA EDICIÓN" titulo={d.proximaET.titulo} meta={d.proximaET.meta} cta="Ver evento" href={d.proximaET.href} foto={d.proximaET.foto} video={d.proximaET.video} esPoster={d.proximaET.esPoster} fondo="#0F3D2A" />
+      <Destacado etiqueta="PRÓXIMA EDICIÓN" titulo={d.proximaET.titulo} meta={d.proximaET.meta} cta="Ver evento" href={d.proximaET.href} foto={d.proximaET.foto} esPoster={d.proximaET.esPoster} fondo="#0F3D2A" />
     ) : null;
   } else {
     centro = (
