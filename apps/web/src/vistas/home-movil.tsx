@@ -74,7 +74,7 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* SPONSORS · MAIN FIJO + MARQUESINA */}
       <section aria-label="Sponsors" style={{ padding: "28px 20px 0" }}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", border: "1px solid #FFFFFF", overflow: "hidden" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
             <div style={{ width: "260px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
@@ -518,7 +518,7 @@ export function HomeMovil({ d }: { d: any }) {
       </section>
       {/* SPONSORS · MAIN FIJO + MARQUESINA */}
       <section aria-label="Sponsors" style={{ padding: "8px 20px 40px" }}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", border: "1px solid #FFFFFF", overflow: "hidden" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "12px 0", borderRadius: "10px", overflow: "hidden" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
             <div style={{ width: "260px", height: "96px", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}

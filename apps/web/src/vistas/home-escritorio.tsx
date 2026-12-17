@@ -49,7 +49,7 @@ export function HomeEscritorio({ d }: { d: any }) {
       </section>
       {/* SPONSORS (bajo el hero) */}
       <section style={{ maxWidth: "none", padding: "32px 40px 0" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", border: "1px solid #FFFFFF" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", flex: "0 0 auto" }}>
             <div style={{ width: "280px", height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
@@ -498,7 +498,7 @@ export function HomeEscritorio({ d }: { d: any }) {
       </section>
       {/* SPONSORS (repetidos antes del pie) */}
       <section style={{ maxWidth: "none", padding: "0 40px 64px" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", border: "1px solid #FFFFFF" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", flex: "0 0 auto" }}>
             <div style={{ width: "280px", height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
