@@ -13,6 +13,7 @@ const SECCIONES = [
   { href: "#", label: "Inscripciones", lista: false },
   { href: "/admin/news", label: "News", lista: true },
   { href: "/admin/sponsors", label: "Sponsors", lista: true },
+  { href: "/admin/historia", label: "Historia", lista: true },
   { href: "/admin/importar", label: "Importar desde Wix", lista: true },
   { href: "/admin/importar/eventos-pasados", label: "Eventos pasados", lista: true },
   { href: "/admin/usuarios", label: "Usuarios", lista: true },

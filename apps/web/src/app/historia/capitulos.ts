@@ -1,4 +1,12 @@
-// Textos de la historia (de la web actual y la presentación ET26).
+// Contenido inicial de la Historia (de la web anterior y la presentación ET26).
+// Desde el panel (Historia) se edita en Supabase; esto solo se usa mientras no se haya guardado nada.
+export const CIFRAS_INICIALES = [
+  { valor: "20", etiqueta: "años desde 2006" },
+  { valor: "15", etiqueta: "ediciones del Europe Tour" },
+  { valor: "+500", etiqueta: "Sixters en la salida del ET" },
+  { valor: "[N]", etiqueta: "países recorridos" },
+];
+
 export const CAPITULOS = [
   {
     "anio": "2006–2008",

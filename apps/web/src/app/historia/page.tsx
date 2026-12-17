@@ -6,26 +6,13 @@ import {
   NavSobre,
   Pagina,
 } from "@/components/web/pagina";
-import { CAPITULOS } from "./capitulos";
+import { historiaWeb, fotoHistoria } from "@/lib/historia";
 
 export const metadata = { title: "Historia · SIX2SIX" };
 
-const CIFRAS = [
-  { valor: "20", label: "años desde 2006" },
-  { valor: "15", label: "ediciones del Europe Tour" },
-  { valor: "+500", label: "Sixters en la salida del ET" },
-  { valor: "[N]", label: "países recorridos" },
-];
 
-// Fotos de la web anterior (6to6motor.com/historia-de-6to6), pedidas a Wix al tamaño en que se muestran
-function fotoWix(url: string, ancho: number, alto: number) {
-  const id = url.split("/media/")[1];
-  return id
-    ? `${url}/v1/fill/w_${ancho},h_${alto},al_c,q_80,enc_auto/${id}`
-    : url;
-}
-
-export default function Historia() {
+export default async function Historia() {
+  const { capitulos, cifras } = await historiaWeb();
   return (
     <Pagina>
       <CabeceraPagina
@@ -47,10 +34,10 @@ export default function Historia() {
             Dos décadas buscando un reto nuevo cada temporada para que los
             Sixters disfruten de la conducción como el primer día.
           </p>
-          <Cifras cifras={CIFRAS} />
+          <Cifras cifras={cifras.map((c) => ({ valor: c.valor, label: c.etiqueta }))} />
         </section>
         <ol className="flex flex-col">
-          {CAPITULOS.map((c, i) =>
+          {capitulos.map((c, i) =>
             c.destacado ? (
               <li key={c.anio} className="px-5 py-6 md:px-10 md:py-8">
                 <div className="relative flex min-h-[620px] items-end overflow-hidden rounded-[10px] bg-negro px-6 py-14 text-blanco md:min-h-[820px] md:px-14 md:py-20">
@@ -58,7 +45,7 @@ export default function Historia() {
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={fotoWix(c.foto, 1920, 1080)}
+                        src={fotoHistoria(c.foto, 1920, 1080)}
                         alt=""
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover"
@@ -95,7 +82,7 @@ export default function Historia() {
                 {c.foto ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={fotoWix(c.foto, 1200, 900)}
+                    src={fotoHistoria(c.foto, 1200, 900)}
                     alt={`${c.titulo} · ${c.anio}`}
                     loading="lazy"
                     className={`aspect-[4/3] w-full rounded-[10px] object-cover ${i % 2 ? "md:order-2" : ""}`}

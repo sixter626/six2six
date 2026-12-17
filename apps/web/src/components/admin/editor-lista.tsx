@@ -10,7 +10,7 @@ import { crearClienteNavegador } from "@/lib/supabase/client";
 export type Campo = {
   clave: string;
   etiqueta: string;
-  tipo?: "texto" | "numero" | "area" | "media";
+  tipo?: "texto" | "numero" | "area" | "media" | "si-no";
   placeholder?: string;
   ancho?: string; // clase de ancho en escritorio (p. ej. "md:w-24")
   mayusculas?: boolean;
@@ -47,7 +47,7 @@ export function EditorLista({
   const [sobre, setSobre] = useState<number | null>(null);
   const [agarre, setAgarre] = useState<number | null>(null);
 
-  const obligatorio = campos.find((c) => c.tipo !== "media")?.clave;
+  const obligatorio = campos.find((c) => c.tipo !== "media" && c.tipo !== "si-no")?.clave;
   const cambiar = (i: number, clave: string, valor: string) => setLista((l) => l.map((f, j) => (j === i ? { ...f, [clave]: valor } : f)));
   const mover = (i: number, d: number) =>
     setLista((l) => {
@@ -145,6 +145,11 @@ export function EditorLista({
                     <input type="file" accept="image/*,video/mp4,video/webm" onChange={(e) => subir(i, c.clave, e)} disabled={subiendo !== null} className="sr-only" />
                   </label>
                 </div>
+              ) : c.tipo === "si-no" ? (
+                <label key={c.clave} className={`flex items-center gap-2 pt-6 text-[13px] font-semibold ${c.ancho ?? ""}`}>
+                  <input type="checkbox" checked={f[c.clave] === "si"} onChange={(e) => cambiar(i, c.clave, e.target.checked ? "si" : "")} className="h-4 w-4 accent-[#00904F]" />
+                  {c.etiqueta}
+                </label>
               ) : (
                 <label key={c.clave} className={`flex w-full flex-col gap-1.5 text-[13px] font-semibold ${c.ancho ?? "md:flex-1"} ${c.tipo === "area" ? "md:min-w-full" : "md:min-w-[120px]"}`}>
                   {c.etiqueta}
