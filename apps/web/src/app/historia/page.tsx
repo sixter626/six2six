@@ -11,6 +11,12 @@ const CIFRAS = [
   { valor: "[N]", label: "países recorridos" },
 ];
 
+// Fotos de la web anterior (6to6motor.com/historia-de-6to6), pedidas a Wix al tamaño en que se muestran
+function fotoWix(url: string, ancho: number, alto: number) {
+  const id = url.split("/media/")[1];
+  return id ? `${url}/v1/fill/w_${ancho},h_${alto},al_c,q_80,enc_auto/${id}` : url;
+}
+
 export default function Historia() {
   return (
     <Pagina>
@@ -38,7 +44,14 @@ export default function Historia() {
           {CAPITULOS.map((c, i) =>
             c.destacado ? (
               <li key={c.anio} className="relative overflow-hidden bg-negro px-5 py-20 text-blanco md:px-10 md:py-28">
-                <div className="mx-auto flex max-w-[1344px] flex-col gap-5">
+                {c.foto ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={fotoWix(c.foto, 1920, 1080)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.92)_0%,rgba(11,11,12,0.7)_50%,rgba(11,11,12,0.35)_100%)]" />
+                  </>
+                ) : null}
+                <div className="relative mx-auto flex max-w-[1344px] flex-col gap-5">
                   <span className="titulo text-6xl text-verde md:text-8xl">{c.anio}</span>
                   <h2 className="titulo text-4xl md:text-5xl">{c.titulo}</h2>
                   <p className="max-w-3xl text-lg text-[#E4E6E8]">{c.texto}</p>
@@ -53,7 +66,12 @@ export default function Historia() {
               </li>
             ) : (
               <li key={c.anio} className="mx-auto grid w-full items-center gap-8 px-5 py-14 md:grid-cols-2 md:px-10">
-                <Foto etiqueta={`FOTO ${c.anio}`} className={`aspect-[4/3] ${i % 2 ? "md:order-2" : ""}`} />
+                {c.foto ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={fotoWix(c.foto, 1200, 900)} alt={`${c.titulo} · ${c.anio}`} loading="lazy" className={`aspect-[4/3] w-full rounded-[10px] object-cover ${i % 2 ? "md:order-2" : ""}`} />
+                ) : (
+                  <Foto etiqueta={`FOTO ${c.anio}`} className={`aspect-[4/3] ${i % 2 ? "md:order-2" : ""}`} />
+                )}
                 <div className="flex flex-col gap-4">
                   <span className="titulo text-5xl text-verde-texto">{c.anio}</span>
                   <h2 className="titulo text-3xl md:text-4xl">{c.titulo}</h2>
