@@ -18,8 +18,8 @@ export function CabeceraPagina({
   imagen?: string;
   children?: ReactNode;
 }) {
+  // Sin overflow-hidden: el megamenú de la cabecera debe poder salir por debajo
   return (
-    {/* Sin overflow-hidden: el megamenú de la cabecera debe poder salir por debajo */}
     <div className="relative bg-negro text-blanco">
       {imagen && (
         // eslint-disable-next-line @next/next/no-img-element
