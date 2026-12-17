@@ -106,17 +106,17 @@ export function HomeMovil({ d }: { d: any }) {
             Todos los tours
           </a>
         </div>
-        <div style={{ display: "flex", gap: "16px", overflowX: "auto", paddingBottom: "8px" }}>
+        <div style={{ display: "flex", gap: "12px", overflowX: "auto", paddingBottom: "8px" }}>
           {(d.tours ?? []).map((t: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={t.href} style={{ flex: "0 0 260px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "#FFFFFF" }}>
+              <a href={t.href} style={{ flex: "0 0 136px", display: "flex", flexDirection: "column", gap: "8px", textDecoration: "none", color: "#FFFFFF" }}>
                 <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#1F2124", overflow: "hidden" }}>
                   {t.poster ? <><img src={t.poster} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
                 </div>
-                <span style={{ fontSize: "16px", fontWeight: "700" }}>
+                <span style={{ fontSize: "14px", fontWeight: "700", lineHeight: "1.2" }}>
                   {String(t.titulo ?? '')}
                 </span>
-                <span style={{ fontSize: "13px", color: "#9AA0A6" }}>
+                <span style={{ fontSize: "12px", color: "#9AA0A6" }}>
                   {String(t.meta ?? '')}
                 </span>
               </a>
@@ -134,17 +134,17 @@ export function HomeMovil({ d }: { d: any }) {
             Ver calendario completo
           </a>
         </div>
-        <div style={{ display: "flex", gap: "16px", overflowX: "auto", paddingBottom: "8px" }}>
+        <div style={{ display: "flex", gap: "12px", overflowX: "auto", paddingBottom: "8px" }}>
           {(d.rutas ?? []).map((r: any, $index: number) => (
             <Fragment key={$index}>
-              <a href={r.href} style={{ flex: "0 0 236px", display: "flex", flexDirection: "column", gap: "10px", textDecoration: "none", color: "#FFFFFF" }}>
+              <a href={r.href} style={{ flex: "0 0 136px", display: "flex", flexDirection: "column", gap: "8px", textDecoration: "none", color: "#FFFFFF" }}>
                 <div style={{ position: "relative", aspectRatio: "3 / 4", borderRadius: "10px", background: "#1A1B1D", overflow: "hidden" }}>
                   {r.poster ? <><img src={r.poster} alt="" style={{position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover"}} /></> : null}
                 </div>
-                <span style={{ fontSize: "16px", fontWeight: "700" }}>
+                <span style={{ fontSize: "14px", fontWeight: "700", lineHeight: "1.2" }}>
                   {String(r.titulo ?? '')}
                 </span>
-                <span style={{ fontSize: "13px", color: "#9AA0A6" }}>
+                <span style={{ fontSize: "12px", color: "#9AA0A6" }}>
                   {String(r.fecha ?? '')}
                 </span>
               </a>
