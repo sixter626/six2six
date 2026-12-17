@@ -49,7 +49,7 @@ export function HomeEscritorio({ d }: { d: any }) {
       </section>
       {/* SPONSORS (bajo el hero) */}
       <section style={{ maxWidth: "none", padding: "32px 40px 0" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", background: "#FFFFFF" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", border: "1px solid #FFFFFF" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", flex: "0 0 auto" }}>
             <div style={{ width: "280px", height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
@@ -58,14 +58,14 @@ export function HomeEscritorio({ d }: { d: any }) {
               MAIN SPONSOR
             </span>
           </div>
-          <span style={{ width: "1px", height: "80px", background: "#E4E6E8" }}>
+          <span style={{ width: "1px", height: "80px", background: "rgba(255,255,255,0.25)" }}>
           </span>
           <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", minWidth: "0" }}>
             <div style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "12px" }}>
               {(d.logos ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
                   <div style={{ height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "600", color: "#9AA0A6" }}>
-                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
+                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "brightness(0) invert(1)"}} /> : l.nombre}
                   </div>
                 </Fragment>
               ))}
@@ -498,7 +498,7 @@ export function HomeEscritorio({ d }: { d: any }) {
       </section>
       {/* SPONSORS (repetidos antes del pie) */}
       <section style={{ maxWidth: "none", padding: "0 40px 64px" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", background: "#FFFFFF" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px", padding: "12px 28px", borderRadius: "10px", border: "1px solid #FFFFFF" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", flex: "0 0 auto" }}>
             <div style={{ width: "280px", height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "700", color: "#9AA0A6" }}>
               {d.main.logo ? <img data-logo="color" src={d.main.logo} alt={d.main.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : d.main.nombre}
@@ -507,14 +507,14 @@ export function HomeEscritorio({ d }: { d: any }) {
               MAIN SPONSOR
             </span>
           </div>
-          <span style={{ width: "1px", height: "80px", background: "#E4E6E8" }}>
+          <span style={{ width: "1px", height: "80px", background: "rgba(255,255,255,0.25)" }}>
           </span>
           <div style={{ flex: "1 1 600px", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", minWidth: "0" }}>
             <div style={{ width: "100%", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "12px" }}>
               {(d.logos ?? []).map((l: any, $index: number) => (
                 <Fragment key={$index}>
                   <div style={{ height: "104px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "600", color: "#9AA0A6" }}>
-                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "none"}} /> : l.nombre}
+                    {l.logo ? <img data-logo="" src={l.logo} alt={l.nombre} style={{maxHeight: "90%", maxWidth: "92%", objectFit: "contain", filter: "brightness(0) invert(1)"}} /> : l.nombre}
                   </div>
                 </Fragment>
               ))}
