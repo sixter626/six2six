@@ -236,7 +236,7 @@ export function NavMegamenu({ d, enlaces }: { d: DatosMegamenu; enlaces: { href:
         aria-haspopup="true"
         onMouseEnter={() => abrir(c)}
         onMouseLeave={cerrarLuego}
-        onClick={() => (on ? setAbierto(null) : abrir(c))}
+        onClick={() => abrir(c)}
         className={`relative inline-flex cursor-pointer items-center gap-1.5 ${on ? "text-verde" : "hover:opacity-90"}`}
       >
         {titulo}
