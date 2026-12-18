@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CabeceraPagina, Foto, Pagina } from "@/components/web/pagina";
 import { ajustesHome } from "@/lib/home";
+import { AltaInsider } from "@/components/web/alta-insider";
 
 export const metadata = { title: "Membership · SIX2SIX" };
 
@@ -142,14 +143,8 @@ export default async function Membership() {
             ))}
           </ol>
         </section>
-        <section className="px-5 pb-20 md:px-10">
-          <div className="flex flex-col items-start gap-4 rounded-[10px] bg-superficie p-10">
-            <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">SIXTER INSIDER</span>
-            <p className="max-w-2xl text-lg">Para seguir la comunidad de cerca: actualidad por email, canales de difusión y ventas privadas de la Shop.</p>
-            <Link href="/contacto?asunto=insider" className="rounded-full border border-negro px-6 py-3 font-bold">
-              Unirme como Sixter Insider
-            </Link>
-          </div>
+        <section id="insider" className="px-5 pb-20 md:px-10">
+          <AltaInsider />
         </section>
         <section className="bg-negro px-5 py-20 text-blanco md:px-10 md:py-28">
           <div className="mx-auto flex max-w-[1344px] flex-col items-start gap-5">
