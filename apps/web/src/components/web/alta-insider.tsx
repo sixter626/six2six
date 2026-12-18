@@ -39,12 +39,12 @@ export function AltaInsider() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-y border-white/[0.14] py-12 text-blanco">
-      <div className="flex max-w-[640px] flex-[1_1_360px] flex-col gap-3">
-        <span className="titulo text-[24px] md:text-[28px]">
+    <div className="flex flex-wrap items-center justify-between gap-8 rounded-[10px] border border-blanco px-6 py-10 text-blanco md:gap-12 md:px-14 md:py-14">
+      <div className="flex max-w-[720px] flex-[1_1_360px] flex-col gap-4">
+        <span className="titulo text-[34px] leading-[0.95] md:text-[52px]">
           Sixter Insider
         </span>
-        <p className="m-0 text-base leading-[1.65] font-light text-[#B4B8BC]">
+        <p className="m-0 text-lg leading-[1.5] font-medium text-blanco md:text-[22px]">
           Para seguir la comunidad de cerca: actualidad por email, canales de
           difusión y ventas privadas de la Shop. Solo necesitamos tu email.
         </p>

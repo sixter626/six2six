@@ -72,15 +72,13 @@ export default async function Membership() {
         <video src={VIDEO_HERO} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.35)_0%,rgba(11,11,12,0.95)_100%)]" />
         <Cabecera />
-        <div className="relative flex w-full flex-wrap items-end justify-between gap-12 px-5 pt-[140px] pb-14 md:px-10 md:pt-[200px] md:pb-[88px]">
-          <div className="flex max-w-[720px] flex-col gap-[22px]">
-            <span className={KICKER}>MEMBERSHIP · DESDE 2006</span>
-            <h1 className="titulo m-0 text-[50px] leading-[0.86] tracking-[-0.01em] md:text-[112px]">Sixters</h1>
-            <p className="m-0 max-w-[560px] text-lg leading-normal font-light text-[#D7DADD] md:text-[22px]">
-              La comunidad nº1 de propietarios y aficionados a los supercars de habla hispana.
-            </p>
-          </div>
-          <div className="flex w-full flex-col gap-3.5 sm:w-auto sm:min-w-[300px]">
+        <div className="relative flex w-full flex-col gap-[22px] px-5 pt-[140px] pb-14 md:px-10 md:pt-[200px] md:pb-[88px]">
+          <span className={KICKER}>MEMBERSHIP · DESDE 2006</span>
+          <h1 className="titulo m-0 text-[50px] leading-[0.86] tracking-[-0.01em] md:text-[112px]">Sixters</h1>
+          <p className="m-0 max-w-[560px] text-lg leading-normal font-light text-[#D7DADD] md:text-[22px]">
+            La comunidad nº1 de propietarios y aficionados a los supercars de habla hispana.
+          </p>
+          <div className="mt-3 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
             <Link href="/admision" className="flex h-14 items-center justify-between gap-6 rounded-full bg-blanco px-7 text-[15px] font-semibold text-negro">
               Solicitar admisión
               <Flecha />
