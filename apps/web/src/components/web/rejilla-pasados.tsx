@@ -38,7 +38,7 @@ export function RejillaPasados({ titulo, items, porPagina = 18, encima }: { titu
               <span className="text-[11px] font-semibold text-gris md:text-[13px]">{e.fecha}</span>
               <span className="titulo text-[26px] leading-none">{e.nombre}</span>
               {e.paises?.length ? (
-                <ul className="flex flex-wrap gap-x-2.5 gap-y-1.5" aria-label="Países visitados">
+                <ul className="flex flex-wrap gap-x-2.5 gap-y-1.5" aria-label="Recorrido">
                   {e.paises.map((p) => (
                     <li key={p.nombre} className="inline-flex items-center gap-1.5 text-[11px] text-gris md:text-xs">
                       {p.bandera ? (

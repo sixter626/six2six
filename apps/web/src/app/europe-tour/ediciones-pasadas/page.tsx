@@ -4,6 +4,7 @@ import { NavEuropeTour } from "@/components/web/pagina";
 import { RejillaPasados } from "@/components/web/rejilla-pasados";
 import { eventosWeb, type Evento } from "@/lib/eventos";
 import { fechaEvento } from "@/lib/fechas";
+import { lugaresEdicion } from "@/lib/lugares-et";
 
 // Europe Tour · Ediciones pasadas: como Eventos, pero solo con los Europe Tour ya celebrados.
 // Todos se llaman "Europe Tour", así que cada tarjeta se titula con su año. Sin próximos.
@@ -16,7 +17,7 @@ const foto = (e: Evento) => (e.hero_tipo === "imagen" ? e.hero_url : null) ?? e.
 // Europe Tour en cifras, encima de las ediciones
 const CIFRAS = [
   ["15", "ediciones"],
-  ["50.000", "kilómetros"],
+  ["50K", "kilómetros"],
   ["25", "países"],
   ["750", "coches"],
   ["550", "Sixters"],
@@ -46,7 +47,7 @@ export default async function EdicionesPasadas() {
             ))}
           </dl>
         }
-        items={ediciones.map((e) => ({ id: e.id, slug: e.slug, nombre: anio(e), fecha: fechaEvento(e.fecha_inicio, e.fecha_fin), foto: foto(e) }))}
+        items={ediciones.map((e) => ({ id: e.id, slug: e.slug, nombre: anio(e), fecha: fechaEvento(e.fecha_inicio, e.fecha_fin), foto: foto(e), paises: lugaresEdicion(anio(e)) }))}
       />
       <Pie />
     </div>
