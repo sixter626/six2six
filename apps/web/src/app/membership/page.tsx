@@ -31,7 +31,7 @@ const CRITERIOS = [
 
 const KICKER = "text-xs font-semibold tracking-[0.24em] text-gris";
 const H2 = "titulo m-0 text-[30px] leading-none md:text-[40px]";
-const SECCION = "mx-auto max-w-[1360px] px-5 pt-[72px] md:px-10 md:pt-[120px]";
+const SECCION = "px-5 pt-[72px] md:px-10 md:pt-[120px]";
 
 const Flecha = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -72,7 +72,7 @@ export default async function Membership() {
         <video src={VIDEO_HERO} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.35)_0%,rgba(11,11,12,0.95)_100%)]" />
         <Cabecera />
-        <div className="relative mx-auto flex w-full max-w-[1360px] flex-wrap items-end justify-between gap-12 px-5 pt-[140px] pb-14 md:px-10 md:pt-[200px] md:pb-[88px]">
+        <div className="relative flex w-full flex-wrap items-end justify-between gap-12 px-5 pt-[140px] pb-14 md:px-10 md:pt-[200px] md:pb-[88px]">
           <div className="flex max-w-[720px] flex-col gap-[22px]">
             <span className={KICKER}>MEMBERSHIP · DESDE 2006</span>
             <h1 className="titulo m-0 text-[50px] leading-[0.86] tracking-[-0.01em] md:text-[112px]">Sixters</h1>
@@ -98,7 +98,7 @@ export default async function Membership() {
         <div className="flex flex-[1_1_320px] flex-col gap-4">
           <span className={KICKER}>COMUNIDAD SIX2SIX</span>
           <h2 className={H2}>Únete a la comunidad</h2>
-          <p className="m-0 max-w-[520px] text-base leading-[1.65] font-light text-[#B4B8BC] md:text-[17px]">
+          <p className="m-0 max-w-[640px] text-xl leading-[1.45] font-medium text-blanco md:text-[26px]">
             Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el
             Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
           </p>
@@ -116,8 +116,16 @@ export default async function Membership() {
       {/* CÓMO SE ENTRA: dos pasos y la app */}
       <section id="app" className={`${SECCION} scroll-mt-6`}>
         <div className="flex flex-wrap items-center gap-10 rounded-[10px] bg-[#141517] p-6 md:gap-16 md:p-16">
-          <div className="mx-auto flex h-[480px] w-[240px] shrink-0 items-center justify-center rounded-[10px] border-8 border-[#2A2C2F] bg-negro md:mx-0 md:h-[560px] md:w-[280px]">
-            <span className="p-5 text-center text-xs text-[#6B7075]">[APP · CARNET DE MIEMBRO]</span>
+          {/* Dos pantallas de la app */}
+          <div className="mx-auto flex shrink-0 items-end gap-4 md:mx-0 md:gap-6">
+            {["APP · CARNET DE MIEMBRO", "APP · EVENTOS E INSCRIPCIONES"].map((t, i) => (
+              <div
+                key={t}
+                className={`flex h-[380px] w-[180px] items-center justify-center rounded-[22px] border-8 border-[#2A2C2F] bg-negro md:h-[560px] md:w-[280px] ${i ? "md:mb-12" : ""}`}
+              >
+                <span className="p-5 text-center text-xs text-[#6B7075]">[{t}]</span>
+              </div>
+            ))}
           </div>
           <div className="flex flex-[1_1_440px] flex-col gap-5">
             <span className={KICKER}>LA APP DE MIEMBROS</span>
@@ -180,7 +188,7 @@ export default async function Membership() {
       </section>
 
       {/* CIERRE: SOLICITAR ADMISIÓN */}
-      <section className="mx-auto max-w-[1360px] px-5 py-[72px] md:px-10 md:py-[120px]">
+      <section className="px-5 py-[72px] md:px-10 md:py-[120px]">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="flex max-w-[680px] flex-col gap-4">
             <span className={KICKER}>SOLICITUD DE ADMISIÓN</span>
