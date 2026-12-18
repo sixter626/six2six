@@ -8,10 +8,20 @@ import { useEffect, useMemo, useState } from "react";
 const OTRA = "__otra__";
 const ANIOS = Array.from({ length: 2027 - 1960 + 1 }, (_, i) => 2027 - i);
 
-export function SelectorCoche({ campo }: { campo: string }) {
+export function SelectorCoche({
+  campo,
+  inicial,
+  columnas = "md:grid-cols-3",
+  etiqueta = "flex flex-col gap-2 text-sm font-semibold",
+}: {
+  campo: string;
+  inicial?: { marca?: string | null; modelo?: string | null; anio?: number | null };
+  columnas?: string;
+  etiqueta?: string;
+}) {
   const [catalogo, setCatalogo] = useState<Record<string, string[]> | null>(null);
-  const [marca, setMarca] = useState("");
-  const [modelo, setModelo] = useState("");
+  const [marca, setMarca] = useState(inicial?.marca ?? "");
+  const [modelo, setModelo] = useState(inicial?.modelo ?? "");
 
   useEffect(() => {
     fetch("/datos/coches.json")
@@ -24,10 +34,10 @@ export function SelectorCoche({ campo }: { campo: string }) {
   const modelos = marca && marca !== OTRA ? (catalogo?.[marca] ?? []) : [];
   const marcaLibre = marca === OTRA;
   const modeloLibre = marcaLibre || modelo === OTRA;
-  const etiq = "flex flex-col gap-2 text-sm font-semibold";
+  const etiq = etiqueta;
 
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className={`grid gap-5 ${columnas}`}>
       <label className={etiq}>
         Marca
         <select
@@ -43,6 +53,7 @@ export function SelectorCoche({ campo }: { campo: string }) {
           <option value="" disabled>
             {catalogo ? "Elige la marca" : "Cargando marcas…"}
           </option>
+          {marca && marca !== OTRA && catalogo && !marcas.includes(marca) && <option value={marca}>{marca}</option>}
           {marcas.map((m) => (
             <option key={m} value={m}>
               {m}
@@ -70,6 +81,7 @@ export function SelectorCoche({ campo }: { campo: string }) {
               <option value="" disabled>
                 {marca ? "Elige el modelo" : "Primero elige la marca"}
               </option>
+              {modelo && modelo !== OTRA && !modelos.includes(modelo) && <option value={modelo}>{modelo}</option>}
               {modelos.map((m) => (
                 <option key={m} value={m}>
                   {m}
@@ -84,7 +96,7 @@ export function SelectorCoche({ campo }: { campo: string }) {
 
       <label className={etiq}>
         Año
-        <select name="anio" defaultValue="" className={campo}>
+        <select name="anio" defaultValue={inicial?.anio ? String(inicial.anio) : ""} className={campo}>
           <option value="">Elige el año</option>
           {ANIOS.map((a) => (
             <option key={a} value={a}>

@@ -34,7 +34,7 @@ export type Evento = {
   plazas_totales: number | null;
 };
 
-const CAMPOS =
+export const CAMPOS_EVENTO =
   "id, slug, serie, titulo, subtitulo, tipo, texto_destacado, resumen, poster_url, hero_tipo, hero_url, fecha_inicio, fecha_fin, lugar_salida, distancia_km, recorrido_titulo, recorrido_texto, recorrido_foto_url, salida_nombre, salida_media_url, comida_nombre, comida_media_url, salida_texto, comida_texto, hoteles_titulo, hoteles_texto, hoteles_media_url, estilo, plazas_totales";
 
 // Eventos publicados y visibles en la web. Se refrescan al guardar en el panel (etiqueta "eventos").
@@ -44,7 +44,7 @@ export async function eventosWeb(): Promise<{ proximos: Evento[]; pasados: Event
   cacheLife("hours");
   const { data } = await clientePublico()
     .from("eventos")
-    .select(CAMPOS)
+    .select(CAMPOS_EVENTO)
     .eq("publicado", true)
     .eq("visible_en_web", true)
     .order("fecha_inicio", { ascending: true });
@@ -63,7 +63,7 @@ export async function eventoPorSlug(slug: string): Promise<Evento | null> {
   cacheLife("hours");
   const { data } = await clientePublico()
     .from("eventos")
-    .select(CAMPOS)
+    .select(CAMPOS_EVENTO)
     .eq("slug", slug)
     .eq("publicado", true)
     .eq("visible_en_web", true)

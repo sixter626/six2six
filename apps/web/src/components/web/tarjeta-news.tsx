@@ -4,9 +4,9 @@ import type { Post } from "@/lib/contenido";
 import { CATEGORIAS } from "@/lib/contenido";
 import { fechaEvento } from "@/lib/fechas";
 
-export function TarjetaNews({ p, oscuro = false }: { p: Post; oscuro?: boolean }) {
+export function TarjetaNews({ p, oscuro = false, base = "/news" }: { p: Post; oscuro?: boolean; base?: string }) {
   return (
-    <Link href={`/news/${p.slug}`} className="group flex flex-col gap-3">
+    <Link href={`${base}/${p.slug}`} className="group flex flex-col gap-3">
       <span className={`relative block aspect-[4/3] overflow-hidden rounded-[10px] ${oscuro ? "bg-superficie-oscura" : "bg-superficie"}`}>
         {p.portada_url && (
           <Image
