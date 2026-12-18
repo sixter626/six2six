@@ -23,7 +23,7 @@ export default async function Admision() {
           {/* Foto de fondo: Europe Tour 2026 */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/admision/presentate.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
-          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.55)_0%,rgba(11,11,12,0.35)_40%,rgba(11,11,12,0.9)_100%)]" />
+          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.85)_0%,rgba(11,11,12,0.55)_35%,rgba(11,11,12,0.15)_60%,rgba(11,11,12,0.85)_100%)]" />
           <Link href="/membership" className="relative text-sm font-semibold text-[#D7DADD] hover:text-blanco">
             ← Volver a Membership
           </Link>
