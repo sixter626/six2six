@@ -63,8 +63,8 @@ export async function Cabecera({ solida = false }: { solida?: boolean }) {
             Hazte miembro
           </Link>
         </div>
-        <Link href="/menu" aria-label="Abrir menú" className="-mr-2.5 flex h-11 w-11 items-center justify-center md:hidden">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+        <Link href="/menu" aria-label="Abrir menú" className="-mr-2.5 flex h-12 w-12 items-center justify-center md:hidden">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </Link>

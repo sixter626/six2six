@@ -1,9 +1,10 @@
 import { MenuMovil } from "@/vistas/menu-movil";
 import { enlaceEuropeTour } from "@/lib/eventos";
+import { MenuDesplegables } from "@/components/web/menu-desplegables";
 
 export const metadata = { title: "Menú · SIX2SIX" };
 
-// Menú móvil a pantalla completa (canvas "Menú abierto · Móvil"): Europe Tour y Sobre 6to6 desplegados.
+// Menú móvil a pantalla completa (canvas "Menú abierto · Móvil"): Europe Tour y Sobre 6to6 desplegables.
 export default async function Menu() {
   const proxima = await enlaceEuropeTour();
   const d = {
@@ -20,5 +21,10 @@ export default async function Menu() {
       { titulo: "Sponsors y Partners", texto: "Las marcas que nos acompañan", href: "/sponsors" },
     ],
   };
-  return <MenuMovil d={d} />;
+  return (
+    <>
+      <MenuMovil d={d} />
+      <MenuDesplegables />
+    </>
+  );
 }
