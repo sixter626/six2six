@@ -163,9 +163,6 @@ export function HomeMovil({ d }: { d: any }) {
             <br />
             comunidad
           </h2>
-          <p style={{ margin: "0", fontSize: "13px", lineHeight: "1.5", color: "#C4C7CA" }}>
-            Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
-          </p>
           <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 12px", fontSize: "12px", lineHeight: "1.3", color: "#E4E6E8" }}>
             <li style={{ display: "flex", gap: "6px", alignItems: "flex-start" }}>
               <svg width="14" height="14" style={{ flex: "0 0 auto", marginTop: "1px" }} viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -253,12 +250,12 @@ export function HomeMovil({ d }: { d: any }) {
                 <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#C4C7CA" }}>
                   Descárgala y accede con el email de tu invitación: eventos, inscripciones y tu carnet.
                 </span>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                <div style={{ display: "flex", flexWrap: "nowrap", gap: "8px" }}>
                   <a href={d.app.ios} target="_blank" rel="noopener" aria-label="Descárgala en App Store" style={{ display: "block", lineHeight: "0" }}>
-                    <img src="/tiendas/app-store.png" alt="Descárgala en App Store" style={{ height: "48px", width: "auto", display: "block" }} />
+                    <img src="/tiendas/app-store.png" alt="Descárgala en App Store" style={{ height: "36px", width: "auto", display: "block" }} />
                   </a>
                   <a href={d.app.android} target="_blank" rel="noopener" aria-label="Disponible en Google Play" style={{ display: "block", lineHeight: "0" }}>
-                    <img src="/tiendas/google-play.png" alt="Disponible en Google Play" style={{ height: "48px", width: "auto", display: "block" }} />
+                    <img src="/tiendas/google-play.png" alt="Disponible en Google Play" style={{ height: "36px", width: "auto", display: "block" }} />
                   </a>
                 </div>
               </div>
