@@ -71,7 +71,7 @@ export function AltaInsider() {
             >
               Tu email
             </label>
-            <div className="flex flex-col gap-2 rounded-full bg-white/10 p-1.5 ring-1 ring-white/20 focus-within:ring-verde sm:flex-row">
+            <div className="flex flex-col gap-2 rounded-[28px] bg-blanco p-1.5 ring-2 ring-transparent focus-within:ring-verde sm:flex-row sm:rounded-full">
               <input
                 id="insider-email"
                 type="email"
@@ -84,7 +84,7 @@ export function AltaInsider() {
                   setEmail(e.target.value);
                   if (estado === "error") setEstado("inicio");
                 }}
-                className="h-12 min-w-0 flex-1 bg-transparent px-5 text-base text-blanco outline-none placeholder:text-white/40"
+                className="h-12 min-w-0 flex-1 bg-transparent px-5 text-base text-negro outline-none placeholder:text-[#8A8F94]"
               />
               <button
                 type="submit"
