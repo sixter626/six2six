@@ -75,9 +75,9 @@ function Seccion({ titulo, href, texto }: { titulo: string; href?: string; texto
   );
 }
 
-function Destacado({ etiqueta, titulo, meta, cta, href, foto, esPoster = false, fondo = "#2A2C2F" }: { etiqueta: string; titulo: string; meta: string; cta: string; href: string; foto: string | null; esPoster?: boolean; fondo?: string }) {
+function Destacado({ etiqueta, titulo, meta, cta, href, foto, esPoster = false, vertical = false, fondo = "#2A2C2F" }: { etiqueta: string; titulo: string; meta: string; cta: string; href: string; foto: string | null; esPoster?: boolean; vertical?: boolean; fondo?: string }) {
   return (
-    <Link href={href} className={`relative flex flex-col justify-end overflow-hidden rounded-[10px] text-blanco ${esPoster ? "aspect-[3/4] w-[340px] self-start xl:w-[380px]" : "min-h-[420px] w-[400px] self-start xl:w-[440px]"}`} style={{ background: fondo }}>
+    <Link href={href} className={`relative flex flex-col justify-end overflow-hidden rounded-[10px] text-blanco ${esPoster || vertical ? "aspect-[3/4] w-[340px] self-start xl:w-[380px]" : "min-h-[420px] w-[400px] self-start xl:w-[440px]"}`} style={{ background: fondo }}>
       <Foto src={foto} />
       {/* Un póster ya lleva su título y fechas: solo se le añade el botón */}
       <span className={`absolute inset-0 ${esPoster ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_70%,rgba(0,0,0,0.6)_100%)]" : "bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.85)_100%)]"}`} />
@@ -196,7 +196,7 @@ function Panel({ clave, d }: { clave: Clave; d: DatosMegamenu }) {
       </div>
     );
     destacado = (
-      <Destacado etiqueta="COMUNIDAD SIX2SIX" titulo="Únete a la comunidad" meta="Membership Anual: calendario completo, app y ventajas." cta="Hazte miembro" href="/membership" foto={null} />
+      <Destacado etiqueta="COMUNIDAD SIX2SIX" titulo="Únete a la comunidad" meta="Membership Anual: calendario completo, app y ventajas." cta="Hazte miembro" href="/membership" foto="/megamenu/comunidad.jpg" vertical />
     );
   }
 
