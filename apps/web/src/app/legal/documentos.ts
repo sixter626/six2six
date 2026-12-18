@@ -148,6 +148,12 @@ export const DOCUMENTOS = [
         "p": [
           "[Ley y jurisdicción]"
         ]
+      },
+      {
+        "h": "Fuentes de datos",
+        "p": [
+          "El catálogo de marcas y modelos del formulario de admisión procede de @meterapp/vehicle-db (CC BY 4.0), que reúne datos de la NHTSA de EE. UU. (Vehicle Product Information Catalog), del Department for Transport y la DVLA del Reino Unido (Open Government Licence v3.0), del Australian Government Green Vehicle Guide, de la JPJ de Malasia vía data.gov.my (CC BY 4.0) y de SENATRAN (Brasil). Los nombres de marcas y modelos son marcas registradas de sus titulares."
+        ]
       }
     ]
   }

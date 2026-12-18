@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { crearClienteNavegador } from "@/lib/supabase/client";
+import { SelectorCoche } from "@/components/web/selector-coche";
 
 type Opcion = { slug: string; nombre: string; meta: string; tipo: string };
 
@@ -62,11 +63,7 @@ export function FormularioAdmision({ eventos }: { eventos: Opcion[] }) {
       </fieldset>
       <fieldset className="flex flex-col gap-5">
         <legend className="pb-4 text-xs font-bold tracking-[0.16em] text-gris-oscuro">TU DEPORTIVO</legend>
-        <div className="grid gap-5 md:grid-cols-3">
-          <label className={ETIQ}>Marca<input name="marca" required className={CAMPO} /></label>
-          <label className={ETIQ}>Modelo<input name="modelo" required className={CAMPO} /></label>
-          <label className={ETIQ}>Año<input name="anio" type="number" min={1950} max={2030} className={CAMPO} /></label>
-        </div>
+        <SelectorCoche campo={CAMPO} />
         <label className={ETIQ}>¿Te presenta algún Sixter?<input name="padrino" placeholder="Nombre del Sixter" className={CAMPO} /></label>
       </fieldset>
       {eventos.length > 0 && (
