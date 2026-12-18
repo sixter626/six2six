@@ -27,8 +27,8 @@ const tarjeta = (e: Evento, titulo = e.titulo): TarjetaMenu => ({
   titulo,
   meta: `${fechaEvento(e.fecha_inicio, e.fecha_fin)} · ${etiquetaTipo(e.tipo)}`,
   etiqueta: etiquetaTipo(e.tipo).toUpperCase(),
-  foto: fotoDe(e),
-  esPoster: !(e.hero_tipo === "imagen" && e.hero_url),
+  foto: e.poster_url ?? fotoDe(e),
+  esPoster: !!e.poster_url,
 });
 
 // Datos del megamenú: próximos eventos y Europe Tour (los mismos que ven Eventos y Ediciones pasadas).

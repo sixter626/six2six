@@ -77,7 +77,7 @@ function Seccion({ titulo, href, texto }: { titulo: string; href?: string; texto
 
 function Destacado({ etiqueta, titulo, meta, cta, href, foto, esPoster = false, fondo = "#2A2C2F" }: { etiqueta: string; titulo: string; meta: string; cta: string; href: string; foto: string | null; esPoster?: boolean; fondo?: string }) {
   return (
-    <Link href={href} className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[10px] text-blanco" style={{ background: fondo }}>
+    <Link href={href} className={`relative flex flex-col justify-end overflow-hidden rounded-[10px] text-blanco ${esPoster ? "aspect-[3/4] w-[340px] self-start xl:w-[380px]" : "min-h-[420px] w-[400px] self-start xl:w-[440px]"}`} style={{ background: fondo }}>
       <Foto src={foto} />
       {/* Un póster ya lleva su título y fechas: solo se le añade el botón */}
       <span className={`absolute inset-0 ${esPoster ? "bg-[linear-gradient(180deg,rgba(0,0,0,0)_70%,rgba(0,0,0,0.6)_100%)]" : "bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.85)_100%)]"}`} />
@@ -149,11 +149,11 @@ function Panel({ clave, d }: { clave: Clave; d: DatosMegamenu }) {
     ) : null;
   } else if (clave === "et") {
     centro = (
-      <div className="flex flex-col gap-3.5">
+      <div className="flex h-full flex-col gap-3.5">
         <Seccion titulo="EDICIONES PASADAS" href="/europe-tour/ediciones-pasadas" texto="Ver todas" />
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid min-h-[360px] flex-1 grid-cols-2 grid-rows-2 gap-4">
           {d.ediciones.map((e) => (
-            <Link key={e.href} href={e.href} className="relative flex aspect-[16/10] flex-col justify-end overflow-hidden rounded-[10px] bg-[#2A2C2F] p-4">
+            <Link key={e.href} href={e.href} className="relative flex h-full flex-col justify-end overflow-hidden rounded-[10px] bg-[#2A2C2F] p-4">
               <Foto src={e.foto} />
               <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_40%,rgba(0,0,0,0.75)_100%)]" />
               <span className="titulo relative text-[32px] leading-none">{e.titulo}</span>
@@ -201,7 +201,7 @@ function Panel({ clave, d }: { clave: Clave; d: DatosMegamenu }) {
   }
 
   return (
-    <div className="grid grid-cols-[300px_minmax(0,1fr)_400px] items-start gap-12 px-10 pb-11 pt-9 xl:grid-cols-[320px_minmax(0,1fr)_440px]">
+    <div className="grid grid-cols-[300px_minmax(0,1fr)_auto] items-stretch gap-12 px-10 pb-11 pt-9 xl:grid-cols-[320px_minmax(0,1fr)_auto]">
       {columnaEnlaces}
       {centro}
       {destacado ?? <span />}
