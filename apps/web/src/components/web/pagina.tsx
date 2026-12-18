@@ -10,24 +10,33 @@ export function CabeceraPagina({
   titulo,
   entradilla,
   imagen,
+  video,
   children,
 }: {
   antetitulo?: string;
   titulo: ReactNode;
   entradilla?: string;
   imagen?: string;
+  /** Vídeo de fondo (mp4), en bucle y sin sonido */
+  video?: string;
   children?: ReactNode;
 }) {
+  const fondo = !!(imagen || video);
   // Sin overflow-hidden: el megamenú de la cabecera debe poder salir por debajo
   return (
     <div className="relative bg-negro text-blanco">
-      {imagen && (
+      {video ? (
+        <>
+          <video src={video} poster={imagen} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.55)_0%,rgba(11,11,12,0.35)_45%,rgba(11,11,12,0.85)_100%)]" />
+        </>
+      ) : imagen ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={imagen} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-      )}
+      ) : null}
       <div className="relative">
-        <Cabecera solida={!imagen} />
-        <div className={`px-5 pb-14 md:px-10 md:pb-20 ${imagen ? "pt-40 md:pt-56" : "pt-10 md:pt-16"}`}>
+        <Cabecera solida={!fondo} />
+        <div className={`px-5 pb-14 md:px-10 md:pb-20 ${fondo ? "pt-40 md:pt-56" : "pt-10 md:pt-16"}`}>
           {antetitulo && <span className="text-xs font-bold tracking-[0.16em] text-verde">{antetitulo}</span>}
           <h1 className="titulo mt-3 max-w-5xl text-5xl md:text-[88px]">{titulo}</h1>
           {entradilla && <p className="mt-5 max-w-2xl text-lg text-[#E4E6E8] md:text-xl">{entradilla}</p>}

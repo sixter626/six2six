@@ -26,6 +26,8 @@ export default function Membership() {
         antetitulo="MEMBERSHIP · DESDE 2006"
         titulo="Sixters"
         entradilla="La comunidad nº1 de propietarios y aficionados a los supercars de habla hispana."
+        // Vídeo del hero de la Home de la web anterior (Wix)
+        video="https://video.wixstatic.com/video/c59172_7f215701cd2540618589b58264f959f3/480p/mp4/file.mp4"
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/admision" className="rounded-full bg-verde px-8 py-4 font-bold">
