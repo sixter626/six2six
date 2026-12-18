@@ -121,7 +121,7 @@ export default async function Membership() {
             {["APP · CARNET DE MIEMBRO", "APP · EVENTOS E INSCRIPCIONES"].map((t, i) => (
               <div
                 key={t}
-                className={`flex h-[380px] w-[180px] items-center justify-center rounded-[22px] border-8 border-[#2A2C2F] bg-negro md:h-[560px] md:w-[280px] ${i ? "md:mb-12" : ""}`}
+                className={`flex h-[290px] w-[136px] items-center justify-center rounded-[18px] sm:h-[380px] sm:w-[180px] md:rounded-[22px] border-8 border-[#2A2C2F] bg-negro md:h-[560px] md:w-[280px] ${i ? "md:mb-12" : ""}`}
               >
                 <span className="p-5 text-center text-xs text-[#6B7075]">[{t}]</span>
               </div>
