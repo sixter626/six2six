@@ -22,7 +22,8 @@ const CODIGO: Record<string, string> = {
   "Bosnia": "ba",
   "Serbia": "rs",
   "Albania": "al",
-  "Rumanía": "ro"
+  "Rumanía": "ro",
+  "Países Bajos": "nl"
 };
 
 export const LUGARES_ET: Record<string, string[]> = {
@@ -135,6 +136,12 @@ export const LUGARES_ET: Record<string, string[]> = {
     "Eslovenia",
     "Austria",
     "Italia"
+  ],
+  "2026": [
+    "Italia",
+    "Suiza",
+    "Alemania",
+    "Países Bajos"
   ]
 };
 
