@@ -1,9 +1,15 @@
 import Link from "next/link";
-import { CabeceraPagina, Foto, Pagina } from "@/components/web/pagina";
-import { ajustesHome } from "@/lib/home";
+import { Cabecera } from "@/components/web/cabecera";
+import { Pie } from "@/components/web/pie";
 import { AltaInsider } from "@/components/web/alta-insider";
+import { ajustesHome } from "@/lib/home";
 
+// Membership (Hazte miembro). Diseño del canvas "HazteMiembro" (modo oscuro) con los textos actuales:
+// «Únete a la comunidad» con sus ventajas, los dos pasos (miembro → app), botones de las tiendas
+// y el alta como Sixter Insider.
 export const metadata = { title: "Membership · SIX2SIX" };
+
+const VIDEO_HERO = "https://video.wixstatic.com/video/c59172_7f215701cd2540618589b58264f959f3/480p/mp4/file.mp4";
 
 // Las ventajas del Membership Anual (las mismas que en «Únete a la comunidad» de la Home)
 const VENTAJAS = [
@@ -16,8 +22,25 @@ const VENTAJAS = [
   "Ventas privadas en productos y coches",
 ];
 
+const CRITERIOS = [
+  { n: "01", t: "Un deportivo de altas prestaciones", d: "[CRITERIO A DEFINIR]" },
+  { n: "02", t: "Una presentación", d: "Que un Sixter te presente suma." },
+  { n: "03", t: "Afinidad con la comunidad", d: "Conducción responsable y buen ambiente." },
+  { n: "04", t: "Membership Anual", d: "Se activa en la app tras la aprobación." },
+];
+
+const KICKER = "text-xs font-semibold tracking-[0.24em] text-gris";
+const H2 = "titulo m-0 text-[30px] leading-none md:text-[40px]";
+const SECCION = "mx-auto max-w-[1360px] px-5 pt-[72px] md:px-10 md:pt-[120px]";
+
+const Flecha = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
 const Check = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00904F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-[3px] shrink-0">
     <path d="M5 12l5 5L20 7" />
   </svg>
 );
@@ -37,74 +60,88 @@ function Tiendas({ ios, android }: { ios: string; android: string }) {
   );
 }
 
-const CRITERIOS = [
-  { n: "01", t: "Un deportivo de altas prestaciones", d: "[CRITERIO A DEFINIR]" },
-  { n: "02", t: "Una presentación", d: "Que un Sixter te presente suma." },
-  { n: "03", t: "Afinidad con la comunidad", d: "Conducción responsable y buen ambiente." },
-  { n: "04", t: "Membership Anual", d: "Se activa en la app tras la aprobación." },
-];
-
 export default async function Membership() {
   const { app } = await ajustesHome();
-  const ios = app?.ios || "/membership#app";
-  const android = app?.android || "/membership#app";
+  const ios = app?.ios || "#app";
+  const android = app?.android || "#app";
+
   return (
-    <Pagina>
-      <CabeceraPagina
-        antetitulo="MEMBERSHIP · DESDE 2006"
-        titulo="Sixters"
-        entradilla="La comunidad nº1 de propietarios y aficionados a los supercars de habla hispana."
-        // Vídeo del hero de la Home de la web anterior (Wix)
-        video="https://video.wixstatic.com/video/c59172_7f215701cd2540618589b58264f959f3/480p/mp4/file.mp4"
-      >
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/admision" className="rounded-full bg-verde px-8 py-4 font-bold">
-            Solicitar admisión
-          </Link>
-          <Link href="#app" className="rounded-full border border-white/70 px-8 py-4 font-bold">
-            He recibido mi invitación
-          </Link>
+    <div className="bg-negro text-blanco">
+      {/* HERO */}
+      <section className="relative flex min-h-[680px] items-end bg-[#141517] md:min-h-[820px]">
+        <video src={VIDEO_HERO} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.35)_0%,rgba(11,11,12,0.95)_100%)]" />
+        <Cabecera />
+        <div className="relative mx-auto flex w-full max-w-[1360px] flex-wrap items-end justify-between gap-12 px-5 pt-[140px] pb-14 md:px-10 md:pt-[200px] md:pb-[88px]">
+          <div className="flex max-w-[720px] flex-col gap-[22px]">
+            <span className={KICKER}>MEMBERSHIP · DESDE 2006</span>
+            <h1 className="titulo m-0 text-[50px] leading-[0.86] tracking-[-0.01em] md:text-[112px]">Sixters</h1>
+            <p className="m-0 max-w-[560px] text-lg leading-normal font-light text-[#D7DADD] md:text-[22px]">
+              La comunidad nº1 de propietarios y aficionados a los supercars de habla hispana.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3.5 sm:w-auto sm:min-w-[300px]">
+            <Link href="/admision" className="flex h-14 items-center justify-between gap-6 rounded-full bg-blanco px-7 text-[15px] font-semibold text-negro">
+              Solicitar admisión
+              <Flecha />
+            </Link>
+            <a href="#app" className="flex h-14 items-center justify-between gap-6 rounded-full border border-white/40 px-7 text-[15px] font-semibold">
+              He recibido mi invitación
+              <Flecha />
+            </a>
+          </div>
         </div>
-      </CabeceraPagina>
-      <main>
-        {/* Únete a la comunidad: propuesta de valor, ventajas y los dos pasos (miembro → app) */}
-        <section className="px-5 py-16 md:px-10 md:py-24">
-          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
-            <div className="flex flex-col gap-6">
-              <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">COMUNIDAD SIX2SIX</span>
-              <h2 className="titulo text-4xl leading-[0.95] md:text-6xl">Únete a la comunidad</h2>
-              <p className="max-w-2xl text-lg leading-relaxed text-gris-oscuro md:text-xl">
-                Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el
-                Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
-              </p>
-              <ul className="mt-2 grid gap-x-8 gap-y-4 border-t border-linea pt-6 sm:grid-cols-2">
-                {VENTAJAS.map((v) => (
-                  <li key={v} className="flex items-start gap-2.5 text-base font-medium">
-                    <Check />
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <ol className="flex flex-col rounded-[10px] bg-superficie p-6 md:p-10">
-              <li className="flex gap-4">
-                <div className="flex flex-col items-center">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-verde text-[15px] font-extrabold text-blanco">1</span>
-                  <span className="mt-2 min-h-6 w-0.5 flex-1 bg-linea" />
-                </div>
-                <div className="flex flex-col gap-2.5 pb-8">
-                  <span className="text-lg font-extrabold">Hazte miembro</span>
-                  <span className="text-[15px] leading-normal text-gris-oscuro">Solicita tu plaza. Cuando se apruebe, activas tu Membership Anual.</span>
-                  <Link href="/admision" className="mt-1 flex h-12 items-center self-start rounded-full bg-verde px-6 text-[15px] font-bold text-blanco">
+      </section>
+
+      {/* ÚNETE A LA COMUNIDAD: propuesta de valor y ventajas */}
+      <section className={`${SECCION} flex flex-wrap gap-14`}>
+        <div className="flex flex-[1_1_320px] flex-col gap-4">
+          <span className={KICKER}>COMUNIDAD SIX2SIX</span>
+          <h2 className={H2}>Únete a la comunidad</h2>
+          <p className="m-0 max-w-[520px] text-base leading-[1.65] font-light text-[#B4B8BC] md:text-[17px]">
+            Para garantizar el ambiente familiar en la comunidad Sixter requerimos a todos los participantes hacerse Miembro para poder inscribirse en los eventos. Con el
+            Membership Anual entras en el calendario completo, la app y todas las ventajas de formar parte de la comunidad.
+          </p>
+        </div>
+        <ul className="m-0 grid flex-[2_1_640px] list-none grid-cols-1 gap-x-12 p-0 sm:grid-cols-2">
+          {VENTAJAS.map((v) => (
+            <li key={v} className="flex items-start gap-3 border-t border-white/[0.14] py-[22px] text-[17px] font-semibold md:py-[26px] md:text-[19px]">
+              <Check />
+              {v}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* CÓMO SE ENTRA: dos pasos y la app */}
+      <section id="app" className={`${SECCION} scroll-mt-6`}>
+        <div className="flex flex-wrap items-center gap-10 rounded-[10px] bg-[#141517] p-6 md:gap-16 md:p-16">
+          <div className="mx-auto flex h-[480px] w-[240px] shrink-0 items-center justify-center rounded-[10px] border-8 border-[#2A2C2F] bg-negro md:mx-0 md:h-[560px] md:w-[280px]">
+            <span className="p-5 text-center text-xs text-[#6B7075]">[APP · CARNET DE MIEMBRO]</span>
+          </div>
+          <div className="flex flex-[1_1_440px] flex-col gap-5">
+            <span className={KICKER}>LA APP DE MIEMBROS</span>
+            <h2 className={H2}>Todo, en privado</h2>
+            <p className="m-0 max-w-[560px] text-lg leading-[1.65] font-light text-[#D7DADD]">
+              Membership Anual, reservas, documentación, facturas y avisos: todo pasa por la app.
+            </p>
+            <ol className="m-0 mt-2 flex list-none flex-col p-0">
+              <li className="flex gap-4 border-t border-white/[0.14] py-6">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-verde text-[15px] font-extrabold">1</span>
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-lg font-bold">Hazte miembro</span>
+                  <span className="text-[15px] leading-normal font-light text-[#B4B8BC]">Solicita tu plaza. Cuando se apruebe, activas tu Membership Anual.</span>
+                  <Link href="/admision" className="mt-1 flex h-12 items-center gap-3 self-start rounded-full bg-verde px-6 text-[15px] font-semibold">
                     Solicitar admisión
+                    <Flecha />
                   </Link>
                 </div>
               </li>
-              <li className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-verde text-[15px] font-extrabold text-blanco">2</span>
+              <li className="flex gap-4 border-t border-white/[0.14] pt-6">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-verde text-[15px] font-extrabold">2</span>
                 <div className="flex flex-col gap-2.5">
-                  <span className="text-lg font-extrabold">Entra en la app</span>
-                  <span className="text-[15px] leading-normal text-gris-oscuro">
+                  <span className="text-lg font-bold">Entra en la app</span>
+                  <span className="text-[15px] leading-normal font-light text-[#B4B8BC]">
                     Descárgala y accede con el email de tu invitación: eventos, inscripciones y tu carnet.
                   </span>
                   <div className="mt-1">
@@ -114,49 +151,50 @@ export default async function Membership() {
               </li>
             </ol>
           </div>
-        </section>
-        <section id="app" className="bg-negro px-5 py-20 text-blanco md:px-10">
-          <div className="mx-auto grid max-w-[1344px] items-center gap-10 md:grid-cols-2">
-            <div className="flex flex-col gap-5">
-              <span className="text-xs font-bold tracking-[0.16em] text-verde">LA APP DE MIEMBROS</span>
-              <h2 className="titulo text-4xl md:text-5xl">Todo, en privado</h2>
-              <p className="text-lg text-gris">Membership Anual, reservas, documentación, facturas y avisos: todo pasa por la app.</p>
-              <p className="font-semibold">¿Tienes invitación? Entra con ese mismo email.</p>
-              <Tiendas ios={ios} android={android} />
-            </div>
-            <Foto etiqueta="APP · CARNET DE MIEMBRO" className="aspect-[4/3]" />
+        </div>
+      </section>
+
+      {/* ADMISIÓN */}
+      <section className={`${SECCION} flex flex-wrap gap-14`}>
+        <div className="flex flex-[1_1_320px] flex-col gap-4">
+          <span className={KICKER}>ADMISIÓN</span>
+          <h2 className={H2}>Qué valoramos</h2>
+          <p className="m-0 text-base leading-[1.6] font-light text-[#B4B8BC]">Las plazas son limitadas. Cuidamos quién entra.</p>
+        </div>
+        <ol className="m-0 flex-[2_1_640px] list-none p-0">
+          {CRITERIOS.map((c) => (
+            <li key={c.n} className="flex gap-8 border-t border-white/[0.14] py-7">
+              <span className="w-10 shrink-0 font-medium text-[15px] text-[#6B7075]">{c.n}</span>
+              <span className="flex flex-col gap-2">
+                <span className="text-[19px] font-semibold">{c.t}</span>
+                <span className="text-[15px] leading-[1.6] font-light text-[#B4B8BC]">{c.d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* SIXTER INSIDER */}
+      <section id="insider" className={`${SECCION} scroll-mt-6`}>
+        <AltaInsider />
+      </section>
+
+      {/* CIERRE: SOLICITAR ADMISIÓN */}
+      <section className="mx-auto max-w-[1360px] px-5 py-[72px] md:px-10 md:py-[120px]">
+        <div className="flex flex-wrap items-end justify-between gap-10">
+          <div className="flex max-w-[680px] flex-col gap-4">
+            <span className={KICKER}>SOLICITUD DE ADMISIÓN</span>
+            <h2 className="titulo m-0 text-[40px] leading-[0.95] md:text-[56px]">Preséntate</h2>
+            <p className="m-0 text-lg leading-[1.6] font-light text-[#B4B8BC]">Cuéntanos quién eres y qué conduces.</p>
           </div>
-        </section>
-        <section className="mx-auto flex flex-col gap-8 px-5 py-20 md:px-10">
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold tracking-[0.16em] text-verde-texto">ADMISIÓN</span>
-            <h2 className="titulo text-4xl md:text-5xl">Qué valoramos</h2>
-            <p className="text-lg text-gris-oscuro">Las plazas son limitadas. Cuidamos quién entra.</p>
-          </div>
-          <ol className="grid gap-6 md:grid-cols-4">
-            {CRITERIOS.map((c) => (
-              <li key={c.n} className="flex flex-col gap-2 border-t-2 border-negro pt-4">
-                <span className="titulo text-3xl text-verde-texto">{c.n}</span>
-                <span className="text-lg font-bold">{c.t}</span>
-                <span className="text-gris-oscuro">{c.d}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section id="insider" className="px-5 pb-20 md:px-10">
-          <AltaInsider />
-        </section>
-        <section className="bg-negro px-5 py-20 text-blanco md:px-10 md:py-28">
-          <div className="mx-auto flex max-w-[1344px] flex-col items-start gap-5">
-            <span className="text-xs font-bold tracking-[0.16em] text-verde">SOLICITUD DE ADMISIÓN</span>
-            <h2 className="titulo text-4xl md:text-6xl">Preséntate</h2>
-            <p className="text-lg text-gris">Cuéntanos quién eres y qué conduces.</p>
-            <Link href="/admision" className="rounded-full bg-verde px-8 py-4 font-bold">
-              Solicitar admisión
-            </Link>
-          </div>
-        </section>
-      </main>
-    </Pagina>
+          <Link href="/admision" className="flex h-14 items-center gap-6 rounded-full bg-blanco px-7 text-[15px] font-semibold text-negro">
+            Solicitar admisión
+            <Flecha />
+          </Link>
+        </div>
+      </section>
+
+      <Pie />
+    </div>
   );
 }
