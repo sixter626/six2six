@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
+import { euros, exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
 import { fechaCorta } from "@/lib/fechas";
 import { PANTALLA, SECCION } from "@/components/app/estilos";
 import { Interruptor } from "./interruptor";
+import { GestionarMembership } from "./gestionar";
 
 export const metadata = { title: "Perfil · SIX2SIX" };
 
@@ -41,8 +42,9 @@ function progresoDe(m: { periodo_inicio: string; periodo_fin: string }) {
 
 async function Perfil() {
   const { supabase, perfil } = await exigirMiembro();
-  const [membership, { count: fiscales }, { count: facturas }, { count: eventos }] = await Promise.all([
+  const [membership, { data: saldo }, { count: fiscales }, { count: facturas }, { count: eventos }] = await Promise.all([
     membershipActual(supabase, perfil.id),
+    supabase.rpc("mi_saldo"),
     supabase.from("datos_facturacion").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id),
     supabase.from("facturas").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id),
     supabase.from("inscripciones").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id).neq("estado", "cancelada"),
@@ -79,7 +81,9 @@ async function Perfil() {
           </div>
           <span className="text-[13px] text-[#B4B8BC]">
             {membership
-              ? `Renueva el ${fechaCorta(membership.periodo_fin)}${membership.renovacion_auto ? " · Renovación automática" : ""}`
+              ? membership.renovacion_auto
+                ? `Se renueva el ${fechaCorta(membership.periodo_fin)} · Renovación automática`
+                : `Activa hasta el ${fechaCorta(membership.periodo_fin)} · Renovación cancelada`
               : equipo
                 ? "Entras como parte del equipo de SIX2SIX."
                 : "No hay ningún pago registrado."}
@@ -89,12 +93,17 @@ async function Perfil() {
               <div className="h-1 rounded-full bg-verde" style={{ width: `${progreso}%` }} />
             </div>
           )}
+          {membership && <GestionarMembership />}
         </div>
       </section>
 
       <section className="flex flex-col gap-2 px-5 pt-7">
         <h2 className={SECCION}>Mis datos</h2>
         <div className={GRUPO}>
+          <div className={FILA}>
+            <span>Saldo para eventos</span>
+            <span className="font-semibold">{euros(Number(saldo ?? 0))}</span>
+          </div>
           <Fila href="/app/perfil/datos" texto="Datos personales" />
           <Fila href="/app/perfil/facturacion" texto="Perfiles de facturación" valor={fiscales ?? 0} />
           <Fila href="/app/perfil/facturas" texto="Facturas" valor={facturas ?? 0} />

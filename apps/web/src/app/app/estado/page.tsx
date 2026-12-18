@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Check } from "lucide-react";
-import { sesionApp, puedeEntrar, NIVELES } from "@/lib/app";
+import { sesionApp, puedeEntrar } from "@/lib/app";
 import { LogoApp } from "@/components/app/barra";
 import { CAJA, PANTALLA, TEXTO, TITULO } from "@/components/app/estilos";
 import { fechaCorta } from "@/lib/fechas";
-import { Activar } from "./activar";
+import { Activar, Procesando } from "./activar";
 
 export const metadata = { title: "SIX2SIX · Miembros" };
 
@@ -31,18 +31,53 @@ function Cabeza() {
 
 // Pantalla para quien entra sin Membership activa: solicitud en revisión, sin invitación,
 // invitado (activar Membership) o Membership caducada.
-async function Estado() {
+async function Estado({ searchParams }: { searchParams: Promise<{ pago?: string }> }) {
   const { supabase, perfil } = await sesionApp();
   if (puedeEntrar(perfil)) redirect("/app");
 
+  if (perfil.nivel === "insider" && perfil.estado !== "en_revision" && perfil.estado !== "sin_acceso") {
+    return (
+      <div className="flex flex-col gap-6">
+        <Cabeza />
+        <div className="flex flex-col gap-3">
+          <span className="text-[11px] font-semibold tracking-[0.2em] text-verde">SIXTER INSIDER</span>
+          <h1 className={TITULO}>
+            Hola,
+            <br />
+            {perfil.nombre}
+          </h1>
+          <p className={TEXTO}>
+            Como Sixter Insider recibirás nuestras comunicaciones y novedades. La app, los eventos y el carnet son para los Sixters con Membership Anual.
+          </p>
+        </div>
+        <a href="/membership" className="text-sm font-semibold text-verde">
+          Conoce la Membership Sixter
+        </a>
+      </div>
+    );
+  }
+
   if (perfil.estado === "invitado" || perfil.estado === "caducado" || perfil.estado === "baja") {
-    const { data: fiscales } = await supabase
-      .from("datos_facturacion")
-      .select("id, tipo, nombre_fiscal, nif, direccion, codigo_postal, ciudad, provincia, pais")
-      .eq("perfil_id", perfil.id)
-      .order("predeterminado", { ascending: false })
-      .limit(1);
+    const [{ data: fiscales }, { data: precio }, { count: pagadas }] = await Promise.all([
+      supabase
+        .from("datos_facturacion")
+        .select("id, tipo, nombre_fiscal, nif, direccion, codigo_postal, ciudad, provincia, pais")
+        .eq("perfil_id", perfil.id)
+        .order("predeterminado", { ascending: false })
+        .limit(1),
+      supabase.from("precios_membership").select("cuota_anual, matricula").eq("nivel", "sixter").maybeSingle(),
+      supabase.from("memberships").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id).eq("estado", "pagado"),
+    ]);
     const renovar = perfil.estado !== "invitado";
+    const { pago } = await searchParams;
+    if (pago === "ok") {
+      return (
+        <div className="flex flex-col gap-6">
+          <Cabeza />
+          <Procesando />
+        </div>
+      );
+    }
     return (
       <div className="flex flex-col gap-6">
         <Cabeza />
@@ -56,10 +91,15 @@ async function Estado() {
           <p className={TEXTO}>
             {renovar
               ? "Renueva tu Membership Anual para volver a eventos, carnet y ventajas."
-              : `Activa tu Membership Anual como ${NIVELES[perfil.nivel]} para acceder a eventos, carnet y ventajas.`}
+              : "Activa tu Membership Anual como Sixter para acceder a eventos, carnet y ventajas."}
           </p>
         </div>
-        <Activar nombre={[perfil.nombre, perfil.apellidos].filter(Boolean).join(" ")} fiscal={fiscales?.[0] ?? null} />
+        <Activar
+          nombre={[perfil.nombre, perfil.apellidos].filter(Boolean).join(" ")}
+          fiscal={fiscales?.[0] ?? null}
+          cuota={Number(precio?.cuota_anual ?? 0)}
+          matricula={pagadas ? null : Number(precio?.matricula ?? 0)}
+        />
       </div>
     );
   }
@@ -145,11 +185,11 @@ async function Estado() {
   );
 }
 
-export default function PaginaEstado() {
+export default function PaginaEstado({ searchParams }: { searchParams: Promise<{ pago?: string }> }) {
   return (
     <main className={`${PANTALLA} px-6 pt-[max(env(safe-area-inset-top),20px)] pb-12`}>
       <Suspense fallback={<p className="pt-10 text-gris">Cargando…</p>}>
-        <Estado />
+        <Estado searchParams={searchParams} />
       </Suspense>
     </main>
   );

@@ -1,0 +1,11 @@
+# Edge Functions de SIX2SIX
+# Sin verificación JWT "legacy": membership-pago y membership-portal comprueban
+# la sesión del usuario en su código; stripe-webhook la firma de Stripe.
+[functions.membership-pago]
+verify_jwt = false
+
+[functions.membership-portal]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

@@ -46,7 +46,10 @@ export async function exigirMiembro() {
   return s;
 }
 
-export const puedeEntrar = (p: PerfilApp) => p.estado === "activo" || p.rol === "admin" || p.rol === "editor";
+// Entran los Sixters con Membership activa y el equipo. Sixter Insider no tiene app (solo comunicaciones).
+export const puedeEntrar = (p: PerfilApp) => (p.estado === "activo" && p.nivel === "sixter") || p.rol === "admin" || p.rol === "editor";
+
+export const euros = (n: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n);
 
 export const NIVELES: Record<string, string> = { sixter: "Sixter", insider: "Sixter Insider" };
 
