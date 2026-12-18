@@ -34,11 +34,11 @@ export function MenuMovil({ d }: { d: any }) {
         </a>
       </header>
       <nav aria-label="Principal" style={{ flex: "1 1 auto", padding: "16px 20px 0", display: "flex", flexDirection: "column" }}>
-        <a href="/eventos" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
+        <a href="/eventos" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase", textDecoration: "none" }}>
           Eventos
         </a>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "12px" }}>
-          <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#00904F", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", cursor: "pointer" }}>
+          <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase", cursor: "pointer" }}>
             Europe Tour
             {" "}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -62,7 +62,7 @@ export function MenuMovil({ d }: { d: any }) {
           </div>
         </div>
         <div style={{ borderBottom: "1px solid rgba(255,255,255,0.12)", paddingBottom: "12px" }}>
-          <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#00904F", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", cursor: "pointer" }}>
+          <button type="button" aria-expanded="true" style={{ width: "100%", minHeight: "64px", padding: "0", border: "0", background: "transparent", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase", cursor: "pointer" }}>
             Sobre 6to6
             {" "}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -85,10 +85,10 @@ export function MenuMovil({ d }: { d: any }) {
             ))}
           </div>
         </div>
-        <a href="/news" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
+        <a href="/news" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase", textDecoration: "none" }}>
           News
         </a>
-        <a href="https://shop.6to6motor.com" target="_blank" rel="noopener" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "28px", textTransform: "uppercase", textDecoration: "none" }}>
+        <a href="https://shop.6to6motor.com" target="_blank" rel="noopener" style={{ minHeight: "64px", display: "flex", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.12)", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "22px", textTransform: "uppercase", textDecoration: "none" }}>
           Shop
         </a>
       </nav>
