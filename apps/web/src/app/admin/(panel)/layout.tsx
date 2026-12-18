@@ -8,7 +8,7 @@ const SECCIONES = [
   { href: "/admin", label: "Resumen", lista: true },
   { href: "/admin/home", label: "Home", lista: true },
   { href: "/admin/eventos", label: "Eventos", lista: true },
-  { href: "#", label: "Solicitudes", lista: false },
+  { href: "/admin/solicitudes", label: "Solicitudes", lista: true },
   { href: "#", label: "Miembros", lista: false },
   { href: "#", label: "Inscripciones", lista: false },
   { href: "/admin/news", label: "News", lista: true },
