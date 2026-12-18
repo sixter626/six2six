@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { exigirEquipo } from "@/lib/equipo";
 import { crearClienteServidor } from "@/lib/supabase/server";
-import { NavPanel } from "@/components/admin/nav-panel";
+import { NavLista, NavPanel } from "@/components/admin/nav-panel";
 
 export const metadata = { title: "Panel · SIX2SIX" };
 
@@ -45,7 +45,7 @@ export default function LayoutPanel({ children }: { children: React.ReactNode })
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/six2six-horizontal-blanco.svg" alt="SIX2SIX" width={130} height={30} />
         </Link>
-        <Suspense fallback={<NavPanel />}>
+        <Suspense fallback={<NavLista />}>
           <NavConAvisos />
         </Suspense>
         <div className="mt-auto px-3">

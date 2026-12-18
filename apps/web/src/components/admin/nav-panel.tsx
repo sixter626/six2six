@@ -66,7 +66,11 @@ function activa(ruta: string) {
 }
 
 export function NavPanel({ solicitudesNuevas = 0 }: { solicitudesNuevas?: number }) {
-  const actual = activa(usePathname());
+  return <NavLista actual={activa(usePathname())} solicitudesNuevas={solicitudesNuevas} />;
+}
+
+// El menú sin leer la ruta: se usa mientras carga, sin ninguna sección marcada.
+export function NavLista({ actual, solicitudesNuevas = 0 }: { actual?: string; solicitudesNuevas?: number }) {
 
   return (
     <nav aria-label="Panel" className="-mx-2 flex gap-1 overflow-x-auto pb-1 md:mx-0 md:flex-col md:gap-5 md:overflow-visible md:pb-0">
