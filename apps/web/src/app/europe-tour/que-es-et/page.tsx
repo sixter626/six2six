@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CabeceraPagina, Foto, NavEuropeTour, Pagina } from "@/components/web/pagina";
+import { VideosEuropeTour } from "@/components/web/videos-europe-tour";
 
 export const metadata = { title: "Qué es ET · Europe Tour · SIX2SIX" };
 
@@ -125,6 +126,7 @@ export default function QueEsET() {
             </div>
           </div>
         </section>
+        <VideosEuropeTour />
       </main>
     </Pagina>
   );

@@ -48,3 +48,35 @@ export async function shortsCanal(cuantos = 8): Promise<Short[]> {
     return [];
   }
 }
+
+export type VideoLista = { id: string; titulo: string; foto: string; publicado: string };
+
+/** Lista "Europe Tour Videos" del canal 6to6TV. */
+export const LISTA_EUROPE_TOUR = "PLh-BnGghCpabMwb-0iQI-wQUsK5TH7iWj";
+
+/**
+ * Los vídeos más recientes de una lista del canal (RSS público, sin clave), del más nuevo al más antiguo.
+ * Se actualiza como mucho cada hora.
+ */
+export async function videosLista(lista: string, cuantos = 4): Promise<VideoLista[]> {
+  "use cache";
+  cacheTag("youtube");
+  cacheLife("hours");
+  try {
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${lista}`);
+    if (!r.ok) return [];
+    const xml = await r.text();
+    return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+      .map((m) => {
+        const id = m[1].match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
+        const titulo = m[1].match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+        const publicado = m[1].match(/<published>([^<]*)<\/published>/)?.[1] ?? "";
+        return id ? { id, titulo: decodificar(titulo), publicado, foto: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
+      })
+      .filter((v): v is VideoLista => !!v)
+      .sort((a, b) => b.publicado.localeCompare(a.publicado))
+      .slice(0, cuantos);
+  } catch {
+    return [];
+  }
+}

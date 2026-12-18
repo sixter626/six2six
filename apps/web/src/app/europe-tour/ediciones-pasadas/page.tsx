@@ -5,6 +5,7 @@ import { RejillaPasados } from "@/components/web/rejilla-pasados";
 import { eventosWeb, type Evento } from "@/lib/eventos";
 import { fechaEvento } from "@/lib/fechas";
 import { lugaresEdicion } from "@/lib/lugares-et";
+import { VideosEuropeTour } from "@/components/web/videos-europe-tour";
 
 // Europe Tour · Ediciones pasadas: como Eventos, pero solo con los Europe Tour ya celebrados.
 // Todos se llaman "Europe Tour", así que cada tarjeta se titula con su año. Sin próximos.
@@ -49,6 +50,7 @@ export default async function EdicionesPasadas() {
         }
         items={ediciones.map((e) => ({ id: e.id, slug: e.slug, nombre: anio(e), fecha: fechaEvento(e.fecha_inicio, e.fecha_fin), foto: foto(e), paises: lugaresEdicion(anio(e)) }))}
       />
+      <VideosEuropeTour />
       <Pie />
     </div>
   );
