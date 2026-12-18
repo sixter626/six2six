@@ -50,7 +50,7 @@ export function HomeMovil({ d }: { d: any }) {
                 </>
               ) : null}
             </div>
-            <h1 className="hero-titulo" style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "46px", lineHeight: "0.9", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
+            <h1 className="hero-titulo" style={{ margin: "0", fontFamily: "Archivo, sans-serif", fontStretch: "125%", fontWeight: "700", fontSize: "36px", lineHeight: "0.92", letterSpacing: "-0.01em", textTransform: "uppercase" }}>
               {String(d.hero.titulo ?? '')}
             </h1>
             <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.5", color: "#E4E6E8" }}>
