@@ -4,8 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 
 // Marca → modelo → año, como en los portales de coches. El catálogo (marcas y modelos de turismos)
 // está en /datos/coches.json: lo genera tools/coches.py a partir de @meterapp/vehicle-db (CC BY 4.0).
-// La app puede leer el mismo archivo.
+// La app puede leer el mismo archivo. En las marcas deportivas y de lujo (tools/coches_premium.py) los
+// modelos vienen por grupos de generación: { g: "911 · 992 (2019–2024)", m: ["911 GT3 RS (992)", …] }.
 const OTRA = "__otra__";
+
+type Grupo = { g: string; m: string[] };
+type Catalogo = Record<string, (string | Grupo)[]>;
 const ANIOS = Array.from({ length: 2027 - 1960 + 1 }, (_, i) => 2027 - i);
 
 export function SelectorCoche({
@@ -19,7 +23,7 @@ export function SelectorCoche({
   columnas?: string;
   etiqueta?: string;
 }) {
-  const [catalogo, setCatalogo] = useState<Record<string, string[]> | null>(null);
+  const [catalogo, setCatalogo] = useState<Catalogo | null>(null);
   const [marca, setMarca] = useState(inicial?.marca ?? "");
   const [modelo, setModelo] = useState(inicial?.modelo ?? "");
 
@@ -31,7 +35,10 @@ export function SelectorCoche({
   }, []);
 
   const marcas = useMemo(() => Object.keys(catalogo ?? {}).sort((a, b) => a.localeCompare(b, "es")), [catalogo]);
-  const modelos = marca && marca !== OTRA ? (catalogo?.[marca] ?? []) : [];
+  const lista = marca && marca !== OTRA ? (catalogo?.[marca] ?? []) : [];
+  const sueltos = lista.filter((x): x is string => typeof x === "string");
+  const grupos = lista.filter((x): x is Grupo => typeof x !== "string");
+  const modelos = [...sueltos, ...grupos.flatMap((g) => g.m)];
   const marcaLibre = marca === OTRA;
   const modeloLibre = marcaLibre || modelo === OTRA;
   const etiq = etiqueta;
@@ -82,10 +89,19 @@ export function SelectorCoche({
                 {marca ? "Elige el modelo" : "Primero elige la marca"}
               </option>
               {modelo && modelo !== OTRA && !modelos.includes(modelo) && <option value={modelo}>{modelo}</option>}
-              {modelos.map((m) => (
+              {sueltos.map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>
+              ))}
+              {grupos.map((g) => (
+                <optgroup key={g.g} label={g.g}>
+                  {g.m.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
               <option value={OTRA}>Otro modelo…</option>
             </select>
