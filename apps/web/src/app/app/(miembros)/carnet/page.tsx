@@ -22,37 +22,38 @@ async function Carnet() {
     color: { dark: "#0B0B0C", light: "#FFFFFF" },
   });
   const desde = perfil.miembro_desde ? new Date(perfil.miembro_desde).getFullYear() : null;
-  const sub = [desde && `Miembro desde ${desde}`, coche && `${coche.marca} ${coche.modelo}`].filter(Boolean).join(" · ");
+  const sub = [desde && `Miembro desde ${desde}`, coche && `${coche.marca} ${coche.modelo}`, `${eventos ?? 0} ${eventos === 1 ? "evento" : "eventos"}`]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
-      {/* Carnet: fondo de fibra con trama guilloché en verde */}
+      {/* Carnet: fondo gris antracita con marco verde */}
       <div className="relative mx-5 mt-6 aspect-[1400/812] overflow-hidden rounded-[10px] bg-negro shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/app/carnet-fondo.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 flex flex-col justify-between px-[8%] py-[7.5%] [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
+        {/* Composición tipo tarjeta premium: textos pequeños, espaciados y alineados a los bordes */}
+        <div className="absolute inset-0 flex flex-col justify-between px-[8%] pt-[8%] pb-[7.5%] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
           <div className="flex items-start justify-between">
-            <LogoApp alto={16} />
-            <span className="rounded-full border border-verde bg-negro/60 px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#3BE28A] uppercase">
-              {NIVELES[perfil.nivel]}
-            </span>
+            <LogoApp alto={13} />
+            <span className="text-[10px] font-semibold tracking-[0.24em] text-[#3BE28A] uppercase">{NIVELES[perfil.nivel]}</span>
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="titulo text-[22px] leading-none">{nombreCompleto(perfil)}</span>
-            {perfil.apodo && <span className="text-[15px] font-semibold text-[#3BE28A]">{perfil.apodo}</span>}
+          <div className="flex flex-col gap-0.5">
+            <span className="text-[8px] font-semibold tracking-[0.22em] text-[#8A9096] uppercase">Nº de miembro</span>
+            <span className="text-[17px] font-medium tracking-[0.32em] tabular-nums">{numeroMiembro(perfil.numero_miembro)}</span>
           </div>
-          <dl className="m-0 grid grid-cols-3 gap-3">
-            {[
-              ["Nº", numeroMiembro(perfil.numero_miembro)],
-              esLifetime(membership) ? ["Membership", "Lifetime"] : ["Válida hasta", membership ? corta(membership.periodo_fin) : "—"],
-              ["Eventos", String(eventos ?? 0)],
-            ].map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-0.5">
-                <dt className="text-[9px] font-semibold tracking-[0.2em] text-[#B4B8BC] uppercase">{k}</dt>
-                <dd className="m-0 text-sm font-semibold">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="truncate text-[12px] font-semibold tracking-[0.14em] uppercase">{nombreCompleto(perfil)}</span>
+              {perfil.apodo && <span className="truncate text-[11px] font-medium tracking-[0.04em] text-[#3BE28A]">{perfil.apodo}</span>}
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-0.5">
+              <span className="text-[8px] font-semibold tracking-[0.22em] text-[#8A9096] uppercase">{esLifetime(membership) ? "Membership" : "Válida hasta"}</span>
+              <span className="text-[12px] font-semibold tracking-[0.12em] uppercase tabular-nums">
+                {esLifetime(membership) ? "Lifetime" : membership ? corta(membership.periodo_fin) : "—"}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
       {sub && <p className="px-6 pt-3 text-center text-[13px] text-[#8A9096]">{sub}</p>}
