@@ -34,3 +34,15 @@ export async function actualizarUsuario(id: string, campo: "estado" | "nivel", v
   revalidatePath("/admin/usuarios");
   return {};
 }
+
+// Europe Tour hechos antes de la app: cuentan para el rango (Rookie, Master, Legend).
+export async function cambiarEuropeTours(id: string, n: number): Promise<{ error?: string }> {
+  const yo = await exigirEquipo();
+  if (yo.rol !== "admin") return { error: "Solo un administrador puede cambiar usuarios." };
+  if (!Number.isInteger(n) || n < 0 || n > 60) return { error: "Número de Europe Tour no válido." };
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.from("perfiles").update({ et_historico: n, updated_at: new Date().toISOString() }).eq("id", id);
+  if (error) return { error: error.message };
+  revalidatePath("/admin/usuarios");
+  return {};
+}

@@ -68,6 +68,7 @@ async function Perfil() {
     { count: fiscales },
     { count: facturas },
     { count: eventos },
+    { count: copilotos },
   ] = await Promise.all([
     membershipActual(supabase, perfil.id),
     supabase.rpc("mi_saldo"),
@@ -84,6 +85,7 @@ async function Perfil() {
       .select("id", { count: "exact", head: true })
       .eq("perfil_id", perfil.id)
       .neq("estado", "cancelada"),
+    supabase.from("copilotos").select("id", { count: "exact", head: true }).eq("perfil_id", perfil.id),
   ]);
   const iniciales = (perfil.nombre[0] ?? "") + (perfil.apellidos?.[0] ?? "");
   const progreso = membership ? progresoDe(membership) : 0;
@@ -176,6 +178,7 @@ async function Perfil() {
             texto="Facturas"
             valor={facturas ?? 0}
           />
+          <Fila href="/app/perfil/copilotos" texto="Copilotos" valor={copilotos ?? 0} />
           <Fila
             href="/app/eventos?tipo=mis"
             texto="Mis eventos"

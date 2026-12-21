@@ -21,6 +21,7 @@ export type FilaInscripcion = {
   telefono: string;
   numero: number | null;
   coche: string;
+  copiloto: string;
 };
 
 const ESTADOS: Record<string, { t: string; c: string }> = {
@@ -139,6 +140,7 @@ export function TablaInscripciones({ filas, eventos, evento }: { filas: FilaInsc
                   <td className="py-3 pr-4">
                     {f.ticket}
                     {f.acompanantes ? <div className="text-gris-oscuro">+ {f.acompanantes} acomp.</div> : null}
+                    {f.copiloto && <div className="text-gris-oscuro">Copiloto: {f.copiloto}</div>}
                   </td>
                   <td className="py-3 pr-4">{f.coche || <span className="text-gris-oscuro">—</span>}</td>
                   <td className="py-3 pr-4 whitespace-nowrap">

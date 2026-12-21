@@ -14,6 +14,7 @@ export type CocheEditable = {
   anio: number | null;
   color: string | null;
   principal: boolean;
+  en_venta: boolean;
   matricula: string | null;
   fotos: { id: string; storage_path: string; url: string | null }[];
 };
@@ -48,6 +49,7 @@ export function FormularioCoche({
 }) {
   const router = useRouter();
   const [principal, setPrincipal] = useState(coche?.principal ?? primero);
+  const [enVenta, setEnVenta] = useState(coche?.en_venta ?? false);
   const [existentes, setExistentes] = useState(coche?.fotos ?? []);
   const [nuevas, setNuevas] = useState<{ archivo: File; vista: string }[]>([]);
   const [error, setError] = useState("");
@@ -78,6 +80,7 @@ export function FormularioCoche({
         modelo: t("modelo"),
         anio: t("anio") ? Number(t("anio")) : null,
         color: t("color") || null,
+        en_venta: enVenta,
       };
       if (!fila.marca || !fila.modelo) return setError("Elige la marca y el modelo.");
 
@@ -214,6 +217,23 @@ export function FormularioCoche({
           aria-label="Coche principal"
           onClick={() => setPrincipal((v) => !v)}
           className={`flex h-8 w-[52px] shrink-0 rounded-full p-[3px] ${principal ? "justify-end bg-verde" : "justify-start bg-white/20"}`}
+        >
+          <span className="h-[26px] w-[26px] rounded-full bg-blanco" />
+        </button>
+      </div>
+
+      <div className={`${CAJA} flex items-center justify-between gap-3 px-4 py-3.5`}>
+        <span className="flex flex-col gap-0.5">
+          <span className="text-[15px] font-semibold">En venta</span>
+          <span className="text-xs text-gris">Se verá la etiqueta &ldquo;En venta&rdquo; en Coches y en tu perfil</span>
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={enVenta}
+          aria-label="En venta"
+          onClick={() => setEnVenta((v) => !v)}
+          className={`flex h-8 w-[52px] shrink-0 rounded-full p-[3px] ${enVenta ? "justify-end bg-verde" : "justify-start bg-white/20"}`}
         >
           <span className="h-[26px] w-[26px] rounded-full bg-blanco" />
         </button>

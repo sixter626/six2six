@@ -6,6 +6,8 @@ import { etiquetaTipo } from "@/lib/eventos";
 import { fechaCorta, fechaEvento } from "@/lib/fechas";
 import { LogoApp } from "@/components/app/barra";
 import { PANTALLA, SECCION } from "@/components/app/estilos";
+import { Avatar, EnVenta, InsigniaRango, TituloSeccion } from "@/components/app/club";
+import { cochesClub, directorio, iniciales, nombreCorto, PERFILES_REDES, publicacionesRedes } from "@/lib/club";
 
 export const metadata = { title: "Inicio · SIX2SIX" };
 
@@ -16,12 +18,19 @@ const diasHasta = (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime(
 
 async function Inicio() {
   const { supabase, perfil } = await exigirMiembro();
-  const [membership, { proximos }, { data: inscripciones }, { data: avisos }] = await Promise.all([
+  const [membership, { proximos }, { data: inscripciones }, { data: avisos }, sixters, coches, redes] = await Promise.all([
     membershipActual(supabase, perfil.id),
     eventosApp(supabase),
     supabase.from("inscripciones").select("evento_id, estado").eq("perfil_id", perfil.id).in("estado", ["pagada", "pendiente_pago", "lista_espera", "oferta"]),
     supabase.from("avisos").select("id, titulo, texto, url, created_at").order("created_at", { ascending: false }).limit(5),
+    directorio(supabase),
+    cochesClub(supabase, { limite: 10 }),
+    publicacionesRedes(supabase, 12),
   ]);
+  const yo = sixters.find((s) => s.id === perfil.id);
+  const nuevos = sixters.slice(0, 12);
+  const instagram = redes.filter((r) => r.red === "instagram").slice(0, 6);
+  const muro = instagram.length ? instagram : redes.slice(0, 6);
   const inscritos = new Map((inscripciones ?? []).map((i) => [i.evento_id as string, i.estado as string]));
   const miProximo = proximos.find((e) => inscritos.get(e.id) === "pagada");
   const abiertos = proximos.filter((e) => e.id !== miProximo?.id).slice(0, 8);
@@ -59,11 +68,54 @@ async function Inicio() {
             </span>
           </span>
         </span>
-        <span className="flex flex-col items-center gap-1">
-          <QrCode size={30} strokeWidth={1.6} />
-          <span className="text-[11px] text-gris">Carnet</span>
+        <span className="flex flex-col items-end gap-2.5">
+          <InsigniaRango rango={yo?.rango ?? null} europeTours={yo?.europe_tours} />
+          <span className="flex flex-col items-center gap-1">
+            <QrCode size={30} strokeWidth={1.6} />
+            <span className="text-[11px] text-gris">Carnet</span>
+          </span>
         </span>
       </Link>
+      <p className="mx-5 mt-2 text-xs leading-snug text-[#8A9096]">
+        {yo?.rango ? "Tu rango sube con cada Europe Tour: Rookie (1.º), Master (2–5), Legend (6 o más)." : "Con tu primer Europe Tour serás Rookie; con 2 a 5, Master; con 6 o más, Legend."}
+      </p>
+
+      {nuevos.length > 0 && (
+        <section>
+          <TituloSeccion texto="Nuevos Sixters" enlace={{ href: "/app/sixters", texto: "Ver todos" }} />
+          <div className="flex gap-3 overflow-x-auto px-5 pt-3 pb-1 [scrollbar-width:none]">
+            {nuevos.map((x) => (
+              <Link key={x.id} href={`/app/sixters/${x.id}`} className="flex w-[76px] shrink-0 flex-col items-center gap-1.5 text-center">
+                <Avatar url={x.avatar_url} iniciales={iniciales(x)} tam={60} borde />
+                <span className="w-full truncate text-xs font-semibold">{nombreCorto(x)}</span>
+                {x.rango ? <InsigniaRango rango={x.rango} /> : <span className="text-[10px] text-[#6B7075]">Nuevo</span>}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {coches.length > 0 && (
+        <section>
+          <TituloSeccion texto="Nuevos coches" enlace={{ href: "/app/coches", texto: "Ver todos" }} />
+          <div className="flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 pt-3 pb-1 [scrollbar-width:none]">
+            {coches.map((c) => (
+              <Link key={c.id} href={`/app/sixters/${c.dueno.id}`} className="flex w-[210px] shrink-0 snap-start flex-col gap-2">
+                <span className="relative aspect-[3/2] overflow-hidden rounded-[5px] bg-[#2A2C2F]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {c.foto && <img src={c.foto} alt="" className="h-full w-full object-cover" />}
+                  {c.en_venta && <EnVenta />}
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[11px] font-semibold tracking-[0.12em] text-gris uppercase">{c.marca}</span>
+                  <span className="truncate text-[15px] font-semibold">{c.modelo}</span>
+                  <span className="text-xs text-[#8A9096]">de {nombreCorto(c.dueno)}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {miProximo && (
         <section className="flex flex-col gap-3 px-5 pt-7">
@@ -133,6 +185,27 @@ async function Inicio() {
         ) : (
           <p className="px-5 text-[13px] text-gris">No hay eventos publicados ahora mismo.</p>
         )}
+      </section>
+
+      <section>
+        <TituloSeccion texto="En redes" enlace={{ href: "/app/redes", texto: "@6to6motor" }} />
+        {muro.length > 0 && (
+          <div className="grid grid-cols-3 gap-[3px] px-5 pt-3">
+            {muro.map((r) => (
+              <a key={r.id} href={r.url} target="_blank" rel="noopener" className="block aspect-square overflow-hidden rounded-[2px] bg-[#2A2C2F]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {r.imagen_url && <img src={r.imagen_url} alt={r.titulo ?? ""} className="h-full w-full object-cover" />}
+              </a>
+            ))}
+          </div>
+        )}
+        <div className="flex gap-2 px-5 pt-3">
+          {PERFILES_REDES.map((r) => (
+            <a key={r.red} href={r.url} target="_blank" rel="noopener" className="flex h-11 flex-1 items-center justify-center rounded-[5px] border border-white/[0.08] bg-superficie-oscura text-[13px] font-semibold">
+              {r.texto}
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="flex flex-col gap-1 px-5 pt-7">

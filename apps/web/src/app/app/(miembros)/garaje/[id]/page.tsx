@@ -13,7 +13,7 @@ async function Formulario({ params }: { params: Promise<{ id: string }> }) {
   const [{ data: c }, { data: privado }] = await Promise.all([
     supabase
       .from("coches")
-      .select("id, marca, modelo, anio, color, principal, coche_fotos(id, storage_path, orden)")
+      .select("id, marca, modelo, anio, color, principal, en_venta, coche_fotos(id, storage_path, orden)")
       .eq("id", id)
       .eq("perfil_id", perfil.id)
       .maybeSingle(),
@@ -33,6 +33,7 @@ async function Formulario({ params }: { params: Promise<{ id: string }> }) {
         anio: c.anio,
         color: c.color,
         principal: c.principal,
+        en_venta: c.en_venta,
         matricula: privado?.matricula ?? null,
         fotos: fotos.map((f) => ({ id: f.id, storage_path: f.storage_path, url: urls[f.storage_path] ?? null })),
       }}

@@ -47,6 +47,7 @@ export type EventoFormulario = {
   visible_en_web?: boolean;
   estilo?: EstiloFicha | null;
   video_url?: string | null;
+  drive_url?: string | null;
   cronica_post_id?: string | null;
 };
 
@@ -341,6 +342,11 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
           <label className={ETIQ}>
             Vídeo (YouTube, opcional)
             <input name="video_url" type="url" defaultValue={evento.video_url ?? ""} placeholder="https://www.youtube.com/watch?v=…" className={CAMPO} />
+          </label>
+          <label className={ETIQ}>
+            Carpeta de Google Drive (fotos y vídeos originales)
+            <input name="drive_url" type="url" defaultValue={evento.drive_url ?? ""} placeholder="https://drive.google.com/drive/folders/…" className={CAMPO} />
+            <span className="font-normal text-gris-oscuro">Sale en la app, en Club → Contenidos. Solo la ven los Miembros.</span>
           </label>
         </div>
         <p className="text-gris-oscuro">

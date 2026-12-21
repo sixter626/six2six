@@ -80,3 +80,28 @@ export async function videosLista(lista: string, cuantos = 4): Promise<VideoList
     return [];
   }
 }
+
+/** Últimos vídeos del canal 6to6TV (RSS público, sin clave). Se actualiza como mucho cada hora. */
+export async function videosCanal(cuantos = 4): Promise<VideoLista[]> {
+  "use cache";
+  cacheTag("youtube");
+  cacheLife("hours");
+  try {
+    const canal = await idCanal();
+    if (!canal) return [];
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${canal}`);
+    if (!r.ok) return [];
+    const xml = await r.text();
+    return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+      .map((m) => {
+        const id = m[1].match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
+        const titulo = m[1].match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+        const publicado = m[1].match(/<published>([^<]*)<\/published>/)?.[1] ?? "";
+        return id ? { id, titulo: decodificar(titulo), publicado, foto: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null;
+      })
+      .filter((v): v is VideoLista => !!v)
+      .slice(0, cuantos);
+  } catch {
+    return [];
+  }
+}

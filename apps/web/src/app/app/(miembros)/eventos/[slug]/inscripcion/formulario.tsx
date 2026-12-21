@@ -56,6 +56,7 @@ export function FormularioInscripcion(p: {
   tarifas: Tarifa[];
   acompanante: { nombre: string; precio: number; maximo: number } | null;
   coches: Coche[];
+  copilotos: { id: string; nombre: string; detalle: string }[];
   fiscales: Fiscal[];
   saldo: number;
   completo: boolean;
@@ -65,6 +66,7 @@ export function FormularioInscripcion(p: {
   const [tarifa, setTarifa] = useState(p.tarifas.find((x) => x.estado === "disponible")?.id ?? "");
   const [metodoElegido, setMetodo] = useState<"tarjeta" | "transferencia">("tarjeta");
   const [copis, setCopis] = useState(0);
+  const [copiloto, setCopiloto] = useState("");
   const [coche, setCoche] = useState(p.coches.find((c) => c.principal)?.id ?? p.coches[0]?.id ?? "");
   const [elegido, setFiscal] = useState(p.fiscales[0]?.id ?? "");
   const fiscal = elegido || p.fiscales[0]?.id || "";
@@ -102,6 +104,12 @@ export function FormularioInscripcion(p: {
         const codigo = (await error?.context?.json?.().catch(() => null))?.error ?? "";
         const clave = Object.keys(ERRORES).find((k) => codigo.includes(k));
         return setError(clave ? ERRORES[clave] : "No hemos podido completar la inscripción. Inténtalo de nuevo.");
+      }
+      // El copiloto elegido se guarda en la inscripción recién creada (función asignar_copiloto en Supabase).
+      if (copiloto) {
+        const supabase = crearClienteNavegador();
+        const { data: ins } = await supabase.from("inscripciones").select("id").eq("evento_id", p.evento).maybeSingle();
+        if (ins) await supabase.rpc("asignar_copiloto", { p_inscripcion: ins.id, p_copiloto: copiloto });
       }
       window.location.href = data.url;
     });
@@ -170,6 +178,25 @@ export function FormularioInscripcion(p: {
           </div>
         </section>
       )}
+
+      <section className="flex flex-col gap-2.5 px-5 pt-6">
+        <div className="flex items-baseline justify-between">
+          <h2 className={H2}>¿Quién va de copiloto?</h2>
+          <Link href="/app/perfil/copilotos" className="text-[13px] font-semibold text-verde">
+            + Nuevo copiloto
+          </Link>
+        </div>
+        {[{ id: "", nombre: "Voy sin copiloto", detalle: "" }, ...p.copilotos].map((c) => (
+          <button key={c.id || "nadie"} type="button" aria-pressed={copiloto === c.id} onClick={() => setCopiloto(c.id)} className={opcion(copiloto === c.id)}>
+            <Punto activo={copiloto === c.id} />
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="text-[15px] font-semibold">{c.nombre}</span>
+              {c.detalle && <span className="text-xs text-gris">{c.detalle}</span>}
+            </span>
+          </button>
+        ))}
+        {copiloto && <span className="text-xs text-gris">Lo verá el equipo en tu inscripción.</span>}
+      </section>
 
       {t?.conCoche && (
         <section className="flex flex-col gap-2.5 pt-6">

@@ -27,6 +27,10 @@ export async function guardarSponsor(_prev: EstadoFormulario, f: FormData): Prom
     texto: t(f, "texto"),
     orden: Number.parseInt(t(f, "orden") ?? "0", 10) || 0,
     activo: f.get("activo") === "on",
+    categoria: t(f, "categoria"),
+    ventaja: t(f, "ventaja"),
+    codigo: t(f, "codigo"),
+    condiciones: t(f, "condiciones"),
   };
   const supabase = await crearClienteServidor();
   const { data, error } = id

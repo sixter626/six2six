@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Car, House, Newspaper, UserRound } from "lucide-react";
+import { CalendarDays, Car, House, UsersRound, UserRound } from "lucide-react";
 
 const PESTANAS = [
   { href: "/app", label: "Inicio", icono: House },
   { href: "/app/eventos", label: "Eventos", icono: CalendarDays },
-  { href: "/app/news", label: "News", icono: Newspaper },
+  { href: "/app/club", label: "Club", icono: UsersRound },
   { href: "/app/garaje", label: "Garaje", icono: Car },
   { href: "/app/perfil", label: "Perfil", icono: UserRound },
 ];
@@ -16,7 +16,11 @@ export function NavInferior() {
   return <Pestanas actual={activa(usePathname())} />;
 }
 
+// News, Sixters, Coches, Rutas… viven dentro del Club.
+const DEL_CLUB = ["/app/news", "/app/sixters", "/app/coches", "/app/rutas", "/app/contenidos", "/app/ventajas", "/app/redes"];
+
 function activa(ruta: string) {
+  if (DEL_CLUB.some((r) => ruta === r || ruta.startsWith(r + "/"))) return "/app/club";
   return PESTANAS.filter((p) => ruta === p.href || (p.href !== "/app" && ruta.startsWith(p.href + "/"))).sort((a, b) => b.href.length - a.href.length)[0]
     ?.href;
 }

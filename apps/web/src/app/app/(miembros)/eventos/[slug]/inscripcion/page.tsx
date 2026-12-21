@@ -31,7 +31,7 @@ async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
     .maybeSingle();
   if (!e) notFound();
 
-  const [{ data: previa }, { data: tarifas }, { data: acomp }, { data: coches }, { data: fiscales }, { data: saldo }, { data: plazas }] = await Promise.all([
+  const [{ data: previa }, { data: tarifas }, { data: acomp }, { data: coches }, { data: fiscales }, { data: saldo }, { data: plazas }, { data: copilotos }] = await Promise.all([
     supabase.from("inscripciones").select("estado, aprobada_en, tarifa_id").eq("evento_id", e.id).eq("perfil_id", perfil.id).maybeSingle(),
     supabase
       .from("tarifas_evento")
@@ -45,6 +45,7 @@ async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
     supabase.from("datos_facturacion").select("id, tipo, nombre_fiscal, nif").eq("perfil_id", perfil.id).order("predeterminado", { ascending: false }),
     supabase.rpc("mi_saldo"),
     supabase.from("plazas_evento").select("coches_libres").eq("evento_id", e.id).maybeSingle(),
+    supabase.from("copilotos").select("id, nombre, apellidos, email, telefono").eq("perfil_id", perfil.id).order("created_at"),
   ]);
   if (previa && ["pagada", "lista_espera", "solicitada"].includes(previa.estado)) redirect(`/app/eventos/${slug}/confirmado`);
   const { data: vendidos } = await supabase.from("tickets_vendidos").select("tarifa_id, ocupados").eq("evento_id", e.id);
@@ -113,6 +114,11 @@ async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
             anio: c.anio,
             principal: c.principal,
             foto: urls[portadas[i]] ?? null,
+          }))}
+          copilotos={(copilotos ?? []).map((c) => ({
+            id: c.id,
+            nombre: [c.nombre, c.apellidos].filter(Boolean).join(" "),
+            detalle: [c.email, c.telefono].filter(Boolean).join(" · "),
           }))}
           fiscales={(fiscales ?? []).map((f) => ({ id: f.id, nombre: f.nombre_fiscal, detalle: `${f.tipo === "empresa" ? "Empresa" : "Persona"} · ${f.nif}` }))}
           saldo={Number(saldo ?? 0)}

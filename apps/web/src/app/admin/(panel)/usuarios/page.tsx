@@ -20,7 +20,7 @@ export default async function Usuarios() {
     supabase.from("equipo").select("email, rol, propietario, created_at").order("email"),
     supabase
       .from("perfiles")
-      .select("id, nombre, apellidos, email, rol, estado, nivel, numero_miembro, created_at")
+      .select("id, nombre, apellidos, email, rol, estado, nivel, numero_miembro, et_historico, created_at")
       .order("created_at", { ascending: false }),
   ]);
   const conCuenta = new Set((perfiles ?? []).map((p) => p.email.toLowerCase()));
@@ -51,6 +51,7 @@ export default async function Usuarios() {
           estado: p.estado,
           nivel: p.nivel,
           numero: p.numero_miembro,
+          et: p.et_historico ?? 0,
           alta: p.created_at,
         }))}
         yo={yo.email}

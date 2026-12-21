@@ -13,6 +13,7 @@ type Coche = {
   anio: number | null;
   color: string | null;
   principal: boolean;
+  en_venta: boolean;
   coche_fotos: { storage_path: string; orden: number }[];
 };
 
@@ -20,7 +21,7 @@ async function Garaje() {
   const { supabase, perfil } = await exigirMiembro();
   const { data } = await supabase
     .from("coches")
-    .select("id, marca, modelo, anio, color, principal, coche_fotos(storage_path, orden)")
+    .select("id, marca, modelo, anio, color, principal, en_venta, coche_fotos(storage_path, orden)")
     .eq("perfil_id", perfil.id)
     .order("principal", { ascending: false })
     .order("created_at", { ascending: true });
@@ -50,9 +51,10 @@ async function Garaje() {
               <span className="relative aspect-[16/10] bg-[#2A2C2F]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {url && <img src={url} alt="" className="h-full w-full object-cover" />}
-                {c.principal && (
-                  <span className="absolute top-3 left-3 rounded-full bg-blanco px-2 py-1 text-[10px] font-bold tracking-[0.1em] text-negro">PRINCIPAL</span>
-                )}
+                <span className="absolute top-3 left-3 flex gap-1.5">
+                  {c.principal && <span className="rounded-full bg-blanco px-2 py-1 text-[10px] font-bold tracking-[0.1em] text-negro">PRINCIPAL</span>}
+                  {c.en_venta && <span className="rounded-full bg-verde px-2 py-1 text-[10px] font-bold tracking-[0.1em]">EN VENTA</span>}
+                </span>
                 <span className="absolute right-3 bottom-3 rounded-full bg-negro/60 px-2 py-1 text-[11px] font-semibold">
                   {c.coche_fotos.length ? `${c.coche_fotos.length} ${c.coche_fotos.length === 1 ? "foto" : "fotos"}` : "Sin fotos"}
                 </span>
@@ -77,7 +79,7 @@ async function Garaje() {
           </Link>
         )}
         <span className="px-3 pt-1 text-center text-xs leading-normal text-[#8A9096]">
-          Tu garaje solo lo ven el equipo y los Sixters de tus eventos. La matrícula nunca se muestra.
+          Tu garaje lo ven el equipo y los demás Sixters. La matrícula nunca se muestra.
         </span>
       </div>
     </>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { actualizarUsuario, asignarRol, type Rol } from "./acciones";
+import { actualizarUsuario, asignarRol, cambiarEuropeTours, type Rol } from "./acciones";
 
-type Fila = { id: string; nombre: string; email: string; rol: Rol; estado: string; nivel: string; numero: number | null; alta: string };
+type Fila = { id: string; nombre: string; email: string; rol: Rol; estado: string; nivel: string; numero: number | null; et: number; alta: string };
 
 const ESTADOS: Record<string, string> = {
   sin_acceso: "Sin acceso",
@@ -81,6 +81,7 @@ export function TablaUsuarios({ filas, yo }: { filas: Fila[]; yo: string }) {
               <Th col="rol">Rol</Th>
               <Th col="estado">Estado</Th>
               <Th col="nivel">Nivel</Th>
+              <th className="py-3 pr-4 uppercase" title="Europe Tour hechos antes de la app. Cuentan para el rango.">ET previos</th>
               <Th col="alta">Alta</Th>
             </tr>
             <tr className="border-b border-linea">
@@ -103,6 +104,7 @@ export function TablaUsuarios({ filas, yo }: { filas: Fila[]; yo: string }) {
                   </select>
                 </th>
               ))}
+              <th className="py-2 pr-4" />
               <th className="py-2 pr-5" />
             </tr>
           </thead>
@@ -152,6 +154,21 @@ export function TablaUsuarios({ filas, yo }: { filas: Fila[]; yo: string }) {
                         </option>
                       ))}
                     </select>
+                  </td>
+                  <td className="py-3 pr-4">
+                    <input
+                      type="number"
+                      min={0}
+                      max={60}
+                      defaultValue={f.et}
+                      disabled={pendiente}
+                      onBlur={(e) => {
+                        const n = Number(e.target.value);
+                        if (n !== f.et) cambiar(() => cambiarEuropeTours(f.id, n));
+                      }}
+                      className={`${CAMPO} w-20`}
+                      aria-label={`Europe Tour previos de ${f.email}`}
+                    />
                   </td>
                   <td className="py-3 pr-5 whitespace-nowrap text-gris-oscuro">{new Date(f.alta).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" })}</td>
                 </tr>

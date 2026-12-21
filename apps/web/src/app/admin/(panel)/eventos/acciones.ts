@@ -70,6 +70,7 @@ export async function guardarEvento(_prev: EstadoFormulario, f: FormData): Promi
     hoteles_texto: texto(f, "hoteles_texto"),
     hoteles_media_url: texto(f, "hoteles_media_url"),
     video_url: texto(f, "video_url"),
+    drive_url: texto(f, "drive_url"),
     cronica_post_id: texto(f, "cronica_post_id"),
     publicado: f.get("publicado") === "on",
     visible_en_web: f.get("visible_en_web") === "on",

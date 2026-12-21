@@ -14,6 +14,10 @@ export type SponsorFormulario = {
   texto?: string | null;
   orden?: number;
   activo?: boolean;
+  categoria?: string | null;
+  ventaja?: string | null;
+  codigo?: string | null;
+  condiciones?: string | null;
 };
 
 const CAMPO = "h-9 w-full border border-linea bg-blanco px-3 text-[13px] outline-none focus:border-negro";
@@ -72,6 +76,27 @@ export function FormularioSponsor({ s }: { s: SponsorFormulario }) {
         proporcion="3 / 1"
         aceptar="image/png,image/svg+xml,image/webp,image/jpeg"
       />
+      </Tarjeta>
+      <Tarjeta titulo="Ventaja para Miembros (app)">
+      <p className="text-[13px] text-gris-oscuro">Sale en la app, en Club → Ventajas. Si no escribes una ventaja, este sponsor no aparece allí.</p>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className={ETIQ}>
+          Categoría
+          <input name="categoria" defaultValue={s.categoria ?? ""} placeholder="Hotel, Relojería, Neumáticos…" className={CAMPO} />
+        </label>
+        <label className={ETIQ}>
+          Código de descuento
+          <input name="codigo" defaultValue={s.codigo ?? ""} placeholder="SIXTER10" className={CAMPO} />
+        </label>
+        <label className={`${ETIQ} md:col-span-2`}>
+          Ventaja
+          <input name="ventaja" defaultValue={s.ventaja ?? ""} placeholder="15 % en estancias y late check-out." className={CAMPO} />
+        </label>
+        <label className={`${ETIQ} md:col-span-2`}>
+          Condiciones
+          <textarea name="condiciones" rows={2} defaultValue={s.condiciones ?? ""} placeholder="Cómo canjearla, fechas, límites…" className="w-full border border-linea bg-blanco px-3 py-2 text-[13px] outline-none focus:border-negro" />
+        </label>
+      </div>
       </Tarjeta>
       <Tarjeta titulo="Visibilidad">
       <label className="flex items-center gap-3 font-semibold">
