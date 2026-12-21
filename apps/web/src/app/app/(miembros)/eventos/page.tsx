@@ -37,9 +37,14 @@ async function Eventos({ searchParams }: { searchParams: Busqueda }) {
     <>
       {destacado && !tipo && (
         <Link href={`/app/eventos/${destacado.slug}`} className="relative flex min-h-[460px] flex-col justify-end overflow-hidden bg-[#1F2124]">
-          {(destacado.poster_url || destacado.hero_url) && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={(destacado.hero_tipo === "imagen" && destacado.hero_url) || destacado.poster_url!} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          {/* Imagen destacada = la del hero del evento (foto o vídeo), no el póster */}
+          {destacado.hero_tipo === "video" && destacado.hero_url ? (
+            <video src={destacado.hero_url} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            (destacado.hero_url || destacado.poster_url) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={destacado.hero_url ?? destacado.poster_url!} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            )
           )}
           <span className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/0 to-negro" />
           <span className="relative flex flex-col gap-3 px-5 pb-6">
