@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import QRCode from "qrcode";
-import { exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
+import { esLifetime, exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
 import { BarraApp, LogoApp } from "@/components/app/barra";
 import { PANTALLA } from "@/components/app/estilos";
 
@@ -40,7 +40,7 @@ async function Carnet() {
         <dl className="m-0 grid grid-cols-3 gap-3">
           {[
             ["Nº", numeroMiembro(perfil.numero_miembro)],
-            ["Válida hasta", membership ? corta(membership.periodo_fin) : "—"],
+            esLifetime(membership) ? ["Membership", "Lifetime"] : ["Válida hasta", membership ? corta(membership.periodo_fin) : "—"],
             ["Eventos", String(eventos ?? 0)],
           ].map(([k, v]) => (
             <div key={k} className="flex flex-col gap-0.5">

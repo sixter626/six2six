@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { BookOpen, Bell, MessageCircle, QrCode } from "lucide-react";
-import { eventosApp, exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
+import { esLifetime, eventosApp, exigirMiembro, membershipActual, NIVELES, nombreCompleto, numeroMiembro } from "@/lib/app";
 import { etiquetaTipo } from "@/lib/eventos";
 import { fechaCorta, fechaEvento } from "@/lib/fechas";
 import { LogoApp } from "@/components/app/barra";
@@ -55,7 +55,7 @@ async function Inicio() {
             <span className="text-[17px] font-semibold">{nombreCompleto(perfil)}</span>
             <span className="text-[13px] text-gris">
               Nº {numeroMiembro(perfil.numero_miembro)}
-              {membership ? ` · Válida hasta ${fechaCorta(membership.periodo_fin)}` : ""}
+              {esLifetime(membership) ? " · Lifetime" : membership ? ` · Válida hasta ${fechaCorta(membership.periodo_fin)}` : ""}
             </span>
           </span>
         </span>

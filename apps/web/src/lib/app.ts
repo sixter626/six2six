@@ -55,7 +55,7 @@ export const NIVELES: Record<string, string> = { sixter: "Sixter", insider: "Six
 
 export const nombreCompleto = (p: { nombre: string; apellidos: string | null }) => [p.nombre, p.apellidos].filter(Boolean).join(" ");
 
-export const numeroMiembro = (n: number | null) => (n ? String(n).padStart(4, "0") : "—");
+export const numeroMiembro = (n: number | null) => (n ? String(n).padStart(5, "0") : "—");
 
 type Cliente = Awaited<ReturnType<typeof crearClienteServidor>>;
 
@@ -83,6 +83,9 @@ export async function membershipActual(supabase: Cliente, perfilId: string) {
     .maybeSingle();
   return data as { periodo_inicio: string; periodo_fin: string; renovacion_auto: boolean } | null;
 }
+
+/** Membership vitalicia (Lifetime): se guarda con fin en 2099 o después. */
+export const esLifetime = (m: { periodo_fin: string } | null) => !!m && new Date(m.periodo_fin).getFullYear() >= 2099;
 
 /** Fotos del garaje: carpeta privada, se sirven con enlaces firmados de 1 hora. */
 export async function urlsGaraje(supabase: Cliente, rutas: string[]) {
