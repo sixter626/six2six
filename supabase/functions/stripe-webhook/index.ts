@@ -1,5 +1,6 @@
 // Avisos de Stripe. Se despliega SIN verificación JWT: lo protege la firma de Stripe.
 // invoice.paid → registra el periodo pagado y activa al miembro (y el saldo de la matrícula).
+// checkout.session.completed (inscripción a evento) → inscripción pagada y saldo descontado.
 // customer.subscription.updated / deleted → renovación automática activada o cancelada.
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
@@ -39,6 +40,18 @@ Deno.serve(async (req) => {
         p_suscripcion: subId,
       });
       if (error) throw error;
+    }
+
+    if (evento.type === "checkout.session.completed") {
+      const s = evento.data.object as Stripe.Checkout.Session;
+      if (s.metadata?.tipo === "inscripcion" && s.payment_status === "paid") {
+        const { error } = await admin.rpc("confirmar_inscripcion", {
+          p_inscripcion: s.metadata.inscripcion_id,
+          p_pago: typeof s.payment_intent === "string" ? s.payment_intent : s.id,
+          p_importe: (s.amount_total ?? 0) / 100,
+        });
+        if (error) throw error;
+      }
     }
 
     if (evento.type === "customer.subscription.updated" || evento.type === "customer.subscription.deleted") {
