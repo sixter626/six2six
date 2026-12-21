@@ -4,6 +4,7 @@ import { crearClienteServidor } from "@/lib/supabase/server";
 import { isoALocal } from "@/lib/fechas";
 import { FormularioEvento } from "../formulario";
 import { borrarEvento } from "../acciones";
+import { TicketsEvento } from "../tickets";
 
 export default async function EditarEvento({
   params,
@@ -30,6 +31,12 @@ export default async function EditarEvento({
     supabase.from("evento_hoteles").select("nombre, ciudad, texto, foto_url, web_url").eq("evento_id", id).order("orden"),
     supabase.from("evento_videos").select("url, titulo").eq("evento_id", id).order("orden"),
   ]);
+  const [{ data: tarifas }, { data: vendidos }, { data: banco }] = await Promise.all([
+    supabase.from("tarifas_evento").select("*").eq("evento_id", id).order("orden").order("precio"),
+    supabase.from("tickets_vendidos").select("tarifa_id, ocupados").eq("evento_id", id),
+    supabase.from("datos_transferencia").select("titular, iban, banco, nota").eq("id", 1).maybeSingle(),
+  ]);
+  const ocupados = new Map((vendidos ?? []).map((v) => [v.tarifa_id as string, Number(v.ocupados)]));
   // Las listas viajan al formulario como texto
   const aTexto = (filas: Record<string, unknown>[] | null) => (filas ?? []).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v == null ? "" : String(v)])));
   const extras = {
@@ -71,6 +78,27 @@ export default async function EditarEvento({
           inscripcion_abre: isoALocal(e.inscripcion_abre),
           inscripcion_cierra: isoALocal(e.inscripcion_cierra),
         }}
+      />
+      <TicketsEvento
+        evento={e.id}
+        tickets={(tarifas ?? []).map((t) => ({
+          id: t.id,
+          nombre: t.nombre,
+          descripcion: t.descripcion,
+          precio: Number(t.precio),
+          iva: t.iva,
+          iva_porcentaje: Number(t.iva_porcentaje),
+          plazas: t.plazas,
+          venta_inicio: isoALocal(t.venta_inicio),
+          venta_fin: isoALocal(t.venta_fin),
+          pago_tarjeta: t.pago_tarjeta,
+          pago_transferencia: t.pago_transferencia,
+          requiere_aprobacion: t.requiere_aprobacion,
+          con_coche: t.con_coche,
+          activo: t.activo,
+          ocupados: ocupados.get(t.id) ?? 0,
+        }))}
+        transferencia={{ titular: banco?.titular ?? "", iban: banco?.iban ?? "", banco: banco?.banco ?? "", nota: banco?.nota ?? "" }}
       />
     </div>
   );

@@ -19,7 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-type Seccion = { href: string; label: string; icono: LucideIcon; pronto?: boolean; contador?: "solicitudes" };
+type Seccion = { href: string; label: string; icono: LucideIcon; pronto?: boolean; contador?: "solicitudes" | "inscripciones" };
 
 const GRUPOS: { titulo?: string; secciones: Seccion[] }[] = [
   { secciones: [{ href: "/admin", label: "Resumen", icono: LayoutDashboard }] },
@@ -28,7 +28,7 @@ const GRUPOS: { titulo?: string; secciones: Seccion[] }[] = [
     secciones: [
       { href: "/admin/solicitudes", label: "Solicitudes", icono: Inbox, contador: "solicitudes" },
       { href: "/admin/miembros", label: "Miembros", icono: UsersRound, pronto: true },
-      { href: "/admin/inscripciones", label: "Inscripciones", icono: ClipboardList, pronto: true },
+      { href: "/admin/inscripciones", label: "Inscripciones", icono: ClipboardList, contador: "inscripciones" },
     ],
   },
   {
@@ -65,12 +65,20 @@ function activa(ruta: string) {
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 
-export function NavPanel({ solicitudesNuevas = 0 }: { solicitudesNuevas?: number }) {
-  return <NavLista actual={activa(usePathname())} solicitudesNuevas={solicitudesNuevas} />;
+export function NavPanel({ solicitudesNuevas = 0, inscripcionesPendientes = 0 }: { solicitudesNuevas?: number; inscripcionesPendientes?: number }) {
+  return <NavLista actual={activa(usePathname())} solicitudesNuevas={solicitudesNuevas} inscripcionesPendientes={inscripcionesPendientes} />;
 }
 
 // El menú sin leer la ruta: se usa mientras carga, sin ninguna sección marcada.
-export function NavLista({ actual, solicitudesNuevas = 0 }: { actual?: string; solicitudesNuevas?: number }) {
+export function NavLista({
+  actual,
+  solicitudesNuevas = 0,
+  inscripcionesPendientes = 0,
+}: {
+  actual?: string;
+  solicitudesNuevas?: number;
+  inscripcionesPendientes?: number;
+}) {
 
   return (
     <nav aria-label="Panel" className="-mx-2 flex gap-1 overflow-x-auto pb-1 md:mx-0 md:flex-col md:gap-5 md:overflow-visible md:pb-0">
@@ -82,13 +90,13 @@ export function NavLista({ actual, solicitudesNuevas = 0 }: { actual?: string; s
           {g.secciones.map((s) => {
             const Icono = s.icono;
             const sel = s.href === actual;
-            const cuenta = s.contador === "solicitudes" ? solicitudesNuevas : 0;
+            const cuenta = s.contador === "solicitudes" ? solicitudesNuevas : s.contador === "inscripciones" ? inscripcionesPendientes : 0;
             const contenido = (
               <>
                 <Icono aria-hidden size={18} strokeWidth={1.75} className={`shrink-0 ${sel ? "text-blanco" : "text-gris"}`} />
                 <span className="whitespace-nowrap">{s.label}</span>
                 {cuenta > 0 && (
-                  <span className="ml-auto rounded-full bg-verde px-2 py-0.5 text-[11px] font-bold text-blanco" aria-label={`${cuenta} nuevas`}>
+                  <span className="ml-auto rounded-full bg-verde px-2 py-0.5 text-[11px] font-bold text-blanco" aria-label={`${cuenta} pendientes`}>
                     {cuenta}
                   </span>
                 )}

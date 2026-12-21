@@ -10,8 +10,15 @@ export const metadata = { title: "Panel · SIX2SIX" };
 async function NavConAvisos() {
   await exigirEquipo();
   const supabase = await crearClienteServidor();
-  const { count } = await supabase.from("solicitudes_admision").select("id", { count: "exact", head: true }).eq("estado", "nueva");
-  return <NavPanel solicitudesNuevas={count ?? 0} />;
+  const [{ count }, { count: inscripciones }] = await Promise.all([
+    supabase.from("solicitudes_admision").select("id", { count: "exact", head: true }).eq("estado", "nueva"),
+    // por revisar: solicitudes de plaza y transferencias pendientes de confirmar
+    supabase
+      .from("inscripciones")
+      .select("id", { count: "exact", head: true })
+      .or("estado.eq.solicitada,and(estado.eq.pendiente_pago,metodo_pago.eq.transferencia)"),
+  ]);
+  return <NavPanel solicitudesNuevas={count ?? 0} inscripcionesPendientes={inscripciones ?? 0} />;
 }
 
 async function Usuario() {

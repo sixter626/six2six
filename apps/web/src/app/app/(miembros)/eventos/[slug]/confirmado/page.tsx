@@ -19,7 +19,7 @@ async function Confirmado({ params }: { params: Promise<{ slug: string }> }) {
   if (!e) notFound();
   const { data: i } = await supabase
     .from("inscripciones")
-    .select("estado, acompanantes, posicion_espera, coches(marca, modelo)")
+    .select("estado, acompanantes, posicion_espera, metodo_pago, aprobada_en, motivo_rechazo, importe_total, saldo_usado, coches(marca, modelo)")
     .eq("evento_id", e.id)
     .eq("perfil_id", perfil.id)
     .maybeSingle();
@@ -29,6 +29,94 @@ async function Confirmado({ params }: { params: Promise<{ slug: string }> }) {
       {etiquetaTipo(e.tipo)} {e.titulo} · {fechaEvento(e.fecha_inicio, e.fecha_fin)}
     </span>
   );
+
+  const euros = (n: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n);
+
+  if (i.estado === "solicitada") {
+    return (
+      <div className="flex flex-col gap-6">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-superficie-oscura">
+          <Hourglass size={28} />
+        </span>
+        <div className="flex flex-col gap-3">
+          {cabecera}
+          <h1 className={TITULO}>Solicitud enviada</h1>
+          <p className={TEXTO}>El equipo revisará tu solicitud de forma personal. No te hemos cobrado nada: cuando la aprobemos te avisaremos para completar el pago.</p>
+        </div>
+        <Link href="/app" className={BOTON_BLANCO}>
+          Volver al inicio
+        </Link>
+      </div>
+    );
+  }
+
+  if (i.estado === "rechazada" || i.estado === "cancelada") {
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          {cabecera}
+          <h1 className={TITULO}>{i.estado === "rechazada" ? "Solicitud no aceptada" : "Inscripción cancelada"}</h1>
+          {i.motivo_rechazo && <p className={TEXTO}>{i.motivo_rechazo}</p>}
+          <p className={TEXTO}>Si tienes cualquier duda, escribe al equipo.</p>
+        </div>
+        <a href="/contacto" className={BOTON_BLANCO}>
+          Contactar con el equipo
+        </a>
+      </div>
+    );
+  }
+
+  if (i.estado === "pendiente_pago" && i.metodo_pago === "transferencia") {
+    const { data: banco } = await supabase.from("datos_transferencia").select("titular, iban, banco, nota").eq("id", 1).maybeSingle();
+    const importe = Number(i.importe_total) - Number(i.saldo_usado);
+    const concepto = `${e.titulo} · ${[perfil.nombre, perfil.apellidos].filter(Boolean).join(" ")}`;
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          {cabecera}
+          <h1 className={TITULO}>Plaza reservada</h1>
+          <p className={TEXTO}>Haz la transferencia con estos datos. Confirmaremos tu plaza en cuanto la recibamos.</p>
+        </div>
+        <dl className="m-0 flex flex-col gap-3 rounded-[10px] border border-white/10 bg-superficie-oscura p-[18px]">
+          {[
+            ["Importe", euros(importe)],
+            ["Titular", banco?.titular ?? "—"],
+            ["IBAN", banco?.iban ?? "Te lo enviaremos por email"],
+            ["Banco", banco?.banco ?? "—"],
+            ["Concepto", concepto],
+          ].map(([k, v]) => (
+            <div key={k} className="flex flex-col gap-0.5">
+              <dt className="text-[10px] font-semibold tracking-[0.2em] text-gris uppercase">{k}</dt>
+              <dd className="m-0 font-semibold break-words select-all">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {banco?.nota && <p className={`${TEXTO} text-sm`}>{banco.nota}</p>}
+        <Link href="/app" className={BOTON_BLANCO}>
+          Volver al inicio
+        </Link>
+      </div>
+    );
+  }
+
+  if (i.estado === "pendiente_pago" && i.aprobada_en) {
+    return (
+      <div className="flex flex-col gap-6">
+        <Recargar />
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-verde text-negro">
+          <Check size={30} strokeWidth={3} />
+        </span>
+        <div className="flex flex-col gap-3">
+          {cabecera}
+          <h1 className={TITULO}>Solicitud aprobada</h1>
+          <p className={TEXTO}>Completa el pago para confirmar tu plaza. Si acabas de pagar, se confirmará en unos segundos.</p>
+        </div>
+        <Link href={`/app/eventos/${slug}/inscripcion`} className={BOTON_BLANCO}>
+          Completar pago
+        </Link>
+      </div>
+    );
+  }
 
   // Stripe avisa a Supabase en unos segundos tras pagar
   if (i.estado === "pendiente_pago" || i.estado === "oferta") {

@@ -369,7 +369,7 @@ export function FormularioEvento({ evento, extras }: { evento: EventoFormulario;
           <input name="lista_espera" type="checkbox" defaultChecked={evento.lista_espera ?? true} className="h-5 w-5 accent-verde" />
           Lista de espera cuando se llene
         </label>
-        <p className="text-[13px] text-gris-oscuro">Las tarifas se añadirán en el siguiente paso del panel.</p>
+        <p className="text-[13px] text-gris-oscuro">Los tickets (precio, forma de pago, aprobación…) se gestionan en la tarjeta “Tickets”, al final de esta página.</p>
       </Bloque>
 
       <Bloque titulo="Solo para inscritos">

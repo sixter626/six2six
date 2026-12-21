@@ -7,7 +7,20 @@ import { crearClienteNavegador } from "@/lib/supabase/client";
 import { BOTON_VERDE, CAMPO, ROTULO } from "@/components/app/estilos";
 import { guardarFiscal } from "@/app/app/estado/acciones";
 
-type Tarifa = { id: string; nombre: string; descripcion: string | null; precio: number; conCoche: boolean };
+type Tarifa = {
+  id: string;
+  nombre: string;
+  descripcion: string | null;
+  base: number;
+  precio: number;
+  iva: string;
+  conCoche: boolean;
+  tarjeta: boolean;
+  transferencia: boolean;
+  aprobacion: boolean;
+  estado: "disponible" | "proximamente" | "cerrada" | "agotado";
+  abre: string | null;
+};
 type Coche = { id: string; marca: string; modelo: string; anio: number | null; principal: boolean; foto: string | null };
 type Fiscal = { id: string; nombre: string; detalle: string };
 
@@ -28,10 +41,18 @@ const ERRORES: Record<string, string> = {
   tarifa_no_valida: "Esa tarifa no está disponible.",
   evento_pasado: "Este evento ya ha pasado.",
   stripe: "El pago no está disponible ahora mismo. Inténtalo más tarde.",
+  agotado: "Este ticket se ha agotado.",
+  venta_no_abierta: "La venta de este ticket aún no ha empezado.",
+  venta_cerrada: "La venta de este ticket ha terminado.",
+  metodo_no_valido: "Esa forma de pago no está disponible para este ticket.",
 };
+
+const ESTADO_VENTA: Record<Tarifa["estado"], string> = { disponible: "", proximamente: "Próximamente", cerrada: "Venta cerrada", agotado: "Agotado" };
+const fechaCorta = (s: string) => new Date(s).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 export function FormularioInscripcion(p: {
   evento: string;
+  aprobada: string | null;
   tarifas: Tarifa[];
   acompanante: { nombre: string; precio: number; maximo: number } | null;
   coches: Coche[];
@@ -41,7 +62,8 @@ export function FormularioInscripcion(p: {
   nombre: string;
 }) {
   const router = useRouter();
-  const [tarifa, setTarifa] = useState(p.tarifas[0]?.id ?? "");
+  const [tarifa, setTarifa] = useState(p.tarifas.find((x) => x.estado === "disponible")?.id ?? "");
+  const [metodoElegido, setMetodo] = useState<"tarjeta" | "transferencia">("tarjeta");
   const [copis, setCopis] = useState(0);
   const [coche, setCoche] = useState(p.coches.find((c) => c.principal)?.id ?? p.coches[0]?.id ?? "");
   const [elegido, setFiscal] = useState(p.fiscales[0]?.id ?? "");
@@ -53,8 +75,10 @@ export function FormularioInscripcion(p: {
   const [pendiente, empezar] = useTransition();
 
   const t = p.tarifas.find((x) => x.id === tarifa);
+  const metodo = t && !t.tarjeta ? "transferencia" : t && !t.transferencia ? "tarjeta" : metodoElegido;
   const total = (t?.precio ?? 0) + copis * (p.acompanante?.precio ?? 0);
-  const conSaldo = usarSaldo && !p.completo ? Math.min(p.saldo, total) : 0;
+  const sinCobro = p.completo || !!t?.aprobacion;
+  const conSaldo = usarSaldo && !sinCobro ? Math.min(p.saldo, total) : 0;
   const aPagar = total - conSaldo;
 
   function inscribir() {
@@ -63,7 +87,16 @@ export function FormularioInscripcion(p: {
     if (!fiscal) return setError(ERRORES.falta_fiscal);
     empezar(async () => {
       const { data, error } = await crearClienteNavegador().functions.invoke("inscripcion-pago", {
-        body: { origen: window.location.origin, evento: p.evento, tarifa, acompanantes: copis, coche: t?.conCoche ? coche : null, fiscal, usar_saldo: usarSaldo },
+        body: {
+          origen: window.location.origin,
+          evento: p.evento,
+          tarifa,
+          acompanantes: copis,
+          coche: t?.conCoche ? coche : null,
+          fiscal,
+          usar_saldo: usarSaldo,
+          metodo,
+        },
       });
       if (error || !data?.url) {
         const codigo = (await error?.context?.json?.().catch(() => null))?.error ?? "";
@@ -78,16 +111,43 @@ export function FormularioInscripcion(p: {
     <div className="flex flex-col">
       <section className="flex flex-col gap-2.5 px-5 pt-7">
         <h2 className={H2}>Tarifa</h2>
-        {p.tarifas.map((x) => (
-          <button key={x.id} type="button" aria-pressed={tarifa === x.id} onClick={() => setTarifa(x.id)} className={opcion(tarifa === x.id)}>
-            <Punto activo={tarifa === x.id} />
-            <span className="flex flex-1 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">{x.nombre}</span>
-              {x.descripcion && <span className="text-xs text-gris">{x.descripcion}</span>}
-            </span>
-            <span className="text-[15px] font-semibold whitespace-nowrap">{euros(x.precio)}</span>
-          </button>
-        ))}
+        {p.aprobada && (
+          <p className="m-0 rounded-[5px] border border-verde/50 bg-superficie-oscura p-3 text-[13px] text-[#B4B8BC]">
+            El equipo ha aprobado tu solicitud. Completa el pago para confirmar tu plaza.
+          </p>
+        )}
+        {p.tarifas.map((x) => {
+          const libre = x.estado === "disponible";
+          return (
+            <button
+              key={x.id}
+              type="button"
+              disabled={!libre}
+              aria-pressed={tarifa === x.id}
+              onClick={() => setTarifa(x.id)}
+              className={`${opcion(tarifa === x.id)} disabled:opacity-50`}
+            >
+              <Punto activo={tarifa === x.id} />
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-semibold">{x.nombre}</span>
+                {x.descripcion && <span className="text-xs text-gris">{x.descripcion}</span>}
+                {!libre && (
+                  <span className="text-xs font-semibold text-[#FF8A80]">
+                    {ESTADO_VENTA[x.estado]}
+                    {x.estado === "proximamente" && x.abre ? ` · a la venta el ${fechaCorta(x.abre)}` : ""}
+                  </span>
+                )}
+                {libre && x.aprobacion && <span className="text-xs text-[#E8C46A]">Requiere aprobación del equipo</span>}
+              </span>
+              <span className="flex flex-col items-end">
+                <span className="text-[15px] font-semibold whitespace-nowrap">{euros(x.precio)}</span>
+                <span className="text-[11px] text-gris">
+                  {x.iva === "mas_iva" ? `${euros(x.base)} + IVA` : x.iva === "exento" ? "Sin IVA" : "IVA incluido"}
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </section>
 
       {p.acompanante && (
@@ -223,8 +283,23 @@ export function FormularioInscripcion(p: {
         )}
       </section>
 
+      {t && t.tarjeta && t.transferencia && !sinCobro && (
+        <section className="flex flex-col gap-2.5 px-5 pt-6">
+          <h2 className={H2}>Forma de pago</h2>
+          {(["tarjeta", "transferencia"] as const).map((m) => (
+            <button key={m} type="button" aria-pressed={metodo === m} onClick={() => setMetodo(m)} className={opcion(metodo === m)}>
+              <Punto activo={metodo === m} />
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-semibold">{m === "tarjeta" ? "Tarjeta" : "Transferencia bancaria"}</span>
+                <span className="text-xs text-gris">{m === "tarjeta" ? "Tarjeta, Apple Pay o Google Pay. Plaza confirmada al momento." : "Te damos los datos; la plaza se confirma al recibirla."}</span>
+              </span>
+            </button>
+          ))}
+        </section>
+      )}
+
       <div className="mx-5 mt-7 flex flex-col gap-3.5 border-t border-white/10 pt-5">
-        {p.saldo > 0 && !p.completo && (
+        {p.saldo > 0 && !sinCobro && (
           <label className="flex items-center justify-between gap-3 text-[15px]">
             <span className="flex flex-col">
               <span className="font-semibold">Usar mi saldo</span>
@@ -255,12 +330,26 @@ export function FormularioInscripcion(p: {
           </p>
         )}
         <button type="button" disabled={pendiente || !tarifa} onClick={inscribir} className={BOTON_VERDE}>
-          {pendiente ? "Un momento…" : p.completo ? "Apuntarme a la lista de espera" : aPagar > 0 ? `Pagar ${euros(aPagar)} e inscribirme` : "Inscribirme"}
+          {pendiente
+            ? "Un momento…"
+            : t?.aprobacion
+              ? "Enviar solicitud"
+              : p.completo
+                ? "Apuntarme a la lista de espera"
+                : aPagar <= 0
+                  ? "Inscribirme"
+                  : metodo === "transferencia"
+                    ? `Inscribirme · pagar ${euros(aPagar)} por transferencia`
+                    : `Pagar ${euros(aPagar)} e inscribirme`}
         </button>
         <span className="text-center text-xs leading-normal text-[#8A9096]">
-          {p.completo
-            ? "Está completo: entrarás en la lista de espera sin pagar nada. Si se libera una plaza, tendrás 48 h para confirmarla."
-            : "Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Si se completan las plazas pasarás a lista de espera y no se te cobrará."}
+          {t?.aprobacion
+            ? "No se cobra nada ahora. El equipo revisará tu solicitud y te avisaremos para completar el pago."
+            : p.completo
+              ? "Está completo: entrarás en la lista de espera sin pagar nada. Si se libera una plaza, tendrás 48 h para confirmarla."
+              : metodo === "transferencia"
+                ? "Te enseñaremos los datos bancarios. Tu plaza queda reservada y se confirma al recibir la transferencia."
+                : "Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay. Si se completan las plazas pasarás a lista de espera y no se te cobrará."}
         </span>
       </div>
     </div>

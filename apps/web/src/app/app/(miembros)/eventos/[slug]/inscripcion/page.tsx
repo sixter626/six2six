@@ -9,6 +9,17 @@ import { FormularioInscripcion } from "./formulario";
 
 export const metadata = { title: "Inscripción · SIX2SIX" };
 
+const precioFinal = (precio: number, iva: string, pct: number) => Math.round((iva === "mas_iva" ? precio * (1 + pct / 100) : precio) * 100) / 100;
+
+// Si el ticket se puede comprar ahora (ventana de venta y tickets disponibles)
+function estadoVenta(t: { venta_inicio: string | null; venta_fin: string | null; plazas: number | null }, ocupados: number) {
+  const ahora = Date.now();
+  if (t.venta_inicio && new Date(t.venta_inicio).getTime() > ahora) return "proximamente" as const;
+  if (t.venta_fin && new Date(t.venta_fin).getTime() < ahora) return "cerrada" as const;
+  if (t.plazas != null && ocupados >= t.plazas) return "agotado" as const;
+  return "disponible" as const;
+}
+
 async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { supabase, perfil } = await exigirMiembro();
@@ -21,15 +32,24 @@ async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
   if (!e) notFound();
 
   const [{ data: previa }, { data: tarifas }, { data: acomp }, { data: coches }, { data: fiscales }, { data: saldo }, { data: plazas }] = await Promise.all([
-    supabase.from("inscripciones").select("estado").eq("evento_id", e.id).eq("perfil_id", perfil.id).maybeSingle(),
-    supabase.from("tarifas_evento").select("id, nombre, descripcion, precio, solo_nivel, con_coche").eq("evento_id", e.id).order("orden"),
+    supabase.from("inscripciones").select("estado, aprobada_en, tarifa_id").eq("evento_id", e.id).eq("perfil_id", perfil.id).maybeSingle(),
+    supabase
+      .from("tarifas_evento")
+      .select("id, nombre, descripcion, precio, iva, iva_porcentaje, solo_nivel, con_coche, plazas, venta_inicio, venta_fin, pago_tarjeta, pago_transferencia, requiere_aprobacion")
+      .eq("evento_id", e.id)
+      .eq("activo", true)
+      .order("orden")
+      .order("precio"),
     supabase.from("tarifas_acompanante").select("nombre, precio, maximo").eq("evento_id", e.id).order("precio").limit(1).maybeSingle(),
     supabase.from("coches").select("id, marca, modelo, anio, principal, coche_fotos(storage_path, orden)").eq("perfil_id", perfil.id).order("principal", { ascending: false }),
     supabase.from("datos_facturacion").select("id, tipo, nombre_fiscal, nif").eq("perfil_id", perfil.id).order("predeterminado", { ascending: false }),
     supabase.rpc("mi_saldo"),
     supabase.from("plazas_evento").select("coches_libres").eq("evento_id", e.id).maybeSingle(),
   ]);
-  if (previa && ["pagada", "lista_espera"].includes(previa.estado)) redirect(`/app/eventos/${slug}/confirmado`);
+  if (previa && ["pagada", "lista_espera", "solicitada"].includes(previa.estado)) redirect(`/app/eventos/${slug}/confirmado`);
+  const { data: vendidos } = await supabase.from("tickets_vendidos").select("tarifa_id, ocupados").eq("evento_id", e.id);
+  const ocupados = new Map((vendidos ?? []).map((v) => [v.tarifa_id as string, Number(v.ocupados)]));
+  const aprobada = previa?.estado === "pendiente_pago" && previa.aprobada_en ? previa.tarifa_id : null;
 
   const portadas = (coches ?? []).map((c) => [...(c.coche_fotos as { storage_path: string; orden: number }[])].sort((a, b) => a.orden - b.orden)[0]?.storage_path).filter(Boolean) as string[];
   const urls = await urlsGaraje(supabase, portadas);
@@ -68,9 +88,23 @@ async function Inscripcion({ params }: { params: Promise<{ slug: string }> }) {
       {tarifas?.length ? (
         <FormularioInscripcion
           evento={e.id}
+          aprobada={aprobada}
           tarifas={(tarifas ?? [])
-            .filter((t) => !t.solo_nivel || t.solo_nivel === perfil.nivel)
-            .map((t) => ({ id: t.id, nombre: t.nombre, descripcion: t.descripcion, precio: Number(t.precio), conCoche: t.con_coche }))}
+            .filter((t) => (!t.solo_nivel || t.solo_nivel === perfil.nivel) && (!aprobada || t.id === aprobada))
+            .map((t) => ({
+              id: t.id,
+              nombre: t.nombre,
+              descripcion: t.descripcion,
+              base: Number(t.precio),
+              precio: precioFinal(Number(t.precio), t.iva, Number(t.iva_porcentaje)),
+              iva: t.iva,
+              conCoche: t.con_coche,
+              tarjeta: t.pago_tarjeta,
+              transferencia: t.pago_transferencia,
+              aprobacion: t.requiere_aprobacion && !aprobada,
+              estado: t.id === aprobada ? "disponible" : estadoVenta(t, ocupados.get(t.id) ?? 0),
+              abre: t.venta_inicio,
+            }))}
           acompanante={acomp ? { nombre: acomp.nombre, precio: Number(acomp.precio), maximo: acomp.maximo } : null}
           coches={(coches ?? []).map((c, i) => ({
             id: c.id,

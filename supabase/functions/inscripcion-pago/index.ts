@@ -1,6 +1,7 @@
 // Inscripción a un evento desde la app. La regla de negocio está en Supabase (preparar_inscripcion):
 // valida tarifa, coche, plazas y saldo. Aquí solo se abre el pago de Stripe por lo que falte tras el saldo.
-// Si no quedan plazas, la inscripción pasa a lista de espera sin cobro.
+// Si no quedan plazas pasa a lista de espera; si el ticket requiere aprobación queda "solicitada";
+// si paga por transferencia, queda reservada: en ningún caso se cobra aquí.
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
@@ -34,12 +35,13 @@ Deno.serve(async (req) => {
       p_coche: cuerpo.coche ?? null,
       p_fiscal: cuerpo.fiscal ?? null,
       p_usar_saldo: cuerpo.usar_saldo !== false,
+      p_metodo: cuerpo.metodo ?? null,
     });
     if (error) return responder({ error: error.message }, 400);
 
     const confirmado = `${base}/app/eventos/${r.slug}/confirmado`;
     if (r.estado !== "pendiente_pago" && r.estado !== "oferta") return responder({ url: confirmado });
-    if (Number(r.a_pagar) <= 0) return responder({ url: confirmado });
+    if (Number(r.a_pagar) <= 0 || r.metodo === "transferencia") return responder({ url: confirmado });
 
     const { data: perfil } = await admin.from("perfiles").select("id, email, nombre, apellidos, stripe_customer_id").eq("id", u.user.id).single();
     let cliente = perfil?.stripe_customer_id as string | null;
