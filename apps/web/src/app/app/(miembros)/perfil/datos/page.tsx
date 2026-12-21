@@ -12,6 +12,7 @@ async function Datos() {
     <FormularioDatos
       nombre={perfil.nombre}
       apellidos={perfil.apellidos ?? ""}
+      apodo={perfil.apodo ?? ""}
       telefono={perfil.telefono ?? ""}
       poblacion={perfil.poblacion ?? ""}
       email={perfil.email}

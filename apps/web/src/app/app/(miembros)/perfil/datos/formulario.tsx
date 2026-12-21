@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { BOTON_BLANCO, CAMPO, ROTULO } from "@/components/app/estilos";
 import { guardarDatos } from "../acciones";
 
-export function FormularioDatos(p: { nombre: string; apellidos: string; telefono: string; poblacion: string; email: string }) {
+export function FormularioDatos(p: { nombre: string; apellidos: string; apodo: string; telefono: string; poblacion: string; email: string }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pendiente, empezar] = useTransition();
@@ -29,6 +29,11 @@ export function FormularioDatos(p: { nombre: string; apellidos: string; telefono
       <label className={ROTULO}>
         Apellidos
         <input name="apellidos" defaultValue={p.apellidos} autoComplete="family-name" className={CAMPO} />
+      </label>
+      <label className={ROTULO}>
+        Nickname
+        <input name="apodo" defaultValue={p.apodo} placeholder="Cómo te conocen en SIX2SIX" maxLength={30} className={CAMPO} />
+        <span className="text-xs font-normal text-[#8A9096]">Sale en tu carnet debajo de tu nombre.</span>
       </label>
       <label className={ROTULO}>
         Teléfono

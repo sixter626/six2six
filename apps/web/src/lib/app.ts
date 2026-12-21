@@ -7,6 +7,7 @@ export type PerfilApp = {
   id: string;
   nombre: string;
   apellidos: string | null;
+  apodo: string | null;
   email: string;
   telefono: string | null;
   poblacion: string | null;
@@ -23,7 +24,7 @@ export type PerfilApp = {
 };
 
 const CAMPOS_PERFIL =
-  "id, nombre, apellidos, email, telefono, poblacion, avatar_url, estado, nivel, rol, numero_miembro, miembro_desde, solicitud_id, notif_push, notif_whatsapp, acepta_marketing";
+  "id, nombre, apellidos, apodo, email, telefono, poblacion, avatar_url, estado, nivel, rol, numero_miembro, miembro_desde, solicitud_id, notif_push, notif_whatsapp, acepta_marketing";
 
 // Quién está dentro de la app. Sin sesión, a la pantalla de acceso.
 // mi_acceso (Supabase) pone al día el estado: invitación aceptada, solicitud en revisión…

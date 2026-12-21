@@ -111,6 +111,7 @@ async function Perfil() {
             {nombreCompleto(perfil)}
           </span>
           <span className="text-[13px] text-gris">
+            {perfil.apodo ? `${perfil.apodo} · ` : ""}
             {NIVELES[perfil.nivel]} · Nº {numeroMiembro(perfil.numero_miembro)}
           </span>
         </span>

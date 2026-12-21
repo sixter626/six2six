@@ -26,30 +26,36 @@ async function Carnet() {
 
   return (
     <>
-      <div className="mx-5 mt-6 flex flex-col gap-[26px] rounded-[10px] border border-white/[0.14] bg-[linear-gradient(150deg,#1E2023_0%,#0E0F10_70%)] p-6">
-        <div className="flex items-start justify-between">
-          <LogoApp alto={20} />
-          <span className="rounded-full border border-verde px-2.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-verde uppercase">
-            {NIVELES[perfil.nivel]}
-          </span>
+      {/* Carnet: fondo de fibra con trama guilloché en verde */}
+      <div className="relative mx-5 mt-6 aspect-[1400/812] overflow-hidden rounded-[10px] bg-negro shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/app/carnet-fondo.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 flex flex-col justify-between px-[8%] py-[7.5%] [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
+          <div className="flex items-start justify-between">
+            <LogoApp alto={16} />
+            <span className="rounded-full border border-verde bg-negro/60 px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#3BE28A] uppercase">
+              {NIVELES[perfil.nivel]}
+            </span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="titulo text-[22px] leading-none">{nombreCompleto(perfil)}</span>
+            {perfil.apodo && <span className="text-[15px] font-semibold text-[#3BE28A]">{perfil.apodo}</span>}
+          </div>
+          <dl className="m-0 grid grid-cols-3 gap-3">
+            {[
+              ["Nº", numeroMiembro(perfil.numero_miembro)],
+              esLifetime(membership) ? ["Membership", "Lifetime"] : ["Válida hasta", membership ? corta(membership.periodo_fin) : "—"],
+              ["Eventos", String(eventos ?? 0)],
+            ].map(([k, v]) => (
+              <div key={k} className="flex flex-col gap-0.5">
+                <dt className="text-[9px] font-semibold tracking-[0.2em] text-[#B4B8BC] uppercase">{k}</dt>
+                <dd className="m-0 text-sm font-semibold">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="flex flex-col gap-1">
-          <span className="titulo text-[28px] leading-none">{nombreCompleto(perfil)}</span>
-          {sub && <span className="text-sm text-[#B4B8BC]">{sub}</span>}
-        </div>
-        <dl className="m-0 grid grid-cols-3 gap-3">
-          {[
-            ["Nº", numeroMiembro(perfil.numero_miembro)],
-            esLifetime(membership) ? ["Membership", "Lifetime"] : ["Válida hasta", membership ? corta(membership.periodo_fin) : "—"],
-            ["Eventos", String(eventos ?? 0)],
-          ].map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-0.5">
-              <dt className="text-[10px] font-semibold tracking-[0.2em] text-gris uppercase">{k}</dt>
-              <dd className="m-0 text-base font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
+      {sub && <p className="px-6 pt-3 text-center text-[13px] text-[#8A9096]">{sub}</p>}
       <div className="mx-5 mt-5 flex flex-col items-center gap-2.5 rounded-[10px] bg-blanco p-5">
         <div role="img" aria-label="Código QR de miembro" className="h-[180px] w-[180px] [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />
         <span className="text-center text-[13px] text-[#45494E]">Muéstralo en la acreditación de cada evento y en los partners</span>

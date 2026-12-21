@@ -19,7 +19,7 @@ export async function guardarDatos(datos: FormData): Promise<{ error?: string }>
   if (!t("nombre")) return { error: "El nombre es obligatorio." };
   const { error } = await supabase
     .from("perfiles")
-    .update({ nombre: t("nombre"), apellidos: t("apellidos") || null, telefono: t("telefono") || null, poblacion: t("poblacion") || null, updated_at: new Date().toISOString() })
+    .update({ nombre: t("nombre"), apellidos: t("apellidos") || null, apodo: t("apodo").slice(0, 30) || null, telefono: t("telefono") || null, poblacion: t("poblacion") || null, updated_at: new Date().toISOString() })
     .eq("id", id);
   if (error) return { error: "No se han podido guardar los datos." };
   revalidatePath("/app", "layout");
