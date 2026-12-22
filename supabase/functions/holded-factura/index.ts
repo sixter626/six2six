@@ -20,6 +20,8 @@ function claveServicio(): string {
 const CLAVE = claveServicio();
 const admin = createClient(URL_SB, CLAVE, { auth: { persistSession: false, autoRefreshToken: false } });
 const HOLDED = "https://api.holded.com/api/invoicing/v1";
+// Con Stripe en modo de prueba, la factura se queda en borrador en Holded: no gasta número de la serie.
+const PRUEBA = (Deno.env.get("STRIPE_SECRET_KEY") ?? "").startsWith("sk_test");
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -170,16 +172,16 @@ async function facturar(origen: "membership" | "inscripcion", id: string) {
       contactId,
       date: unix,
       currency: "eur",
-      approveDoc: true,
+      approveDoc: !PRUEBA,
       items: [{ name: concepto, units: 1, subtotal: base(total, iva), tax: iva }],
-      notes: nota,
+      notes: PRUEBA ? `PRUEBA (Stripe en modo de prueba). ${nota}` : nota,
     });
     const docId = doc.id as string;
-    await holded(`/documents/invoice/${docId}/pay`, "POST", { date: unix, amount: total });
+    if (!PRUEBA) await holded(`/documents/invoice/${docId}/pay`, "POST", { date: unix, amount: total });
     const detalle = await holded(`/documents/invoice/${docId}`);
     await admin
       .from("facturas")
-      .update({ holded_document_id: docId, numero: (detalle.docNumber as string) ?? (doc.invoiceNum as string) ?? null, emitida_en: new Date(unix * 1000).toISOString(), error_sync: null })
+      .update({ holded_document_id: docId, numero: PRUEBA ? "BORRADOR" : ((detalle.docNumber as string) ?? (doc.invoiceNum as string) ?? null), emitida_en: new Date(unix * 1000).toISOString(), error_sync: null })
       .eq("id", fila);
     return { factura: fila, holded: docId };
   } catch (e) {
