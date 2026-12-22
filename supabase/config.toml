@@ -15,3 +15,6 @@ verify_jwt = false
 
 [functions.holded-factura]
 verify_jwt = false
+
+[functions.event-control-mcp]
+verify_jwt = false

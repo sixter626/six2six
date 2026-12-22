@@ -5,6 +5,7 @@ import { isoALocal } from "@/lib/fechas";
 import { FormularioEvento } from "../formulario";
 import { borrarEvento } from "../acciones";
 import { TicketsEvento } from "../tickets";
+import { EventControlEvento } from "../event-control";
 
 export default async function EditarEvento({
   params,
@@ -31,10 +32,13 @@ export default async function EditarEvento({
     supabase.from("evento_hoteles").select("nombre, ciudad, texto, foto_url, web_url").eq("evento_id", id).order("orden"),
     supabase.from("evento_videos").select("url, titulo").eq("evento_id", id).order("orden"),
   ]);
-  const [{ data: tarifas }, { data: vendidos }, { data: banco }] = await Promise.all([
+  const [{ data: tarifas }, { data: vendidos }, { data: banco }, { data: ecEventos }, { data: ecUsados }, { data: conector }] = await Promise.all([
     supabase.from("tarifas_evento").select("*").eq("evento_id", id).order("orden").order("precio"),
     supabase.from("tickets_vendidos").select("tarifa_id, ocupados").eq("evento_id", id),
     supabase.from("datos_transferencia").select("titular, iban, banco, nota").eq("id", 1).maybeSingle(),
+    supabase.from("event_control_eventos").select("id, nombre, codigo, mes").order("mes", { nullsFirst: false }).order("nombre"),
+    supabase.from("eventos").select("titulo, event_control_id").not("event_control_id", "is", null).neq("id", id),
+    supabase.from("conector_event_control").select("token").eq("id", 1).maybeSingle(),
   ]);
   const ocupados = new Map((vendidos ?? []).map((v) => [v.tarifa_id as string, Number(v.ocupados)]));
   // Las listas viajan al formulario como texto
@@ -99,6 +103,12 @@ export default async function EditarEvento({
           ocupados: ocupados.get(t.id) ?? 0,
         }))}
         transferencia={{ titular: banco?.titular ?? "", iban: banco?.iban ?? "", banco: banco?.banco ?? "", nota: banco?.nota ?? "" }}
+      />
+      <EventControlEvento
+        evento={e.id}
+        actual={e.event_control_id ?? null}
+        opciones={(ecEventos ?? []).map((o) => ({ ...o, usadoPor: (ecUsados ?? []).find((u) => u.event_control_id === o.id)?.titulo ?? null }))}
+        conector={conector?.token ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/event-control-mcp/${conector.token}` : null}
       />
     </div>
   );
