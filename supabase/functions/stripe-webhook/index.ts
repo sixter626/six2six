@@ -6,7 +6,34 @@ import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { httpClient: Stripe.createFetchHttpClient() });
-const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// Clave de servicio: la nueva (SUPABASE_SECRET_KEYS) si existe; si no, la antigua service_role.
+function claveServicio(): string {
+  try {
+    const j = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}") as Record<string, string>;
+    const k = j.default ?? Object.values(j)[0];
+    if (k) return k;
+  } catch {
+    // sin claves nuevas
+  }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+const CLAVE = claveServicio();
+const admin = createClient(Deno.env.get("SUPABASE_URL")!, CLAVE, { auth: { persistSession: false, autoRefreshToken: false } });
+
+// Pide la factura a Holded (función holded-factura). Si Holded falla, el pago ya está registrado
+// y el error queda en la factura para reintentarla desde el panel.
+async function facturar(origen: "membership" | "inscripcion", id: string) {
+  try {
+    const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/holded-factura`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${CLAVE}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ origen, id }),
+    });
+    if (!r.ok) console.error("holded-factura", r.status, await r.text());
+  } catch (e) {
+    console.error("holded-factura", e);
+  }
+}
 const cripto = Stripe.createSubtleCryptoProvider();
 
 const fecha = (s: number) => new Date(s * 1000).toISOString().slice(0, 10);
@@ -30,7 +57,7 @@ Deno.serve(async (req) => {
       const perfil = sub.metadata?.perfil_id;
       if (!perfil) return new Response("sin perfil", { status: 200 });
       const linea = f.lines.data.find((l) => l.price?.recurring) ?? f.lines.data[0];
-      const { error } = await admin.rpc("registrar_pago_membership", {
+      const { data: membership, error } = await admin.rpc("registrar_pago_membership", {
         p_perfil: perfil,
         p_inicio: fecha(linea.period.start),
         p_fin: fecha(linea.period.end),
@@ -40,6 +67,7 @@ Deno.serve(async (req) => {
         p_suscripcion: subId,
       });
       if (error) throw error;
+      if (membership) await facturar("membership", membership as string);
     }
 
     if (evento.type === "checkout.session.completed") {
@@ -51,6 +79,7 @@ Deno.serve(async (req) => {
           p_importe: (s.amount_total ?? 0) / 100,
         });
         if (error) throw error;
+        await facturar("inscripcion", s.metadata.inscripcion_id);
       }
     }
 

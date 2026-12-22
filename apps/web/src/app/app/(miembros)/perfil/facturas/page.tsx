@@ -15,18 +15,21 @@ async function Facturas() {
       {data.map((f) => (
         <li key={f.id} className={`${CAJA} flex items-center justify-between gap-3 p-4`}>
           <span className="flex flex-col gap-0.5">
-            <span className="font-semibold">{f.numero ?? "Factura"}</span>
+            <span className="font-semibold">{f.numero ? `Factura ${f.numero}` : "Factura"}</span>
             <span className="text-[13px] text-gris">
               {fechaCorta(f.emitida_en ?? f.created_at)} · {f.origen === "membership" ? "Membership Anual" : "Inscripción"}
             </span>
           </span>
-          {f.pdf_url ? (
-            <a href={f.pdf_url} target="_blank" rel="noopener" className="text-sm font-semibold text-verde">
-              PDF
-            </a>
-          ) : (
-            <span className="text-sm text-gris">{`${Number(f.importe).toFixed(2)} €`}</span>
-          )}
+          <span className="flex flex-col items-end gap-0.5">
+            <span className="text-sm">{`${Number(f.importe).toFixed(2).replace(".", ",")} €`}</span>
+            {f.holded_document_id ? (
+              <a href={`/app/perfil/facturas/${f.id}/pdf`} target="_blank" rel="noopener" className="text-sm font-semibold text-verde">
+                Descargar PDF
+              </a>
+            ) : (
+              <span className="text-xs text-gris">En preparación</span>
+            )}
+          </span>
         </li>
       ))}
     </ul>

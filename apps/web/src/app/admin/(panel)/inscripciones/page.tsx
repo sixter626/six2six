@@ -25,7 +25,7 @@ export default async function Inscripciones({ searchParams }: { searchParams: Pr
       let q = supabase
         .from("inscripciones")
         .select(
-          "id, estado, metodo_pago, importe_total, saldo_usado, acompanantes, posicion_espera, motivo_rechazo, created_at, pagada_en, eventos(id, titulo, fecha_inicio), tarifas_evento(nombre), perfiles!inscripciones_perfil_id_fkey(nombre, apellidos, email, telefono, numero_miembro), coches(marca, modelo), copilotos(nombre, apellidos, email, telefono)",
+          "id, estado, metodo_pago, importe_total, saldo_usado, acompanantes, posicion_espera, motivo_rechazo, created_at, pagada_en, eventos(id, titulo, fecha_inicio), tarifas_evento(nombre), perfiles!inscripciones_perfil_id_fkey(nombre, apellidos, email, telefono, numero_miembro), coches(marca, modelo), copilotos(nombre, apellidos, email, telefono), facturas(numero, holded_document_id, error_sync)",
         )
         .order("created_at", { ascending: false });
       if (evento) q = q.eq("evento_id", evento);
@@ -40,6 +40,7 @@ export default async function Inscripciones({ searchParams }: { searchParams: Pr
     const p = uno(i.perfiles as Uno<{ nombre: string; apellidos: string | null; email: string; telefono: string | null; numero_miembro: number | null }>);
     const c = uno(i.coches as Uno<{ marca: string; modelo: string }>);
     const t = uno(i.tarifas_evento as Uno<{ nombre: string }>);
+    const fa = uno(i.facturas as Uno<{ numero: string | null; holded_document_id: string | null; error_sync: string | null }>);
     const cp = uno(i.copilotos as Uno<{ nombre: string; apellidos: string | null; email: string | null; telefono: string | null }>);
     return {
       id: i.id,
@@ -58,6 +59,7 @@ export default async function Inscripciones({ searchParams }: { searchParams: Pr
       telefono: p?.telefono ?? "",
       numero: p?.numero_miembro ?? null,
       coche: c ? `${c.marca} ${c.modelo}` : "",
+      factura: fa ? (fa.holded_document_id ? `Factura ${fa.numero ?? ""}`.trim() : fa.error_sync ? "error" : "pendiente") : "",
       copiloto: cp ? [[cp.nombre, cp.apellidos].filter(Boolean).join(" "), cp.email, cp.telefono].filter(Boolean).join(" · ") : "",
     };
   });

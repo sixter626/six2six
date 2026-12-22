@@ -12,3 +12,6 @@ verify_jwt = false
 
 [functions.inscripcion-pago]
 verify_jwt = false
+
+[functions.holded-factura]
+verify_jwt = false
