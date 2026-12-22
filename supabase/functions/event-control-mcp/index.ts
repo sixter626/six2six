@@ -109,7 +109,8 @@ async function inscritosApp(args: { event_control_id?: string }) {
       "id, evento_id, estado, metodo_pago, acompanantes, importe_total, saldo_usado, posicion_espera, motivo_rechazo, created_at, pagada_en, " +
         "perfiles!inscripciones_perfil_id_fkey(id, nombre, apellidos, apodo, email, telefono, poblacion, numero_miembro), " +
         "tarifas_evento(nombre, iva, iva_porcentaje), coches(id, marca, modelo, anio, color, coches_privado(matricula)), " +
-        "copilotos(nombre, apellidos, email, telefono), datos_facturacion(tipo, nombre_fiscal, nif, direccion, codigo_postal, ciudad, provincia, pais)",
+        "copilotos(nombre, apellidos, email, telefono), datos_facturacion(tipo, nombre_fiscal, nif, direccion, codigo_postal, ciudad, provincia, pais), " +
+        "facturas(numero, emitida_en, holded_document_id, tipo)",
     )
     .in("evento_id", evs.map((e) => e.id))
     .order("created_at");
@@ -149,6 +150,10 @@ async function inscritosApp(args: { event_control_id?: string }) {
       },
       coche: c ? { marca: c.marca, modelo: c.modelo, anio: c.anio ?? null, color: c.color ?? null, matricula: uno(c.coches_privado)?.matricula ?? null } : null,
       copiloto: cp ? { nombre: cp.nombre, apellidos: cp.apellidos ?? "", email: cp.email ?? null, telefono: cp.telefono ?? null } : null,
+      factura_holded: (() => {
+        const fa = ((r.facturas ?? []) as Fila[]).find((x) => x.tipo === "ordinaria" && x.holded_document_id && x.numero && x.numero !== "BORRADOR");
+        return fa ? { numero: fa.numero, fecha: String(fa.emitida_en ?? "").slice(0, 10) } : null;
+      })(),
       facturacion: f
         ? { tipo: f.tipo, nombre: f.nombre_fiscal, nif: f.nif, direccion: [f.direccion, f.codigo_postal, f.ciudad, f.provincia, f.pais].filter(Boolean).join(", ") }
         : null,
