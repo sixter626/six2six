@@ -7,7 +7,18 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { httpClient: Stripe.createFetchHttpClient() });
 const URL_SB = Deno.env.get("SUPABASE_URL")!;
-const admin = createClient(URL_SB, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// Clave de servicio: la nueva (SUPABASE_SECRET_KEYS) si existe; si no, la antigua service_role.
+function claveServicio(): string {
+  try {
+    const j = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}") as Record<string, string>;
+    const k = j.default ?? Object.values(j)[0];
+    if (k) return k;
+  } catch {
+    // sin claves nuevas
+  }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+const admin = createClient(URL_SB, claveServicio(), { auth: { persistSession: false, autoRefreshToken: false } });
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -43,12 +54,16 @@ Deno.serve(async (req) => {
     if (r.estado !== "pendiente_pago" && r.estado !== "oferta") return responder({ url: confirmado });
     if (Number(r.a_pagar) <= 0 || r.metodo === "transferencia") return responder({ url: confirmado });
 
-    const { data: perfil } = await admin.from("perfiles").select("id, email, nombre, apellidos, stripe_customer_id").eq("id", u.user.id).single();
+    const { data: perfil, error: errPerfil } = await admin.from("perfiles").select("id, email, nombre, apellidos, stripe_customer_id").eq("id", u.user.id).single();
+    if (!perfil) {
+      console.error("perfil", errPerfil);
+      return responder({ error: "perfil" }, 500);
+    }
     let cliente = perfil?.stripe_customer_id as string | null;
     if (!cliente) {
       const c = await stripe.customers.create({
-        email: perfil!.email,
-        name: [perfil!.nombre, perfil!.apellidos].filter(Boolean).join(" "),
+        email: perfil.email,
+        name: [perfil.nombre, perfil.apellidos].filter(Boolean).join(" "),
         metadata: { perfil_id: u.user.id },
       });
       cliente = c.id;
