@@ -38,6 +38,8 @@ function Iconos() {
  * e Instagram reciente. "completo" añade más vídeos del canal y TikTok (pantalla En redes).
  */
 export function ModuloRedes({ d, completo = false }: { d: DatosRedes; completo?: boolean }) {
+  // Siempre filas completas de 3, como en Instagram
+  const ig = d.instagram.length >= 3 ? d.instagram.slice(0, d.instagram.length - (d.instagram.length % 3)) : d.instagram;
   return (
     <>
       <VideosYouTube />
@@ -93,9 +95,9 @@ export function ModuloRedes({ d, completo = false }: { d: DatosRedes; completo?:
           <h2 className={TITULO}>@6to6motor</h2>
           <Iconos />
         </div>
-        {d.instagram.length > 0 ? (
-          <div className="grid grid-cols-2 gap-2 min-[480px]:grid-cols-3">
-            {d.instagram.map((i, n) => (
+        {ig.length > 0 ? (
+          <div className="grid grid-cols-3 gap-1.5">
+            {ig.map((i, n) => (
               <a key={i.href + n} href={i.href} target="_blank" rel="noopener" aria-label={i.alt} className="relative block aspect-[3/4] overflow-hidden rounded-[10px] bg-[#1F2124]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {i.foto && <img src={i.foto} alt="" className="absolute inset-0 h-full w-full object-cover" />}
