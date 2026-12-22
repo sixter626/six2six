@@ -7,7 +7,8 @@ import { fechaCorta, fechaEvento } from "@/lib/fechas";
 import { LogoApp } from "@/components/app/barra";
 import { PANTALLA, SECCION } from "@/components/app/estilos";
 import { Avatar, EnVenta, InsigniaRango, TituloSeccion } from "@/components/app/club";
-import { cochesClub, directorio, iniciales, nombreCorto, PERFILES_REDES, publicacionesRedes } from "@/lib/club";
+import { cochesClub, directorio, iniciales, nombreCorto, redesClub } from "@/lib/club";
+import { ModuloRedes } from "@/components/app/modulo-redes";
 
 export const metadata = { title: "Inicio · SIX2SIX" };
 
@@ -25,12 +26,10 @@ async function Inicio() {
     supabase.from("avisos").select("id, titulo, texto, url, created_at").order("created_at", { ascending: false }).limit(5),
     directorio(supabase),
     cochesClub(supabase, { limite: 10 }),
-    publicacionesRedes(supabase, 12),
+    redesClub(supabase, 6),
   ]);
   const yo = sixters.find((s) => s.id === perfil.id);
   const nuevos = sixters.slice(0, 12);
-  const instagram = redes.filter((r) => r.red === "instagram").slice(0, 6);
-  const muro = instagram.length ? instagram : redes.slice(0, 6);
   const inscritos = new Map((inscripciones ?? []).map((i) => [i.evento_id as string, i.estado as string]));
   const miProximo = proximos.find((e) => inscritos.get(e.id) === "pagada");
   const abiertos = proximos.filter((e) => e.id !== miProximo?.id).slice(0, 8);
@@ -187,26 +186,7 @@ async function Inicio() {
         )}
       </section>
 
-      <section>
-        <TituloSeccion texto="En redes" enlace={{ href: "/app/redes", texto: "@6to6motor" }} />
-        {muro.length > 0 && (
-          <div className="grid grid-cols-3 gap-[3px] px-5 pt-3">
-            {muro.map((r) => (
-              <a key={r.id} href={r.url} target="_blank" rel="noopener" className="block aspect-square overflow-hidden rounded-[2px] bg-[#2A2C2F]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {r.imagen_url && <img src={r.imagen_url} alt={r.titulo ?? ""} className="h-full w-full object-cover" />}
-              </a>
-            ))}
-          </div>
-        )}
-        <div className="flex gap-2 px-5 pt-3">
-          {PERFILES_REDES.map((r) => (
-            <a key={r.red} href={r.url} target="_blank" rel="noopener" className="flex h-11 flex-1 items-center justify-center rounded-[5px] border border-white/[0.08] bg-superficie-oscura text-[13px] font-semibold">
-              {r.texto}
-            </a>
-          ))}
-        </div>
-      </section>
+      <ModuloRedes d={redes} />
 
       <section className="flex flex-col gap-1 px-5 pt-7">
         <h2 id="avisos" className={`${SECCION} mb-2 scroll-mt-4`}>

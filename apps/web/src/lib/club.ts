@@ -114,3 +114,51 @@ export async function publicacionesRedes(supabase: Cliente, cuantas = 60): Promi
     .filter((v) => !propias.some((p) => p.url.includes(v.id.slice(3))));
   return [...propias, ...yt];
 }
+
+export type DatosRedes = {
+  tv: { id: string; url: string; titulo: string; foto: string } | null;
+  shorts: { id: string; url: string; titulo: string; foto: string }[];
+  videos: { id: string; url: string; titulo: string; foto: string }[];
+  instagram: { href: string; foto: string | null; alt: string }[];
+  tiktok: Publicacion[];
+};
+
+/**
+ * Lo mismo que el módulo de redes de la web: vídeo destacado de 6TO6TV (el que elige el equipo en Home,
+ * o el último del canal), Shorts e Instagram (feed de Behold). Lo que se añade a mano en el panel
+ * completa Instagram si el feed no responde, y es la única fuente de TikTok.
+ */
+export async function redesClub(supabase: Cliente, cuantosInstagram = 9): Promise<DatosRedes> {
+  const [{ ajustesHome }, { postsInstagram }, { shortsCanal, videosCanal }] = await Promise.all([
+    import("@/lib/home"),
+    import("@/lib/instagram"),
+    import("@/lib/youtube"),
+  ]);
+  const ajustes = await ajustesHome();
+  const [ig, shorts, videos, { data }] = await Promise.all([
+    postsInstagram(ajustes.instagram, cuantosInstagram),
+    shortsCanal(8),
+    videosCanal(6),
+    supabase.from("publicaciones_redes").select("id, red, url, imagen_url, titulo").order("publicada_en", { ascending: false }).limit(30),
+  ]);
+  const manuales = (data ?? []) as Publicacion[];
+  const idTv = ajustes.tv?.url?.match(/[?&]v=([A-Za-z0-9_-]{11})/)?.[1];
+  const ultimo = videos.find((v) => !shorts.some((s) => s.id === v.id));
+  const tv = idTv
+    ? { id: idTv, url: ajustes.tv.url!, titulo: ajustes.tv.titulo ?? "", foto: ajustes.tv.foto ?? `https://i.ytimg.com/vi/${idTv}/hqdefault.jpg` }
+    : ultimo
+      ? { id: ultimo.id, url: `https://www.youtube.com/watch?v=${ultimo.id}`, titulo: ultimo.titulo, foto: ultimo.foto }
+      : null;
+  const instagram = ig.length
+    ? ig
+    : manuales.filter((p) => p.red === "instagram").slice(0, cuantosInstagram).map((p) => ({ href: p.url, foto: p.imagen_url, alt: p.titulo ?? "Publicación de Instagram" }));
+  return {
+    tv,
+    shorts,
+    videos: videos
+      .filter((v) => v.id !== tv?.id && !shorts.some((s) => s.id === v.id))
+      .map((v) => ({ id: v.id, url: `https://www.youtube.com/watch?v=${v.id}`, titulo: v.titulo, foto: v.foto })),
+    instagram,
+    tiktok: manuales.filter((p) => p.red === "tiktok"),
+  };
+}
